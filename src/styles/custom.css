@@ -20,3 +20,12 @@
 .sl-markdown-content code:not(:where(.not-content *)) {
   font-size: var(--sl-text-code);
 }
+
+.home-footer {
+  margin-top: 3.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--sl-color-hairline);
+  text-align: center;
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-3);
+}
