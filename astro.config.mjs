@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import starlightThemeFlexoki from 'starlight-theme-flexoki';
 import { readdirSync, readFileSync } from 'node:fs';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -133,9 +134,20 @@ export default defineConfig({
   integrations: [
     applyBaseToLinks(),
     starlight({
+      plugins: [starlightThemeFlexoki()],
       title: 'Python from Zero',
       description:
         'A beginner course in Python, for people who have never written a line of code.',
+      customCss: [
+        '@fontsource-variable/host-grotesk',
+        '@fontsource-variable/host-grotesk/wght-italic.css',
+        '@fontsource/iosevka/400.css',
+        '@fontsource/iosevka/400-italic.css',
+        '@fontsource/iosevka/500.css',
+        '@fontsource/iosevka/600.css',
+        '@fontsource/iosevka/700.css',
+        './src/styles/custom.css',
+      ],
 
       sidebar: [
         {

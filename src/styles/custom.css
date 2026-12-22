@@ -1,0 +1,22 @@
+:root {
+  --sl-font: 'Host Grotesk Variable', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --sl-font-mono: 'Iosevka', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Adjust scale up slightly because Host Grotesk is compact and Iosevka is narrow */
+  --sl-text-xs: 0.875rem;
+  --sl-text-sm: 0.9375rem;
+  --sl-text-body: 1.0625rem;
+  --sl-text-body-sm: 0.9375rem;
+  --sl-text-code: 1rem;
+  --sl-text-code-sm: 0.9375rem;
+
+  /* Expressive Code blocks: Iosevka for code, Host Grotesk for UI chrome */
+  --ec-uiFontFml: var(--sl-font);
+  --ec-codeFontFml: var(--sl-font-mono);
+  --ec-codeFontSize: 1rem;
+  --ec-codeLineHt: 1.6;
+}
+
+.sl-markdown-content code:not(:where(.not-content *)) {
+  font-size: var(--sl-text-code);
+}

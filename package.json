@@ -11,8 +11,11 @@
   },
   "dependencies": {
     "@astrojs/starlight": "^0.42.4",
+    "@fontsource-variable/host-grotesk": "^5.3.1",
+    "@fontsource/iosevka": "^5.3.1",
     "astro": "^7.2.10",
-    "sharp": "^0.35.3"
+    "sharp": "^0.35.3",
+    "starlight-theme-flexoki": "^0.3.0"
   },
   "allowScripts": {
     "esbuild@0.28.2": true
