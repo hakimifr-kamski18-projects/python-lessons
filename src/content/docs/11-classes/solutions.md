@@ -2,46 +2,37 @@
 title: Unit 11 solutions
 sidebar:
   label: Solutions
+  order: 3
 ---
+
 ## Warm-ups
 
 ### 11.1 Predict the output
 
-```
+```text
 old books 12
 pillows 3
 20
 ```
 
-The first two lines show that each box keeps its own attributes. Changing `b.weight`
-did not touch `a`, and changing `a.label` did not touch `b`.
+The first two lines show that `a` and `b` are independent instances with their own attributes.
 
-The last line is the one to think about. `c = a` does not make a new box. Only calling
-`Box(...)` makes a new box. `c` is an alias (a second name for the same value) of `a`,
-the same idea as with lists in unit 06. There is one box with two names, so changing
-`c.weight` changes the box that `a` names too.
+In the last three lines, `c = a` does **not** create a new `Box`. Only calling `Box(...)` creates a new instance. `c` is an alias for the exact same `Box` object as `a` (just like list aliasing in Unit 06), so updating `c.weight = 20` changes `a.weight` too.
 
 ### 11.2 Predict the output
 
-```
+```text
 off
 on
 None
 off
 ```
 
-The lamp starts off, because `__init__` sets `self.on = False`. The first `switch()`
-turns it on.
+The lamp starts off because `__init__` sets `self.on = False`. The first `lamp.switch()` flips it to `True`.
 
-The third line is the trap. `print(lamp.switch())` runs `switch`, which turns the lamp
-off again, and then prints what `switch` gave back. `switch` has no `return`, so it gave
-back `None`. It is the same as `print(items.append(4))`. A method that changes the object
-usually returns nothing, and the change still happens.
+The third line is the trap: `print(lamp.switch())` calls `switch()`, which flips the lamp back to `False`, and then prints the return value of `switch()`. Because `switch()` has no `return` statement, it returns `None`. `self.on = not self.on` is a neat way to toggle a boolean between `True` and `False`.
 
-`self.on = not self.on` flips a boolean. `not True` is `False` and `not False` is
-`True`.
-
-### 11.3 Find the missing self
+### 11.3 Find the missing `self`
 
 ```python
 class Greeter:
@@ -55,29 +46,11 @@ greeter = Greeter("Ada")
 print(greeter.hello())   # Hello, Ada!
 ```
 
-The one argument that "was given" is the object itself. `greeter.hello()` is the same as
-`Greeter.hello(greeter)`, so Python passes `greeter` in, even though the brackets are
-empty. The method was written as `def hello():`, with no room for it, so Python
-complained. Every method needs `self` as its first parameter, even when it uses nothing
-else.
+The one argument that Python passed is the `greeter` instance itself. Calling `greeter.hello()` is equivalent to `Greeter.hello(greeter)`, so Python automatically supplies `greeter` as the first argument. Because `def hello():` listed zero parameters, Python raised a `TypeError`. Every instance method needs `self` as its first parameter.
 
-### 11.4 Find the missing self, part two
+### 11.4 Find the missing `self`, part two
 
-The first run fails inside `fahrenheit`.
-
-```
-NameError: name 'celsius' is not defined
-```
-
-Inside `fahrenheit` there is no variable called `celsius`. The fix for that line is
-`self.celsius`. But the second run fails with a different error.
-
-```
-AttributeError: 'Thermometer' object has no attribute 'celsius'
-```
-
-So the object has no `celsius` attribute either, and that is the first mistake, back in
-`__init__`. Here is the fixed version.
+The first run raises `NameError: name 'celsius' is not defined` inside `fahrenheit()` because there is no local variable named `celsius` in that method. Changing it to `self.celsius` reveals the second error: `AttributeError: 'Thermometer' object has no attribute 'celsius'`.
 
 ```python
 class Thermometer:
@@ -91,38 +64,19 @@ thermometer = Thermometer(20)
 print(thermometer.fahrenheit())   # 68.0
 ```
 
-`celsius = celsius` takes the parameter and puts it into a variable with the same name,
-which is the same variable. Nothing changes, and when `__init__` ends the variable
-disappears, which is scope from unit 07. Only `self.celsius = celsius` puts the value on
-the object, where other methods can find it.
+Inside `__init__`, writing `celsius = celsius` merely assigns the local parameter back to itself, and that local variable disappears as soon as `__init__` finishes. Only `self.celsius = celsius` stores the value as an attribute on the object. When you see an `AttributeError` on your own class, check `__init__` first.
 
-The order of the errors is worth noticing. The mistake was in `__init__`, but Python only
-complained later, when another method tried to use the missing value. When you see an
-`AttributeError` about your own object, look at `__init__` first.
+### 11.5 The class or an instance?
 
-### 11.5 The class or an object?
+`print(basket)` outputs:
 
-`print(basket)` shows this.
-
-```
+```text
 <class '__main__.Basket'>
 ```
 
-The word `class` is the clue. `basket = Basket` has no brackets, so it does not make a
-basket. It puts the class itself, the blueprint, into the variable.
+Because `Basket` had no parentheses after it, `basket` holds the class itself rather than a `Basket` instance. When `basket.add("apple")` runs, there is no instance for Python to pass as `self`, so `"apple"` fills `self` and nothing is left for `item`, causing `TypeError: Basket.add() missing 1 required positional argument: 'item'`.
 
-Then `basket.add("apple")` crashes.
-
-```
-TypeError: Basket.add() missing 1 required positional argument: 'item'
-```
-
-Because `basket` is the class and not an object, there is no object for Python to pass
-as `self`. So `"apple"` went into `self`, the first parameter, and nothing was left for
-`item`. That is why the message says `item` is missing when you can see the argument
-right there.
-
-The fix is two characters, the brackets.
+Adding `()` fixes it:
 
 ```python
 class Basket:
@@ -139,15 +93,12 @@ print(basket.items)   # ['apple']
 
 ### 11.6 Match the error to the mistake
 
-- Program A gives message 2. `Song()` makes a song without a title, but `__init__`
-  needs one. Fix it with `Song("Yellow")`.
-- Program B gives message 4. `Song.show()` calls the method on the class, so there is no
-  song to be `self`. Fix it by making a song first, `Song("Yellow").show()`.
-- Program C gives message 3. `titel` is a typo, and Python 3.14 even suggests `title`.
-- Program D gives message 1. `def show():` has no `self`, and Python passes the song
-  in anyway. Fix it with `def show(self):`.
+- **Program A -> Message 2:** `Song()` omits the required `title` argument. Fix with `Song("Yellow")`.
+- **Program B -> Message 4:** `Song.show()` calls the method on the class with no instance to serve as `self`. Fix with `Song("Yellow").show()`.
+- **Program C -> Message 3:** `titel` is a typo for `title`.
+- **Program D -> Message 1:** `def show():` forgot `self`, while Python passed the `Song` instance anyway. Fix with `def show(self):`.
 
-Here is a version that has none of the four mistakes.
+Here is a clean version with all four bugs fixed:
 
 ```python
 class Song:
@@ -162,10 +113,7 @@ print(song.title)    # Yellow
 print(song.show())   # Yellow
 ```
 
-Messages 1 and 4 look alike, and they are easy to confuse. Message 1 says Python gave
-one more argument than the method has room for, which means `self` is missing from the
-`def`. Message 4 says `self` itself is missing, which means there was no object before
-the dot.
+Notice the subtle difference between messages 1 and 4: message 1 (`takes 0 positional arguments but 1 was given`) means `self` is missing from the `def`, whereas message 4 (`missing 1 required positional argument: 'self'`) means you called the method on the class without an instance before the dot.
 
 ---
 
@@ -191,24 +139,13 @@ class Rectangle:
 small = Rectangle(3, 4)
 big = Rectangle(10, 10)
 
-print(small.area(), small.perimeter())
-print(big.area(), big.perimeter())
-print(small.is_square())
-print(big.is_square())
+print(small.area(), small.perimeter())   # 12 14
+print(big.area(), big.perimeter())       # 100 40
+print(small.is_square())                 # False
+print(big.is_square())                   # True
 ```
 
-```
-12 14
-100 40
-False
-True
-```
-
-The two rectangles share the methods but not the data. `small.area()` uses the width and
-height of `small`, because `small` is `self` in that call.
-
-`is_square` returns the comparison directly, the same as `is_even` in exercise 7.8. The
-`==` already gives `True` or `False`, so an `if` with two `return` lines is not needed.
+`is_square()` returns the result of `self.width == self.height` directly because `==` already evaluates to `True` or `False`.
 
 ### 11.8 Counter
 
@@ -230,41 +167,19 @@ counter = Counter()
 counter.click()
 counter.click()
 counter.click()
-print(counter.value())
+print(counter.value())     # 3
 
 counter.reset()
-print(counter.value())
+print(counter.value())     # 0
 
-print(Counter(10).value())
+print(Counter(10).value()) # 10
 ```
 
-```
-3
-0
-10
-```
+Notice that the attribute is named `count` while the method is named `value`. Never give an attribute and a method the same name on the same class, or `self.value = 0` will overwrite the method with an integer.
 
-`start=0` is a default value from unit 07, and it works in `__init__` the same as in any
-function. The attribute is called `count` and the method is called `value`. Do not give
-a method and an attribute the same name, because then `self.value = 0` would replace the
-method with a number.
-
-Here is the program with two counters.
+Here is the two-counter sentence program:
 
 ```python
-class Counter:
-    def __init__(self, start=0):
-        self.count = start
-
-    def click(self):
-        self.count += 1
-
-    def reset(self):
-        self.count = 0
-
-    def value(self):
-        return self.count
-
 vowels = Counter()
 others = Counter()
 
@@ -281,18 +196,11 @@ print(f"Vowels: {vowels.value()}")
 print(f"Other letters: {others.value()}")
 ```
 
-With `Hello World` it prints this.
-
-```
-Vowels: 3
-Other letters: 7
-```
-
-Two objects from one class, each with its own count. Clicking `vowels` never changes
-`others`. A comma or a full stop would be counted as an "other letter" here. If you want
-to count only letters, use `if not character.isalpha():` in place of the space check.
+For `"Hello World"`, this prints `Vowels: 3` and `Other letters: 7`. If you want to skip punctuation as well as spaces, replace `if character == " ":` with `if not character.isalpha():`.
 
 ### 11.9 Dog years
+
+First version:
 
 ```python
 class Dog:
@@ -309,13 +217,7 @@ for dog in dogs:
     print(f"{dog.name} is {dog.age}, which is {dog.human_years()} in human years")
 ```
 
-```
-Rex is 3, which is 21 in human years
-Fido is 7, which is 49 in human years
-Bella is 1, which is 7 in human years
-```
-
-Here is the better rule. Only the method changes.
+Updated `human_years()` method (the rest of the program stays identical):
 
 ```python
 class Dog:
@@ -334,17 +236,15 @@ for dog in dogs:
     print(f"{dog.name} is {dog.age}, which is {dog.human_years()} in human years")
 ```
 
-```
+Output with the updated rule:
+
+```text
 Rex is 3, which is 25 in human years
 Fido is 7, which is 41 in human years
 Bella is 1, which is 10.5 in human years
 ```
 
-The 21 is the first two years, 2 times 10.5. After that, each year adds 4.
-
-This is the reason for the exercise. The rule lives in one method, so changing it
-changed every dog, and the loop did not need to know. The code that uses an object does
-not have to care how the method works inside, which is the same reason functions exist.
+Keeping the calculation inside `human_years()` means the code that uses `Dog` objects does not care how the formula works and never needs to change when the formula improves.
 
 ### 11.10 Bank account
 
@@ -407,36 +307,7 @@ while True:
         print("I did not understand that choice")
 ```
 
-Here is part of a run, with a deposit of 100, a withdrawal of 500, and then `abc` typed as
-an amount.
-
-```
-Choose: 1
-Amount to deposit: 100
-Done
-...
-Choose: 2
-Amount to withdraw: 500
-Problem: Not enough money, the balance is 100
-...
-Choose: 2
-Amount to withdraw: abc
-Problem: invalid literal for int() with base 10: 'abc'
-```
-
-The methods raise errors and do not print anything. The menu decides what to do about
-them, which here is to print the message and show the menu again. Keeping the two apart
-means the same class could be used by a program with no menu at all, such as one that reads
-payments from a file, and that program would want to handle a refused withdrawal in its
-own way.
-
-One `except ValueError` catches two different problems. One is a bad number from
-`int()`, and the other is a refused amount from the method. Both are a `ValueError`, so
-both land in the same place. The message from `int()` is not very friendly. If you want
-a nicer one, catch the `int()` problem in its own `try` first.
-
-Notice that a failed withdrawal leaves the balance alone. The `raise` stops `withdraw`
-before the line `self.balance -= amount` is reached.
+Both `int("abc")` and a rejected `deposit()`/`withdraw()` raise `ValueError`, so the single `except ValueError as error:` catches either mistake. Keeping `print()` out of `BankAccount` and raising exceptions instead lets the menu handle user messages while keeping the class reusable in non-interactive programs.
 
 ### 11.11 Student with marks
 
@@ -491,7 +362,9 @@ print(f"Highest average: {top.name}")
 print(Student("Linus").average(), Student("Linus").best())
 ```
 
-```
+Output:
+
+```text
 A mark must be from 0 to 100, not 150
 Ada: 86.3, best 92
 Grace: 92.5, best 95
@@ -500,18 +373,7 @@ Highest average: Grace
 0 None
 ```
 
-The choice made here is that `average()` gives `0` and `best()` gives `None` when there
-are no marks. Without the `if not self.marks:` checks, `average()` would crash with a
-`ZeroDivisionError` and `best()` with a `ValueError` from `max()` of an empty list. Other
-choices are fine too, such as raising a `ValueError` with a clear message. What matters
-is that you made the choice on purpose.
-
-`self.marks = []` is inside `__init__`, so every student gets their own new list. Adding
-a mark to Ada never adds it to Grace.
-
-The last part is the "best so far" pattern from unit 04, with objects in place of
-numbers. `top` holds a whole student, so at the end you can print the name, the marks or
-anything else about them.
+Returning `0` for `average()` and `None` for `best()` when `self.marks` is empty prevents an unplanned `ZeroDivisionError` or `ValueError` from `max()`. Raising a clear `ValueError` on an empty list would also be a reasonable design as long as you choose it intentionally.
 
 ### 11.12 Readable printing
 
@@ -559,27 +421,7 @@ for thing in things:
     print(thing)
 ```
 
-Only `__init__` and `__str__` are shown here, to keep it short. Your classes keep the
-methods they already had.
-
-```
-Rectangle 3 by 4
-Rex, 3 years old
-Ada has 150
-My dog is Rex, 3 years old
-[<__main__.Rectangle object at 0x...>, <__main__.Dog object at 0x...>, <__main__.BankAccount object at 0x...>]
-Rectangle 3 by 4
-Rex, 3 years old
-Ada has 150
-```
-
-The numbers after `0x` are different on every run.
-
-`print()` and f-strings both use `__str__`. A list does not. When you print a whole list,
-Python uses a different method for the things inside it, and you have not written that
-one, so you get the ugly form. The answer is to loop over the list and print each object,
-which is what the last two lines do. That is also what you would do anyway to get one
-object per line.
+Passing the whole list to `print(things)` prints the raw `<__main__.Rectangle object at 0x...>` strings because Python's `list` uses `__repr__` rather than `__str__` for its elements. Iterating over the list and calling `print(thing)` on each item calls `__str__` and prints the readable form.
 
 ### 11.13 A shelf of books
 
@@ -603,6 +445,8 @@ def find_by_author(books, author):
 
 
 def oldest(books):
+    if not books:
+        return None
     result = books[0]
     for book in books:
         if book.year < result.year:
@@ -630,25 +474,7 @@ else:
 print(f"Oldest: {oldest(books)}")
 ```
 
-With `jane austen` typed in, it prints this.
-
-```
-Emma by Jane Austen (1815)
-Persuasion by Jane Austen (1817)
-Oldest: Emma by Jane Austen (1815)
-```
-
-`find_by_author` is the filter pattern from unit 06. It makes an empty list, goes through
-the books and keeps the ones that match. Both sides of the comparison get `.lower()`, so
-`jane austen` matches `Jane Austen`.
-
-The functions sit outside the class on purpose. A method answers a question about one
-object, such as "how old is this book?". A question about a whole list of books belongs
-to a normal function that takes the list. Both are fine places for code, and choosing
-between them is part of the design.
-
-`oldest` would crash on an empty list, because of `books[0]`. Here the list is never
-empty. If it could be, add a check at the top that returns `None`.
+`find_by_author()` and `oldest()` live outside `Book` because they answer questions about a collection of books rather than a single book. Both sides of the author comparison call `.lower()` so `"jane austen"` matches `"Jane Austen"`.
 
 ### 11.14 Transfer between accounts
 
@@ -682,34 +508,19 @@ ada = BankAccount("Ada", 100)
 grace = BankAccount("Grace")
 
 ada.transfer(grace, 30)
-print(ada.get_balance(), grace.get_balance())
+print(ada.get_balance(), grace.get_balance())   # 70 30
 
 try:
     ada.transfer(grace, 500)
 except ValueError as error:
     print(f"Transfer refused: {error}")
 
-print(ada.get_balance(), grace.get_balance())
+print(ada.get_balance(), grace.get_balance())   # 70 30
 ```
 
-```
-70 30
-Transfer refused: Not enough money, the balance is 70
-70 30
-```
+The order matters a great deal. `self.withdraw(amount)` must come first: if the withdrawal fails and raises `ValueError`, `transfer()` stops immediately before `other.deposit(amount)` runs, so neither balance changes. If you deposited first and the withdrawal then failed, Grace would end up with money that never left Ada's account.
 
-Inside `transfer`, `self` is the account the money comes from, and `other` is a second
-account object passed in as a normal argument. A method can take other objects as
-parameters, including objects of its own class.
-
-The order matters. `withdraw` goes first. If it raises an error, the method stops right
-there and `deposit` never runs, so neither balance changes. If you deposited first and
-then the withdrawal failed, Grace would have money that never left Ada's account. The
-money would have come from nowhere.
-
-Using `withdraw` and `deposit`, rather than changing `balance` directly, means the rules
-about negative amounts and missing money are checked for free. The rules live in one
-place, and every way of moving money goes through them.
+Delegating to `withdraw()` and `deposit()` also reuses all existing validation rules automatically.
 
 ---
 
@@ -783,32 +594,7 @@ except ValueError as error:
 print(ShoppingCart().most_expensive())
 ```
 
-```
-2 x bread at 3 = 6
-1 x cheese at 8 = 8
-6 x apples at 1 = 6
-Total: 20
-
-Most expensive: cheese
-2 x bread at 3 = 6
-1 x cheese at 8 = 8
-Total: 14
-There is no milk in the cart
-None
-```
-
-There are two classes here, and each does its own part. An `Item` knows its own total. The cart does not
-multiply anything itself. It asks each item, and adds up the answers. If the way an item
-works out its total ever changes, for example to give a discount, only `Item` changes.
-
-Both classes have a method called `total`, and that is fine. `item.total()` and
-`cart.total()` are different methods, because they belong to different classes. Python
-picks the right one from the object before the dot.
-
-In `remove`, the `return` straight after `self.items.remove(item)` is important. It
-stops the loop as soon as the item is gone, and it skips the `raise` at the end. That
-`raise` only runs when the loop finished without finding anything. It is the same early
-return shape as `is_prime` in exercise 7.15.
+Both `Item` and `ShoppingCart` have a `total()` method, and there is no conflict because Python looks up the method on whichever object sits before the dot. In `remove()`, the `return` right after `self.items.remove(item)` exits the method as soon as the matching item is deleted, so the `raise ValueError` line only runs if the entire loop finishes without finding a match.
 
 ### 11.16 A grade book as a class
 
@@ -864,42 +650,11 @@ while True:
 book.report()
 ```
 
-Here is the report after entering Ada 88, Grace 95, Alan 71, and then Ada again with 90.
-
-```
-Ada: 90
-Alan: 71
-Grace: 95
-Average: 85.3
-Best: Grace with 95
-```
-
-Ada appears once, with 90, because `self.scores[name] = score` replaces the earlier
-score. That is how dictionaries work, so the class gets that rule for free.
-
-This is a dictionary inside an object. The dictionary is still the right tool for "look up a score by name". The class wraps it with
-the rules (scores from 0 to 100) and the questions you want to ask (average, best,
-report).
-
-The inner `while True` loop is the validation loop from unit 05. It keeps asking until
-`book.add` accepts the score. A bad number from `int()` and an out-of-range score are
-both a `ValueError`, so one `except` handles both and asks again.
-
-Look at the main program. It never writes `book.scores[...]`. Everything goes through
-`add` and `report`. If you later decide to store each student as a list of scores rather
-than one score, only the class has to change.
+This combines a dictionary and a class cleanly: the dictionary handles fast name-to-score lookups (and automatically overwrites an older score when the same name is entered twice), while `GradeBook` wraps that dictionary with range validation and reporting methods. Because the main loop only calls `book.add()` and `book.report()`, you could later change `GradeBook`'s internal storage without touching the main loop.
 
 ### 11.17 Saving objects to JSON
 
-The first program prints this.
-
-```
-Object of type Book is not JSON serializable
-```
-
-"Serializable" means "can be turned into text for saving". `json` knows how to do that
-for dictionaries, lists, text, numbers, `True`, `False` and `None`, and for nothing
-else.
+The initial snippet prints `Object of type Book is not JSON serializable`. "Serializable" means able to be converted into a plain text format like JSON, which only supports dictionaries, lists, strings, numbers, booleans, and `None`.
 
 ```python
 import json
@@ -954,34 +709,4 @@ for book in loaded:
 print(load_books("no_such_file.json"))
 ```
 
-```
-Dune by Frank Herbert (1965)
-Emma by Jane Austen (1815)
-Frankenstein by Mary Shelley (1818)
-[]
-```
-
-And `books.json` holds a plain list of dictionaries, which you can open and read.
-
-```json
-[
-  {
-    "title": "Dune",
-    "author": "Frank Herbert",
-    "year": 1965
-  },
-  ...
-]
-```
-
-The trip goes object to dictionary to text on the way out, and text to dictionary to
-object on the way back. `to_dict` handles the first step, and the `Book(...)` call in
-`load_books` handles the last one. `json` only ever sees dictionaries.
-
-The objects in `loaded` are new objects, not the ones you saved. They have the same
-attributes, which is all that matters. A file can only hold text, so the objects
-themselves can never be saved, only a description of them.
-
-This is also a good example of a class and a dictionary each doing what they are good
-at. The dictionary is the shape for saving, and the class is the shape for working with
-the data while the program runs.
+On the way out, `to_dict()` converts each `Book` into a plain dictionary that `json.dump()` understands. On the way back in, `load_books()` reads those dictionaries and instantiates fresh `Book` objects with the same attributes.

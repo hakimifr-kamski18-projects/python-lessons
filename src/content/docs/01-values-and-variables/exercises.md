@@ -2,52 +2,10 @@
 title: Unit 01 exercises
 sidebar:
   label: Exercises
----
-Work through these in order. Warm-ups are quick. Core exercises are for you to work out. Predict before you run,
-every time.
-
+  order: 2
 ---
 
-## Before you start
-
-A few small things are used in many of the exercises below.
-
-**Showing a type.** Every value has a type (the kind of value it is). To see it, print
-the result of `type()`.
-
-```python
-print(type(42))
-```
-
-This shows `<class 'int'>`. The word after `class` is the type.
-
-**f-strings.** An f-string is a piece of text with the letter `f` right before the
-opening quote. Anything inside braces `{ }` is worked out and put into the text.
-
-```python
-name = "Ada"
-a = 3
-b = 4
-print(f"Hello {name}")
-print(f"{a} + {b} = {a + b}")
-```
-
-This prints `Hello Ada` and then `3 + 4 = 7`. Braces can hold a variable or a
-calculation. Without the `f`, or without the braces, Python prints the characters as
-they are.
-
-**Rounding when you print.** Put `:.2f` after the value, inside the braces, to show
-exactly 2 digits after the decimal point. `:.1f` shows 1 digit.
-
-```python
-price = 3.14159
-print(f"{price:.2f}")
-```
-
-This prints `3.14`.
-
-**Numbers and text.** You cannot glue a number to text with `+`. Use `str()` to turn
-the number into text first, as in `"Age: " + str(25)`. An f-string does this for you.
+Work through these exercises in order. Predict what each snippet will output before you run it, then check your prediction in Python.
 
 ---
 
@@ -55,7 +13,7 @@ the number into text first, as in `"Age: " + str(25)`. An f-string does this for
 
 ### 1.1 Predict the output
 
-Do not run these. Write down what each one prints, then check.
+Write down what each line prints before running the code:
 
 ```python
 a = 5
@@ -71,6 +29,8 @@ print(a ** b)
 
 ### 1.2 Predict the output, part two
 
+Trace what happens to `x` on each line and predict the final output:
+
 ```python
 x = 10
 x = 20
@@ -80,8 +40,7 @@ print(x)
 
 ### 1.3 What is the type?
 
-Write down `int`, `float`, `str` or `bool` for each one, then check by printing the
-result of `type()`, for example `print(type(42))`.
+Write down `int`, `float`, `str`, or `bool` for each value, then verify your answers by printing `type(...)` (for example, `print(type(42))`):
 
 - `42`
 - `42.0`
@@ -96,68 +55,56 @@ result of `type()`, for example `print(type(42))`.
 
 ### 1.4 Age in the year 2100
 
-Make a variable `birth_year` set to your birth year. Work out how old you will be in
-2100 and print a sentence about it using an f-string.
+Create a variable `birth_year` set to your birth year. Calculate how old you will be in 2100 and print a sentence about it using an f-string.
 
-Example output shape, yours will differ.
+Example output shape (your number will differ):
 
-```
+```text
 In 2100 I will be 104 years old.
 ```
 
 ### 1.5 Temperature conversion
 
-Celsius to Fahrenheit uses this formula.
+To convert Celsius to Fahrenheit, use this formula:
 
-```
+```python
 fahrenheit = celsius * 9 / 5 + 32
 ```
 
-Store a celsius temperature in a variable, work out the fahrenheit, and print both,
-rounded to one decimal place.
-
-Then change the celsius value and run it again without touching anything else.
+Store a Celsius temperature in a variable, calculate the Fahrenheit temperature, and print both values with Fahrenheit rounded to one decimal place. Then change the `celsius` variable to a different number and run the file again without editing any other line.
 
 ### 1.6 Split a bill
 
-Three friends share a bill of 187.50 and want to leave a 12 percent tip. Work out the
-tip, the total including the tip, and what each person pays. Print the bill, the tip, the
-total and the share of each person, all with two decimal places. Print the last one as
-`Each person pays 70.00`, with your own number.
+Three friends share a bill of `187.50` and want to leave a 12 percent tip. Calculate the tip, the total including the tip, and what each person pays. Print the bill, the tip, the total, and each person's share, all rounded to two decimal places. Print the final line in the format `Each person pays 70.00`.
 
-Watch out for operator precedence (which operation happens first) in `bill * 12 / 100`.
-Work it out on paper first, then check.
+Pay attention to operator precedence in `bill * 12 / 100`. Work it out on paper first, then verify it in Python.
 
 ### 1.7 Seconds into hours and minutes
 
-Given `total_seconds = 7385`, print how many hours, minutes and seconds that is. You
-will need `//` and `%`, and you will need to be careful about the order you do things
-in.
+Given `total_seconds = 7385`, calculate and print how many hours, minutes, and seconds that equals using `//` and `%`.
 
-Expected output.
+Expected output:
 
-```
+```text
 2 hours, 3 minutes, 5 seconds
 ```
 
 ### 1.8 Swap two variables
 
-Start with this.
+Start with these two variables:
 
 ```python
 a = "first"
 b = "second"
 ```
 
-Make it so that `a` holds `"second"` and `b` holds `"first"`, then print both.
+Write code so that `a` ends up holding `"second"` and `b` ends up holding `"first"`, then print both.
 
-There are two ways to do this. Try the way with a third variable first, because the
-reasoning is useful. After that, look up how `a, b = b, a` does the same in one line.
+Solve this using a third temporary variable first so you can see why the order of assignments matters. Once that works, look up how Python's one-line swap `a, b = b, a` achieves the same result.
 
 ### 1.9 Broken code
 
-The following is meant to print the price of 4 items at 12.50 each. It has three
-mistakes. Find them all before running anything, then fix them one at a time.
+This program is meant to print the total cost of 4 items at 12.50 each, but it contains three mistakes. Find all three before running the code, then fix them one at a time:
 
 ```python
 Item price = 12.50
@@ -172,48 +119,41 @@ print(f"Total: {total)
 
 ### 1.10 Pizza maths
 
-A pizza place sells small pizzas of radius 10 and large pizzas of radius 15. Both cost
-12 dollars. Work out the area of each with `3.14159 * radius ** 2` and print both areas
-and which one gives more area per dollar.
+A pizza shop sells small pizzas with radius `10` and large pizzas with radius `15`. Both cost 12 dollars. Calculate the area of each pizza using `3.14159 * radius ** 2`, then print both areas and state which size gives more area per dollar.
 
-### 1.11 Days, hours, minutes, seconds
+### 1.11 Days, hours, minutes, and seconds
 
-Take a large number of seconds, say `1000000`, and break it into days, hours, minutes
-and seconds. Print the result.
+Take `total = 1000000` seconds and break it down into days, hours, minutes, and seconds, then print the result:
 
-```
+```text
 1000000 seconds is 11 days, 13 hours, 46 minutes and 40 seconds
 ```
 
-This is the hardest of the arithmetic exercises. Write down the steps in English before
-writing any code. It is the same pattern as the hours and minutes one, applied four
-times.
+Write out the steps in plain English before you write any Python. It is the same `//` and `%` pattern from Exercise 1.7, applied across four units.
 
 ### 1.12 The silent bug
 
-Take your answer to 1.6 and change this line
+Take your solution to Exercise 1.6 and change this line:
 
 ```python
 print(f"Each person pays {each:.2f}")
 ```
 
-into this
+to this (removing the curly braces):
 
 ```python
 print(f"Each person pays each:.2f")
 ```
 
-Run it. There is no error. Write one or two sentences saying what happened, and why
-this kind of bug is worse than one that gives an error message. If your line in 1.6
-looked different, change your own version of it in the same way.
+Run the file. Notice that Python does not raise an error. Write one or two sentences explaining what happened and why this kind of bug is harder to catch than a crash.
 
 ---
 
 ## Check yourself
 
-You are ready for unit 02 if you can do these without notes.
+You are ready for Unit 02 when you can do these without looking at your notes:
 
-- Make a variable, change it, and print the new value.
-- Use `//` and `%` to split a number into parts.
-- Print a sentence containing a variable and a calculation using an f-string.
-- Say to yourself what `type()` returns for `5`, `5.0` and `"5"`, and why that matters.
+- Create a variable, reassign it, and print its updated value.
+- Use `//` and `%` to split a number into whole units and a remainder.
+- Print a sentence containing both a variable and a calculation using an f-string.
+- Explain what `type()` returns for `5`, `5.0`, and `"5"`, and why that distinction matters.

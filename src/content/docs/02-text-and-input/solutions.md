@@ -2,45 +2,41 @@
 title: Unit 02 solutions
 sidebar:
   label: Solutions
+  order: 3
 ---
+
 ## Warm-ups
 
 ### 2.1 What type comes back?
 
 ```python
-value = input("...") # str, always, no matter what is typed
-value = int(input("...")) # int, or a crash if they typed nonsense
-value = float(input("...")) # float, or a crash
-value = str(input("...")) # str, still
+value = input("...")          # str, always, no matter what the user types
+value = int(input("..."))     # int (or ValueError if input is not a whole number)
+value = float(input("..."))   # float (or ValueError if input is not a number)
+value = str(input("..."))     # str (redundant)
 ```
 
-The last one is the trick. `input()` already gives back a string, so wrapping it in `str()`
-changes nothing at all. It is harmless and completely pointless. Run it and check with
-`type()` to see this for yourself.
-
-Whatever the user types is text, even `25`, which is the characters 2 and 5. That is why
-`input()` always gives a string.
+The trick on the fourth line is that `input()` already returns a `str`, so wrapping it in `str()` does nothing at all.
 
 ### 2.2 Predict the slicing
 
 ```python
-word = "elephant" # e l e p h a n t
-                       # 0 1 2 3 4 5 6 7
+word = "elephant"
+# Positive:  0  1  2  3  4  5  6  7
+# Letters:   e  l  e  p  h  a  n  t
 ```
 
 | Expression | Result | Why |
 | --- | --- | --- |
-| `len(word)` | `8` | eight characters |
-| `word[0]` | `'e'` | first character, position zero |
-| `word[-1]` | `'t'` | last character |
-| `word[2:5]` | `'eph'` | positions 2, 3, 4. Stops before 5 |
-| `word[:4]` | `'elep'` | positions 0 to 3 |
-| `word[4:]` | `'hant'` | position 4 to the end |
-| `word[100:200]` | `''` | past the end of a slice is allowed, gives empty |
+| `len(word)` | `8` | 8 characters in total |
+| `word[0]` | `'e'` | First character (index 0) |
+| `word[-1]` | `'t'` | Last character |
+| `word[2:5]` | `'eph'` | Indices 2, 3, and 4 (stops before 5) |
+| `word[:4]` | `'elep'` | From start up to index 4 |
+| `word[4:]` | `'hant'` | From index 4 through the end |
+| `word[100:200]` | `''` | Slices past the end return an empty string without raising an error |
 
-If you got `'epha'` for `word[2:5]`, you are counting the end position as included.
-That is the most common slicing mistake. Say the rule to yourself: the start is included
-and the end is not.
+If you predicted `'epha'` for `word[2:5]`, remember that `stop` is exclusive: index `5` (`'a'`) is not included.
 
 ### 2.3 Predict the methods
 
@@ -57,42 +53,19 @@ text = " Hello World "
 | `text.replace("World", "there")` | `' Hello there '` |
 | `text.strip().count("l")` | `3` |
 
-The order in the third and fourth rows does not matter here, because `strip()` only
-removes spaces at the ends and `lower()` only changes letters. The order would matter for
-other pairs, for example `lower()` and then `title()` gives a different result from
-`title()` and then `lower()`.
-
-`count("l")` gives 3. There is one `l` in `Hello` and two in `World`. If you got 2, you
-only looked at `World`.
+Notice that `strip().lower()` and `lower().strip()` give the same result here because `strip()` only touches outer spaces while `lower()` only changes letters. With other method pairs (such as `lower()` and `title()`), order does change the output. Also note that `count("l")` finds 3 occurrences in total: two in `Hello` and one in `World`.
 
 ### 2.4 Spot the bug
 
-```python
-answer = input("Continue? ")
-```
+`answer == "yes"` requires an exact character-for-character match. If the user accidentally types `"yes "` with a trailing space, or `"Yes"` with a capital letter, the check fails even though it looks right on screen.
 
-If the user types exactly `yes` and then presses Enter, the answer is `'yes'` and the
-comparison works. The problem is that often they do not type exactly `yes`. They might
-type `yes ` with a space at the end, or `Yes` with a capital, or ` y`. The comparison
-`==` requires an exact match, character for character, and a space is a character.
-
-The way to see it.
-
-```python
-answer = input("Continue? ")
-print(repr(answer)) # 'yes ' <- the space at the end is right there
-```
-
-The fix.
+Printing `repr(answer)` reveals the hidden spaces (`'yes '`). Cleaning the input with `.strip().lower()` fixes both issues:
 
 ```python
 answer = input("Continue? ").strip().lower()
+if answer == "yes":
+    print("Continuing")
 ```
-
-Then `yes`, `Yes`, `YES`, ` yes ` all work, which is what the user expects.
-
-The `if` in the exercise is unit 03 material. If you have not met `if` yet, you can still
-find the problem with `print(repr(answer))` and `print(answer == "yes")`.
 
 ---
 
@@ -113,25 +86,16 @@ print(f"  {email}")
 print("=" * 28)
 ```
 
-Two useful asides here.
+Output for `Ada` and `Lovelace`:
 
-`"=" * 28` is string repetition. Multiplying a string by a number repeats it, which is
-much nicer than typing twenty eight equals signs.
-
-The email uses `f"{first}.{last}@example.com"` and then calls `.lower()` on the whole
-thing, which is simpler than lowercasing each piece separately. Either way works.
-
-Output for Ada Lovelace.
-
-```
+```text
 ============================
   ADA LOVELACE
   ada.lovelace@example.com
 ============================
 ```
 
-The width will not match if the name is very long. That is fine here. Making the badge
-line up for any length of name is a harder problem that this exercise does not ask for.
+`"=" * 28` builds the border using string repetition instead of typing 28 equals signs by hand, and calling `.lower()` on the entire formatted email string handles both names in one step.
 
 ### 2.6 Mad libs
 
@@ -143,10 +107,7 @@ adjective = input("Enter an adjective: ").strip()
 print(f"The {adjective} {noun} likes to {verb} in the rain.")
 ```
 
-Simple, and the only choice to make is where to `.strip()`. Every input gets one.
-
-Run it a few times with silly answers. Running a program again and again is how the
-syntax becomes familiar.
+Calling `.strip()` on each input ensures stray spaces around the user's words do not create awkward double spaces in the final sentence.
 
 ### 2.7 Rectangle
 
@@ -161,15 +122,9 @@ print(f"Area: {area:.1f}")
 print(f"Perimeter: {perimeter:.1f}")
 ```
 
-For width 2.5 and height 4, that gives an area of `10.0` and a perimeter of `13.0`.
+For `2.5` and `4`, this prints `Area: 10.0` and `Perimeter: 13.0`.
 
-The thing to check is `float` rather than `int`. If you used `int` and typed `2.5`,
-you get a `ValueError`, because `int()` refuses decimals. This is the same rule from the
-cheat sheet, showing up on its own.
-
-The second thing to check is `2 * (width + height)` rather than `2 * width + height`,
-which is a classic precedence slip. Compute both and compare. For 2.5 and 4,
-the correct answer is 13.0 and the wrong one is 9.0, so it shows up clearly.
+Using `float()` instead of `int()` is essential here because `int("2.5")` raises a `ValueError`. Also watch the parentheses in `2 * (width + height)`: writing `2 * width + height` without parentheses multiplies only `width` by 2 and gives `9.0` instead of `13.0`.
 
 ### 2.8 Age calculator
 
@@ -184,12 +139,9 @@ print(f"{name.title()}, in 2030 you will be {age_2030}.")
 print(f"In 2020 you turned {age_2020}.")
 ```
 
-Nothing tricky, and that is the point. It is a practice exercise for the `int`
-conversion. If you wrote `int(input(...))` on one line, that is fine now.
-
 ### 2.9 Initials
 
-For two names.
+Two-name version:
 
 ```python
 full_name = input("Full name: ").strip()
@@ -201,48 +153,35 @@ last_initial = parts[1][0].upper()
 print(f"{first_initial}.{last_initial}.")
 ```
 
-The double indexing `parts[0][0]` is the interesting part. Read it from left to right.
-Take the first item of the list, which is a string, then take the first character of
-that string. Say it to yourself. This idea of reaching inside something that is inside
-something else comes back often later.
+Read `parts[0][0]` from left to right: `parts[0]` grabs the first word from the list, and `[0]` grabs the first character of that word.
 
-For three names, add a middle line.
+Three-name version:
 
 ```python
+full_name = input("Full name: ").strip()
+parts = full_name.split()
+
+first_initial = parts[0][0].upper()
 middle_initial = parts[1][0].upper()
 last_initial = parts[2][0].upper()
+
+print(f"{first_initial}.{middle_initial}.{last_initial}.")
 ```
 
-Each version only works for its own number of names. With one name, the three name
-version stops with an `IndexError`. Handling any number of names needs a loop, which you
-will meet in unit 04.
+Notice that each version only works for its fixed number of names (entering fewer names causes an `IndexError`). Handling any number of names cleanly requires a `for` loop, which you will learn in Unit 04.
 
 ### 2.10 Word count
 
 ```python
 sentence = input("Enter a sentence: ").strip()
+words = sentence.split()
 
 print(f"Characters: {len(sentence)}")
-print(f"Words: {len(sentence.split())}")
+print(f"Words: {len(words)}")
 print(f"Title case: {sentence.title()}")
 ```
 
-For `the quick brown fox jumps over the lazy dog`, the answers are 43 characters and 9
-words.
-
-Check the count by hand. The character
-count is 43 because it counts the eight spaces as well as the letters. If you guessed
-35, you forgot the spaces.
-
-`len(sentence.split())` does two steps in one line. Write it in two lines if
-you find it hard to read.
-
-```python
-words = sentence.split()
-print(f"Words: {len(words)}")
-```
-
-That is the better habit at this stage. The all-in-one-line version can come later.
+For `the quick brown fox jumps over the lazy dog`, this outputs `43` characters (including the 8 spaces between words) and `9` words.
 
 ### 2.11 Username generator
 
@@ -259,16 +198,9 @@ username = f"{first_initial}{last_name}{number}".lower()
 print(f"Your username is {username}")
 ```
 
-For `Anna Smith` and `42`, this gives `asmith42`.
+For `Anna Smith` and `42`, this prints `Your username is asmith42`.
 
-`number` is left as a string on purpose here, because it is glued onto other text and
-never used in arithmetic. The exercise is testing this choice. Ask "does this need to be
-a number?" The answer is no, because it is pasted into a name.
-
-If you converted it to `int` and then got a `TypeError` when gluing it into the username,
-that is a useful mistake. You can fix it by converting it back with `str()`, or better,
-by not converting it in the first place. Try `str(number)` to see that it works, then
-decide which version you prefer and why.
+Notice that `number` stays a `str` here on purpose: we are never doing arithmetic with it, only placing it into a string of text. Converting it to `int` is unnecessary unless you actually need to calculate with it.
 
 ---
 
@@ -284,16 +216,9 @@ print(sentence.title())
 print(f"e appears: {sentence.count('e')}")
 ```
 
-For `the quick brown fox`, the three outputs are `the_quick_brown_fox`, `The Quick Brown
-Fox`, and `e appears: 1`.
-
-The interesting bit is `count('e')`. It is case sensitive, so it does not count `E`.
-Try it with a sentence containing a capital `E`. To count both kinds, call `.lower()` on
-the sentence first, as in `sentence.lower().count('e')`.
+Keep in mind that `count("e")` is case-sensitive and ignores capital `E`. To count both `'e'` and `'E'`, lowercase the sentence first: `sentence.lower().count("e")`.
 
 ### 2.13 Acronym
-
-For a four-word name, without a loop.
 
 ```python
 org = input("Organisation: ").strip()
@@ -303,10 +228,7 @@ acronym = parts[0][0] + parts[1][0] + parts[2][0] + parts[3][0]
 print(acronym.upper())
 ```
 
-For `North Atlantic Treaty Organization` this gives `NATO`.
-
-This only works for exactly four words. It is the best you can do without a loop. A loop
-(unit 04) will fix that.
+For `North Atlantic Treaty Organization`, this prints `NATO`. In Unit 04, you will be able to rewrite this with a loop so it works for an organisation name of any length.
 
 ### 2.14 Palindrome check
 
@@ -321,24 +243,7 @@ else:
     print("That is not a palindrome")
 ```
 
-(Again, `if` is unit 03. If you have not got there, just print both words and compare
-them by eye, or print `reversed_word == word`.)
-
-The key part is `word[::-1]`, which this course did not teach before. Start with the
-slices you already know, then extend.
-
-```
-word[0:3] start at 0, stop before 3, step forward by 1
-word[::2] start at the beginning, go to the end, step 2 (every other character)
-word[::-1] step backwards by 1, so the whole thing reversed
-```
-
-An empty start means "the beginning", an empty end means "the end", and `-1` as the step
-means "go backwards". So `[::-1]` is "the whole string, backwards".
-
-This is a common way to reverse a string in Python.
-
-The `.lower()` matters, so that `Racecar` also works. Try it without the `.lower()` and see.
+In `word[::-1]`, omitting `start` and `stop` while setting `step` to `-1` tells Python to start at the end of the string and step backwards one character at a time all the way through index `0`, producing a reversed copy. Lowercasing with `.lower()` ensures words like `Racecar` are recognised as palindromes too.
 
 ### 2.15 The invisible bug
 
@@ -351,13 +256,4 @@ else:
     print("Wrong, try again")
 ```
 
-A bug like this is worse than a crash because the program keeps running and there is no
-error message telling you what went wrong.
-
-Ask yourself how you would have found this bug if you had not been told where it was.
-Here are three ways. Print
-`repr(answer)` to see the hidden character. Print `len(answer)` and compare with
-`len("magic")`. Compare character by character. All three work.
-
-Finally, `.strip()` on every single `input()` you ever write is a very cheap
-and very effective habit.
+Without `.strip()`, typing `"magic  "` fails the equality check silently with no error message or line number pointing to the problem. Debugging tools like `repr(answer)` and `len(answer)` let you expose invisible whitespace immediately, and calling `.strip()` on `input()` prevents the issue in the first place.

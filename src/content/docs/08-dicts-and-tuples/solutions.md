@@ -1,8 +1,10 @@
 ---
-title: Unit 08 solutions
+title: Unit 08 Solutions
 sidebar:
   label: Solutions
+  order: 3
 ---
+
 ## Warm-ups
 
 ### 8.1 Predict the output
@@ -16,17 +18,12 @@ person = {"name": "Ada", "age": 36, "city": "London"}
 | `person["name"]` | `'Ada'` |
 | `len(person)` | `3` |
 | `"age" in person` | `True` |
-| `"Ada" in person` | `False`, it checks keys |
-| `"Ada" in person.values()` | `True`, this one checks the values |
+| `"Ada" in person` | `False` (`in` checks keys, not values) |
+| `"Ada" in person.values()` | `True` (this checks the values) |
 | `person.get("job")` | `None` |
 | `person.get("job", "none")` | `'none'` |
 
-Remember these two `in` lines. `"Ada" in person` is `False` because `"Ada"` is a
-value and `in` looks at keys by default. This is easy to get wrong, and the fix is
-`.values()`.
-
-You might expect `len(person)` to count the values or the characters. It counts
-key-value pairs, so three.
+Keep an eye on the two `in` checks. `"Ada" in person` is `False` because `"Ada"` is a value rather than a key, so checking values requires `.values()`. Also note that `len(person)` counts key-value pairs, which gives `3`.
 
 ### 8.2 Predict the output
 
@@ -37,33 +34,24 @@ counts["c"] = 3
 print(counts)
 ```
 
+Output:
+
 ```python
 {'a': 2, 'b': 2, 'c': 3}
 ```
 
-`counts["a"] += 1` is the same as `counts["a"] = counts["a"] + 1`, so it reads the
-current value, adds one, and puts it back under the same key. Then `counts["c"] = 3`
-creates a new key, since `"c"` was not there.
-
-The order of the output follows the order the keys were created, since modern Python
-dictionaries remember that. Do not rely on it, but do not be surprised by it.
+`counts["a"] += 1` reads the current value under `"a"`, adds `1`, and stores `2` back under `"a"`. Then `counts["c"] = 3` inserts a new key-value pair because `"c"` was not yet in the dictionary. Modern Python dictionaries preserve insertion order, so `"c"` appears at the end.
 
 ### 8.3 Unpacking
 
-It prints.
+Output:
 
 ```
 Ada 88
 Grace 95
 ```
 
-And `pairs[0]` on its own is a tuple, `('Ada', 88)`.
-
-The line `for name, score in pairs:` is doing two things at once. It takes each item in
-turn, which is a tuple of two things, and then splits it into two variables. The name
-and score are separated by the comma in the `for` line, matching the comma in the pair.
-
-Try `for item in pairs: print(item)` to see the tuple before unpacking.
+On its own, `pairs[0]` is the tuple `('Ada', 88)`. The loop header `for name, score in pairs:` iterates through each tuple and unpacks its two elements directly into `name` and `score`. If you want to see the raw tuples before unpacking, try `for item in pairs: print(item)`.
 
 ### 8.4 Find the bug
 
@@ -75,33 +63,23 @@ for score in scores:
     total += score
 ```
 
-The error is a `TypeError` about unsupported operand types for `+=`, `int` and `str`.
+This raises a `TypeError` for unsupported operand types for `+=`: `int` and `str`. Looping directly over a dictionary iterates over its keys, not its values, so `score` actually holds `"Ada"` on the first iteration. Naming the loop variable `score` made the bug harder to spot.
 
-The cause is that looping over a dictionary directly gives you the **keys**, not the
-values. So `score` holds `"Ada"` on the first pass, and adding a string to an integer is
-the same `TypeError` you met back in unit 01.
-
-The first fix, ask for the values.
+Fix 1, iterate over `.values()`:
 
 ```python
 for score in scores.values():
     total += score
 ```
 
-The second fix, loop over keys and look up each value.
+Fix 2, iterate over the keys and look up each value:
 
 ```python
 for name in scores:
     total += scores[name]
 ```
 
-Both are correct. The first is shorter and clearer when you want only the values. The
-second is what you need when you want the name as well, which is most of the time.
-
-There is a third way, which is `sum(scores.values())`.
-
-The variable name `score` is also misleading in the original, since it actually holds a
-name. A more accurate name would have made this bug easier to see.
+Both work well. The first is cleaner when you only need the values, while the second is handy when you need the key too. You can also compute the same total in one expression with `sum(scores.values())`.
 
 ### 8.5 Find the bug, part two
 
@@ -110,21 +88,14 @@ student = {"name": "Ada"}
 student = student["age"] = 36
 ```
 
-It fails with a `TypeError` about an `int` object not supporting item assignment.
+This fails with a `TypeError` stating that an `int` object does not support item assignment. Python evaluates chained assignments (`a = b = value`) from left to right, so it assigns `36` to `student` first. By the time it tries to run `student["age"] = 36`, `student` is the integer `36` rather than a dictionary.
 
-The line is a chained assignment, the same kind as `a = b = 0`, which means "give this
-value to both targets". Python assigns to the targets left to right, so `student` gets
-the number 36 first. By the time the second target runs, `student` is no longer a
-dictionary, it is an integer, and `36["age"] = 36` makes no sense.
-
-It should be two separate statements (one complete instruction each).
+Write two separate statements instead:
 
 ```python
 student = {"name": "Ada"}
 student["age"] = 36
 ```
-
-This is the ordinary way of adding a key. Write two separate statements.
 
 ---
 
@@ -153,24 +124,16 @@ while True:
     print()
 ```
 
-The `if name in phone_book` check is the point of the exercise. It is the safe way to
-look something up, and it lets you print a sensible message rather than crashing.
-
-The alternative using `.get`.
+Checking `if name in phone_book:` lets you print a clear message when a name is missing instead of crashing with a `KeyError`. You could also write:
 
 ```python
     number = phone_book.get(name, "no entry")
     print(f"{name}: {number}")
 ```
 
-Which is shorter, and it loses the ability to respond differently to a miss. Both are
-fine. Ask yourself which you prefer and why. The version with the `in` check is usually
-better when the two cases need different output.
+That is shorter, though the `if`/`else` version gives you more control when you want different output formatting for found vs missing entries.
 
-Here is one more case. The user types `ada` in lowercase, and the dictionary has
-`Ada`. That is a miss. If you want the lookup to be case insensitive, you either
-lowercase the keys when building the dictionary or lowercase both sides when comparing.
-This is the same kind of problem as the `strip()` and `lower()` issues from unit 02.
+Notice also that lookups are case-sensitive: typing `"ada"` will not match `"Ada"`. If you want case-insensitive lookups, store all keys in lowercase and call `.lower()` on the user's input before looking it up.
 
 ### 8.7 Word count
 
@@ -190,13 +153,7 @@ for word, count in counts.items():
     print(f"{word} {count}")
 ```
 
-For `the cat and the dog`, this prints `the 2`, then the others with 1.
-
-The `.lower()` is essential, since `The` and `the` would otherwise be different keys.
-`.split()` with nothing in the brackets already ignores extra spaces at the start, at the
-end and between words, so you never get an empty word.
-
-If you want the output in a fixed order, `for word in sorted(counts):`.
+Calling `.lower()` ensures `"The"` and `"the"` merge into the same key, and `.split()` with no arguments automatically ignores extra spaces at the ends or between words. If you want the words printed in alphabetical order, loop over `sorted(counts)` instead.
 
 ### 8.8 Two lists into a dictionary
 
@@ -212,21 +169,13 @@ for i in range(len(names)):
 print(result) # {'Ada': 88, 'Grace': 95, 'Alan': 72}
 ```
 
-The index loop is the right tool here, and this is a genuine case of needing the
-position, even though unit 06 said to avoid it. The reason is that you are walking two
-lists at once, so you need a shared index.
-
-There is a neater way, using `zip`, which unit 10 covers.
+Walking two lists at once is one of the genuine cases where an index loop is useful, because you need the same index `i` to pull matching elements from both lists. Later, in Unit 10, you will see an even shorter built-in way using `zip`:
 
 ```python
 result = dict(zip(names, scores))
 ```
 
-The answer to the second part of the exercise. In exercise 6.15 you were keeping two
-parallel lists and then trying to sort one while keeping the other in step. You should
-have built a single dictionary, or a list of dictionaries, so that the name and score
-travel together. Two parallel lists are a poor design from the start, and sorting them
-later does not fix that. This is why dictionaries exist.
+Looking back at exercise 6.15, keeping two parallel lists in step while sorting was awkward because names and scores really belong together. Storing them in a single dictionary or a list of dictionaries avoids that problem from the start.
 
 ### 8.9 Inventory
 
@@ -249,16 +198,7 @@ for count in inventory.values():
 print(f"Total items: {total}") # 28
 ```
 
-After the changes, the inventory is `{'apples': 9, 'cherries': 12, 'dates': 7}`, which
-adds up to 28.
-
-The `for count in inventory.values()` loop is the accumulator pattern from unit 04,
-applied to a dictionary. Note that `sum(inventory.values())` does the same thing in one
-line, and both are worth knowing.
-
-The distinction the exercise is testing. `len(inventory)` is 3, the number of kinds of
-fruit. The loop gives 28, the number of pieces of fruit. Those are different questions
-and it is easy to answer the wrong one by accident.
+After the updates, `inventory` is `{'apples': 9, 'cherries': 12, 'dates': 7}`, and the total number of items is `28` (which you could also compute with `sum(inventory.values())`). Notice the distinction between `len(inventory)`, which is `3` (the number of distinct fruit types), and `total`, which is `28` (the total quantity of fruit).
 
 ### 8.10 Letter frequency
 
@@ -279,21 +219,9 @@ for letter in sorted(counts):
     print(f"{letter} {counts[letter]}")
 ```
 
-For `hello`, the output is `e 1`, `h 1`, `l 2`, `o 1`, in alphabetical order.
+For `"hello"`, this prints `e 1`, `h 1`, `l 2`, `o 1` in alphabetical order because `sorted(counts)` sorts the keys before looping.
 
-The `continue` skips spaces. An alternative is to not count them at all.
-
-```python
-if character.isalpha():
-```
-
-This would also skip punctuation and digits, and is probably what you want in real
-code. `.isalpha()` is `True` if every character is a letter. It is the partner of
-`.isdigit()` from unit 04.
-
-Sorting the keys before printing is what gives the alphabetical order, since
-dictionaries remember insertion order and `hello` would otherwise come out as `h`, `e`,
-`l`, `o`.
+If you want to ignore punctuation and digits in addition to spaces, replace the space check with `if character.isalpha():`. `.isalpha()` returns `True` only for letters, much like `.isdigit()` from Unit 04 checks for digits.
 
 ### 8.11 Votes
 
@@ -333,19 +261,9 @@ if votes:
         print(f"\nTie between: {', '.join(winners)}")
 ```
 
-The counting uses `.get(name, 0) + 1`, the same counting pattern as in 8.7.
+Finding the highest vote count first and then collecting every candidate who matched `top_count` handles ties cleanly. A single pass that simply overwrote a `winner` variable whenever `count >= top_count` would silently pick only one of the tied candidates.
 
-The winner logic finds the top count first, then collects everyone who has that count.
-Doing it in that order is what handles ties correctly. A version that just tracked "the
-biggest so far" and overwrote the winner would silently pick whichever tied candidate
-came last, which is the wrong answer.
-
-Handling ties needs a little more code, and it gives a better answer. Real programs have
-many small cases like this.
-
-`", ".join(winners)` is the join from unit 02, doing real work. Inside the f-string, the
-quotes around `", "` are single quotes (`', '`) because the f-string itself uses double
-quotes. The inner quotes must be a different kind from the outer ones.
+Inside the f-string on the last line, `', '` uses single quotes so they do not clash with the double quotes wrapping the f-string.
 
 ### 8.12 Grade book
 
@@ -373,22 +291,7 @@ for name, subjects in grades.items():
     print(f"{name}: average {average:.1f}")
 ```
 
-The key line is the guard.
-
-```python
-if student not in grades:
-    grades[student] = {}
-```
-
-If the student is new, you have to create the inner dictionary before you can add
-anything to it. The next line `grades[student][subject] = score` reaches into the inner
-dictionary by name and adds a key, and it needs the inner dictionary to exist first.
-
-This is the same "create the container first" step as in 8.14, one level deeper. The idea
-of making sure the container exists before adding to it comes back often.
-
-The `title()` on the student name and the `lower()` on the subject keep the dictionary keys
-consistent, so `ada` and `Ada` do not become two different students.
+The `if student not in grades:` guard creates an empty inner dictionary whenever a new student is entered, so that `grades[student][subject] = score` has a dictionary to write into. Calling `.title()` on student names and `.lower()` on subjects keeps the keys consistent so `"ada"` and `"Ada"` do not end up as two separate entries.
 
 ### 8.13 Sort by value
 
@@ -405,7 +308,7 @@ for score, name in pairs:
     print(f"{name}: {score}")
 ```
 
-Output.
+Output:
 
 ```
 Grace: 95
@@ -413,17 +316,7 @@ Ada: 88
 Alan: 72
 ```
 
-The answer to the question. Python sorts lists by comparing them item by item, starting
-with the first. If the first items are equal, it compares the second, and so on. So
-putting the score first means the list is sorted by score. Putting the name first would
-sort alphabetically by name instead.
-
-That "compare the first, then the second to break ties" behaviour is useful. If two
-students tie on score, they are ordered by name. Because of `reverse=True`, the names come
-in reverse alphabetical order, so `[88, "Ada"]` and `[88, "Bob"]` print Bob first. Exercise
-8.15 explains this further.
-
-If you want ascending, drop the `reverse=True`.
+Python sorts lists of lists by comparing them element by element starting at index `0`, only looking at index `1` when the first elements are equal. Putting `score` first therefore sorts by score, whereas putting `name` first would sort alphabetically by name. Note that when two students tie on score, `reverse=True` also reverses the tie-breaking order of their names.
 
 ---
 
@@ -446,7 +339,7 @@ for letter in sorted(groups):
     print(f"{letter}: {', '.join(sorted(groups[letter]))}")
 ```
 
-Output.
+Output:
 
 ```
 a: apple, avocado
@@ -454,9 +347,7 @@ b: banana, blueberry
 c: cherry
 ```
 
-The `", ".join(...)` works here because the values are lists of strings. That
-combination of sorting, joining, and looping over a dictionary is a good consolidation
-of the last few units.
+Because each value in `groups` is a list of strings, you can sort each group and format it cleanly with `", ".join(...)`.
 
 ### 8.15 The most common word
 
@@ -475,38 +366,19 @@ for word, count in counts.items():
 
 pairs.sort(reverse=True)
 
-print(f"Most common: {pairs[0][1]} ({pairs[0][0]} times)")
-if len(pairs) > 1:
-    print(f"Second: {pairs[1][1]} ({pairs[1][0]} times)")
-```
-
-`word.strip(".,!?;:")` removes any of those characters from both ends of the word, so
-`dog.` becomes `dog`. A word such as `...` becomes an empty string. An empty string is
-falsy (it counts as `False` in an `if`), so `if word:` skips it.
-
-The `if len(pairs) > 1` check is there because a text with only one different word has no
-second most common word, and `pairs[1]` would crash with an `IndexError`.
-
-Answers to the questions.
-
-The second most common is `pairs[1]`, since the list is sorted by count.
-
-For a tie, the sort compares the second item of each pair, which is the word, and sorts
-them in reverse alphabetical order because of `reverse=True`. So for two words with the
-same count, whichever is later alphabetically comes first. Which one comes first does
-not matter here, but it is predictable. Remember that `reverse=True` on a list of pairs
-reverses the tie-breaking order too, which is sometimes not what you want.
-
-If you want ties broken alphabetically in the normal direction, you need to sort in
-two passes, or use a `key`. Both are beyond this course. The point is to know that the
-problem exists.
-
-The `pairs[0][1]` syntax is hard to read. Pulling it into variables first reads better.
-
-```python
 top_count, top_word = pairs[0]
 print(f"Most common: {top_word} ({top_count} times)")
+
+if len(pairs) > 1:
+    second_count, second_word = pairs[1]
+    print(f"Second: {second_word} ({second_count} times)")
 ```
+
+`word.strip(".,!?;:")` strips those punctuation characters from both ends of a word, so `"dog."` becomes `"dog"`. A token like `"..."` becomes an empty string `""`, and `if word:` skips it because empty strings evaluate to `False`.
+
+The `if len(pairs) > 1:` guard avoids an `IndexError` when the input contains only one unique word. Unpacking `pairs[0]` into `top_count, top_word` is also much easier to read than writing `pairs[0][1]` and `pairs[0][0]`.
+
+Because `pairs.sort(reverse=True)` compares the second element when counts tie, tied words are ordered in reverse alphabetical order. If you wanted highest count first but normal A-to-Z alphabetical order for ties, you would need a custom sort key or a two-pass sort.
 
 ### 8.16 Invert a dictionary
 
@@ -520,7 +392,7 @@ for key, value in original.items():
 print(inverted) # {1: 'a', 2: 'b', 3: 'c'}
 ```
 
-For the question about duplicate values.
+If two keys share the same value, the later one overwrites the earlier one:
 
 ```python
 original = {"a": 1, "b": 1}
@@ -531,12 +403,7 @@ for key, value in original.items():
 print(inverted) # {1: 'b'}
 ```
 
-Only one entry survives, because a dictionary cannot have duplicate keys. Setting
-`inverted[1]` twice just overwrites the first one, and the last key processed wins.
-
-This is a real problem with inverting a dictionary, and it shows that dictionaries
-keep every key unique. If you wanted to keep both, the values would have to be lists,
-which needs the same "create the empty list first, then append" step as in 8.14.
+Because dictionary keys must be unique, assigning to `inverted[1]` a second time simply replaces `"a"` with `"b"`. If you want to preserve all keys that shared a value, map each inverted key to a list of original keys using the grouping pattern from exercise 8.14.
 
 ### 8.17 Combined word count
 
@@ -547,12 +414,12 @@ def count_words(text):
         word = word.strip(".,!?;:")
         if word:
             counts[word] = counts.get(word, 0) + 1
-    return counts # return the result
+    return counts
 
 first = count_words(input("First text: "))
 second = count_words(input("Second text: "))
 
-combined = dict(first) # a copy of the first
+combined = dict(first)
 
 for word, count in second.items():
     combined[word] = combined.get(word, 0) + count
@@ -567,14 +434,7 @@ for word in sorted(combined):
         print(word)
 ```
 
-Two parts of this code need an explanation.
-
-`combined = dict(first)` makes a copy of the dictionary. Without it, `combined = first` would give the
-same dictionary a second name, and the next loop would modify `first` as well. That is
-the aliasing trap from unit 06, applying to dictionaries in exactly the same way.
-
-The final loop checks membership in both dictionaries. `word in first` works because
-`in` checks keys, which is what you want here.
+Notice `combined = dict(first)`, which creates a fresh copy of `first`. If you wrote `combined = first`, both variables would point to the exact same dictionary, and adding counts from `second` would mutate `first` too, breaking the `if word in first and word in second:` check at the end. That is the same aliasing pitfall you met with lists in Unit 06.
 
 ### 8.18 Word length histogram
 
@@ -591,15 +451,7 @@ for length in sorted(lengths):
     print(f"{length}: {'*' * lengths[length]}")
 ```
 
-For `the quick brown fox`, the output is `3: **` and `5: **`.
-
-Two points about this code. The keys of the dictionary are integers rather than strings, which
-dictionaries allow. And `'*' * count` is string repetition from unit 01, doing the
-actual bar chart.
-
-`sorted(lengths)` sorts the integer keys numerically, which is what you want. If the
-keys were strings, they would sort alphabetically, which would put `10` before `2`.
-Remember this whenever you sort numbers stored as text.
+For `the quick brown fox`, this prints `3: **` and `5: **`. Dictionaries accept integer keys just as easily as strings, and `sorted(lengths)` sorts integers numerically (unlike string keys, where `"10"` would come before `"2"`).
 
 ### 8.19 Tuples as keys
 
@@ -619,22 +471,6 @@ print(distance("Paris", "Berlin")) # 878
 print(distance("London", "Berlin")) # unknown
 ```
 
-The trick is normalising (putting data in a fixed form so two equal things really are
-equal). A lookup has to match the key exactly, and `("Paris", "London")` is not the same
-key as `("London", "Paris")`. So you put the two cities into a fixed order before the
-lookup. Sorting them alphabetically does that, so both orders produce the same key. The
-keys you store must be in that same order, which is why the data has `("Berlin", "Paris")`
-and not `("Paris", "Berlin")`.
+Dictionary lookups require an exact key match, so `("Paris", "London")` would not match `("London", "Paris")`. Normalizing the input by sorting the two city names alphabetically guarantees that both orders map to the exact same key, as long as the stored keys in `distances` follow the same convention.
 
-`sorted([city_a, city_b])` returns a list, and `tuple(...)` converts it back to a tuple,
-because a list cannot be a dictionary key. Try it without the `tuple` and read the
-error. It is a `TypeError` that mentions `unhashable type: 'list'`.
-
-A dictionary key must be something that cannot change, because Python files the key away
-by its contents. If the contents changed, Python could not find the key again. Lists can
-change, so they cannot be keys. Tuples cannot change, so they can. (Python calls a value
-that cannot change in this way hashable.)
-
-Normalising data before comparing it, so that two things that should be equal really
-are, is useful far beyond this exercise. The `strip().lower()` on input from unit 02 is
-the same idea.
+Notice the `tuple(...)` call around `sorted([city_a, city_b])`. Because `sorted()` returns a list, trying to use it directly as a dictionary key raises `TypeError: unhashable type: 'list'`. Python computes a hash from a dictionary key's contents so it can find entries quickly; mutable objects like lists cannot be hashed because their contents could change after being inserted. Immutable tuples can be hashed, which is why they make valid dictionary keys.

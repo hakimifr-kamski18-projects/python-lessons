@@ -1,391 +1,243 @@
 ---
 title: Glossary
 ---
-The difficult words used in this course, explained in the shortest way that works. If a
-word is not here and it is still confusing, look it up or search for it online. Add
-the word `python` to your search.
 
-This course uses one word for each idea, the same word every time. If you see
-"argument" and "parameter" in the same sentence, that is on purpose, and this page
-tells you the small difference.
+This page explains the programming terms used throughout the course in plain language. If you run into a term elsewhere that is not listed here, search for it online with the word `python` added to your query.
 
----
+## Values and types
 
-## The ones about values
+**value** is a piece of data that a program works with, such as `25`, `"hello"`, or `[1, 2]`.
 
-**value** — a piece of data. `25`, `"hello"`, `[1, 2]`.
+**variable** is a name that refers to a value. Writing `age = 25` creates a variable called `age` and points it at `25`.
 
-**variable** — a name for a value. `age = 25` makes a variable called `age`.
+**type** is the category a value belongs to, such as integer, string, or list. You can check any value's type with `type(x)`.
 
-**type** — what kind of value something is. Check it with `type(x)`.
+**int** (short for integer) is a whole number with no decimal point, such as `25` or `-4`.
 
-**int** — a whole number. `25`. Short for integer.
+**float** (short for floating-point number) is a number with a decimal point, such as `1.75` or `3.0`.
 
-**float** — a number with a decimal point. `1.75`. It is called a float for
-historical reasons and the name does not mean anything useful.
+**string** (`str`) is a sequence of characters wrapped in quotes, such as `"hello"`.
 
-**string** — text, in quotes. `"hello"`. Short for "string of characters".
+**boolean** (`bool`) is a value that is either `True` or `False`.
 
-**boolean** — a value that is either `True` or `False`. Named after a mathematician
-called Boole.
+**None** is Python's special value representing the absence of a value. A function that finishes without a `return` statement returns `None`.
 
-**None** — the value that means "nothing here". What you get back from a function
-that forgot to `return`.
+**literal** is a value written directly in your source code, such as `25` or `"hello"`. A variable name like `age` is not a literal.
 
-**literal** — a value written directly in the code, like `25` or `"hello"`. A name
-such as `age` is not a literal.
+**truthy and falsy** describe how a non-boolean value behaves when tested inside an `if` or `while` condition. Falsy values count as `False` and include `0`, `0.0`, `""`, `[]`, `{}`, and `None`. Almost everything else is truthy and counts as `True`.
 
-**truthy and falsy** — how a value counts inside an `if`. Falsy values count as
-`False`. They are `0`, `""` (empty text), `[]` (an empty list) and `None`. Almost
-everything else is truthy.
+**f-string** is a string prefixed with `f` that lets you embed expressions inside curly braces, such as `f"Hi {name}"`.
 
-**f-string** — text with an `f` in front, where `{}` holds a value. `f"Hi {name}"`.
+**concatenate** means to join two strings end to end with `+`, such as `"Ada" + " Lovelace"`. You will also see this word in Python's own `TypeError` messages.
 
-**title case** — every Word Starts With A Capital Letter. `"ada lovelace".title()`
-gives `"Ada Lovelace"`.
+**title case** is text where every word starts with a capital letter. Calling `"ada lovelace".title()` returns `"Ada Lovelace"`.
 
-**newline** — the invisible character that ends a line. Written `\n` inside text. Each
-line you read from a file ends with one.
+**newline** is the invisible character that marks the end of a line of text. Inside a string it is written as `\n`, and every line read from a file ends with one.
 
-**escape character** — a backslash `\` followed by a letter, which stands for a
-special character. `\n` is a newline and `\t` is a tab.
+**escape character** is a backslash `\` followed by a character that represents something special inside a string, such as `\n` for a newline or `\t` for a tab.
 
-**trailing** — at the end. A trailing space is a space at the end of the text, which
-you cannot see.
+**trailing** means appearing at the end. A trailing space is an invisible space at the end of a string, and a trailing comma is a comma after the last item in a tuple or list.
 
-**repr** — a function that shows a value the way it is written in code, with quotes
-and hidden spaces visible. `print(repr("hi "))` shows `'hi '`.
+**repr** is a built-in function that shows a value the way it would be written in Python code, with quotes and escape characters visible. Calling `print(repr("hi "))` prints `'hi '`.
 
-**case sensitive** — treating `A` and `a` as different. Python names and text
-comparisons are case sensitive.
+**case sensitive** means uppercase and lowercase letters are treated as different. Both variable names and string comparisons in Python are case sensitive.
 
-**normalise** — change text into one standard form, so that two things that mean the
-same become equal. For example `.strip().lower()` on an answer.
+**normalise** means converting text into a consistent standard form before comparing or storing it, such as calling `.strip().lower()` on user input.
 
----
+## Collections and sequences
 
-## The ones about storing things
+**list** is an ordered, mutable collection of items written in square brackets, such as `[1, 2, 3]`.
 
-**list** — an ordered collection whose contents you can change. `[1, 2, 3]`.
+**dictionary** (`dict`) is a mutable collection of key-value pairs where you look up values by key, such as `{"Ada": 88}`.
 
-**dictionary** — a collection you look things up in by name. `{"Ada": 88}`.
+**tuple** is an ordered, immutable collection of items written in parentheses, such as `(3, 4)`.
 
-**tuple** — like a list, but it cannot be changed. `(3, 4)`. Said like "tupple", to
-rhyme with "couple".
+**unpacking** is assigning the items of a tuple, list, or other sequence into separate variables at once. Writing `x, y = point` unpacks a two-item tuple, and `for a, b in pairs:` unpacks each pair in a loop.
 
-**unpack** — take a group apart into separate variables. `x, y = point` unpacks the
-tuple `point`. `for a, b in pairs:` unpacks each pair in turn.
+**key** is the unique identifier used to store and look up a value in a dictionary.
 
-**key** — the name you use to look something up in a dictionary.
+**index** is an integer position inside a sequence such as a list, string, or tuple. Indices start at `0`, so the first item is at index `0` and the last item is at index `-1`.
 
-**index** — a position in a list or string. Positions start at zero, so the first
-item is at index 0.
+**slice** is a subsequence extracted from a list, string, or tuple using `[start:stop:step]`, such as `name[1:4]` or `items[::-1]`.
 
-**slice** — a piece cut out of a list or string. `name[1:4]`.
+**sequence** is an ordered collection whose items can be accessed by index and iterated over. Strings, lists, and tuples are all sequences.
 
-**sequence** — anything with items in an order that you can walk through. Strings,
-lists and tuples are sequences.
+**swap** means exchanging the values of two variables. In Python you can do this in one line with `a, b = b, a`.
 
-**swap** — trade the values of two variables. In Python, `a, b = b, a`.
+**nested** means placed inside another structure of the same kind, such as a list inside a list, a dictionary inside a dictionary, or a loop inside a loop.
 
-**nested** — put inside another one. A list inside a list is nested.
+**in place** means modifying an existing object directly rather than creating a new one. `items.sort()` sorts a list in place, while `sorted(items)` leaves the original untouched and returns a new list.
 
-**in place** — changed directly, without making a new copy. `sort()` changes a list
-in place. `sorted()` does not.
+**alias** is a second variable referring to the exact same object in memory. Writing `b = a` on a list makes `b` an alias of `a`, so mutating one mutates both.
 
-**alias** — a second name for the same list (or dictionary). `b = a` makes `b` an alias
-of `a`, so changing one changes both. It is not a copy.
+**pair** is a two-element group of related values, such as `("Ada", 88)`.
 
-**pair** — two values that belong together, such as `("Ada", 88)`.
+**parallel lists** are two or more lists where the items at the same index belong together, such as a list of names and a matching list of scores.
 
-**parallel lists** — two lists where the item at position 0 in one belongs with the
-item at position 0 in the other.
+**hashable** describes an immutable value that Python can use as a dictionary key. Strings, numbers, and tuples of hashable items are hashable, while lists are not.
 
-**hashable** — a value that cannot be changed, so it is allowed as a dictionary key.
-Text, numbers and tuples are hashable. Lists are not.
+## State and iteration
 
----
+**mutable** means a value can be modified after it is created. Lists and dictionaries are mutable.
 
-## The ones about changing things
+**immutable** means a value cannot be modified after it is created. Strings, integers, floats, and tuples are immutable, so "changing" a string always produces a brand new string.
 
-**mutable** — can be changed after it is made. Lists and dictionaries are mutable.
+**assignment** is binding a variable name to a value with `=`. Assigning to an existing variable replaces what it previously pointed to.
 
-**immutable** — cannot be changed after it is made. Strings and tuples are
-immutable. Once you make a string, it stays that way. To "change" it you build a
-new one.
+**initialise** means giving a variable its starting value before using it. Initialising `total` to `0` means writing `total = 0` before a loop.
 
-**assignment** — putting a value into a variable, with `=`. Assignment replaces
-whatever was in the variable before.
+**iterate** means moving through the items of a collection or sequence one by one, usually with a `for` loop. Each single pass through the loop is an **iteration**, and any object you can loop over is called an **iterable**.
 
-**initialise** — give something its first value. "Initialise `total` to 0" means
-write `total = 0` before the loop.
+**increment** means adding 1 to a numeric variable, usually with `count += 1`.
 
-**increment** — add one to something. `count += 1`. It comes from a Latin word. If
-you are adding something other than 1, say "add to" instead.
+**accumulator** is a variable that collects a running result across iterations of a loop, such as `total` when summing numbers or a list that you append to on each pass.
 
-**accumulator** — a variable you add to on every pass of a loop. It accumulates,
-meaning it collects more and more. `total` in a sum is an accumulator.
+**pattern** is a reusable coding structure that shows up across many problems, such as the accumulator pattern or the dictionary counting pattern.
 
-**pattern** — a way of writing code that you use again and again. The counting pattern
-and the accumulator are two.
+**trace** means stepping through a loop or function by hand on paper, recording each variable's value after every line or iteration.
 
-**trace** — follow a loop by hand on paper, with one column for each variable and one
-row for each pass.
+**off-by-one** is a common bug where a loop runs one time too many or too few, or an index is shifted by one. Remembering that `range(5)` stops at `4` helps prevent these.
 
-**off-by-one** — a mistake where a loop or a position is one too many or one too few.
-`range(5)` stops at 4, not 5.
+**edge case** is an unusual or boundary input, such as an empty list, an empty string, or zero, that can break code that works fine on ordinary inputs.
 
-**edge case** — an unusual input at the edge of what is allowed, like an empty list or
-zero. Test it on purpose.
+## Expressions and control flow
 
----
+**operator** is a symbol or keyword that performs an operation on values, such as `+`, `-`, `==`, `and`, or `in`.
 
-## The ones about doing things
+**operand** is a value that an operator works on. In `2 + 3`, both `2` and `3` are operands.
 
-**operator** — a symbol that does something to values. `+`, `-`, `==`, `and`.
+**expression** is any piece of code that evaluates to a value. Both `2 + 3` and `"hello"` are expressions.
 
-**operand** — one of the values an operator works on. In `2 + 3`, both `2` and `3`
-are operands.
+**statement** is a complete instruction that Python executes, such as an assignment (`x = 5`), an `if` block, or a `return`.
 
-**expression** — anything that produces a value. `2 + 3` is an expression, and so is
-`"hello"`.
+**precedence** is the order in which Python evaluates operators when an expression has more than one. In `2 + 3 * 4`, multiplication has higher precedence than addition, so the result is `14`.
 
-**statement** — one complete instruction. `x = 5` is a statement.
+**condition** is an expression evaluated as `True` or `False` to decide whether an `if` branch or `while` loop should run.
 
-**precedence** — which operation happens first. In `2 + 3 * 4` the multiplication
-has higher precedence, so it happens first and the answer is 14.
+**evaluate** means computing the resulting value of an expression. When we say Python evaluates the right side of `=` first, it finishes calculating that value before storing it in the variable on the left.
 
-**condition** — something that comes out `True` or `False`. An `if` runs on a
-condition.
+**branch** is one possible path through an `if` / `elif` / `else` structure. Only one branch runs.
 
-**evaluate** — work out the value of. "Python evaluates the right side first" means
-it works out the right side first.
+**keyword** is a word reserved by Python's syntax, such as `if`, `for`, `def`, `class`, and `return`. Keywords cannot be used as variable names.
 
-**branch** — one of the paths in an `if`. The `if`, each `elif` and the `else` are
-branches. Only one of them runs.
+**side effect** is anything a function does besides returning a value, such as printing to the screen, writing to a file, or mutating a list passed into it.
 
-**keyword** — a word that Python has reserved for itself, such as `if`, `for`, `def`
-and `return`. You cannot use it as a variable name.
+## Functions
 
-**side effect** — something a function does besides giving back a value, such as
-printing or changing a list.
+**function** is a named, reusable block of code defined with `def` that can take inputs and return a result.
 
----
+**method** is a function that belongs to an object and is called using dot notation, such as `name.upper()`. Methods you define yourself live inside a `class` and take `self` as their first parameter.
 
-## The ones about functions
+**call** means executing a function or method by writing its name followed by parentheses, such as `greet("Ada")`.
 
-**function** — a named block of code you can run whenever you like. Made with `def`.
+**parameter** is the variable name listed in a function's `def` line that receives an input. In `def greet(name):`, `name` is the parameter.
 
-**method** — a function that belongs to a value, written after a dot. In
-`name.upper()`, `upper` is a method of the string `name`. The methods you write
-yourself go inside a class, and their first parameter is `self`.
+**argument** is the actual value you pass into a function when you call it. In `greet("Ada")`, `"Ada"` is the argument.
 
-**call** — run a function. `greet()` calls `greet`.
+**return value** is the value a function hands back to its caller using `return`. Unlike `print()`, which only displays text on screen, a return value can be stored in a variable or passed into another expression.
 
-**parameter** — the name in the function definition that receives a value. In
-`def greet(name):`, `name` is the parameter.
+**default argument** is a fallback value specified in a function definition and used when the caller omits that argument, such as `greeting="Hello"` in `def greet(name, greeting="Hello"):`.
 
-**argument** — the value you actually pass in. In `greet("Ada")`, `"Ada"` is the
-argument.
+**keyword argument** is an argument passed by naming its parameter explicitly in the call, such as `greet(name="Ada")`.
 
-The difference is small. Parameter is the name in the definition, argument is the
-real value you pass. Nobody will be confused if you mix them up.
+**scope** is the region of a program where a variable name can be seen and used. Variables created inside a function are only in scope inside that function.
 
-**return** — hand a value back from a function to whatever called it. Different from
-`print`, which only shows it on the screen.
+**local** describes a variable or parameter created inside a function. It exists only while that function is running and cannot be accessed from outside.
 
-**default argument** — a value used when the caller does not give one.
-`def greet(name, greeting="Hello")` has a default of `"Hello"`.
+**global** describes a variable created at the top level of a file, outside any function or class, so it exists for the lifetime of the program.
 
-**keyword argument** — passing a value by naming the parameter.
-`greet(name="Ada")`.
+**docstring** is a string literal placed as the first statement inside a function, class, or module to document what it does.
 
-**scope** — which parts of the program can see a variable. A variable made inside a
-function is only in scope inside that function.
+## Errors and exceptions
 
-**local** — only exists inside the function where it was made.
+**bug** is a mistake in a program that causes it to crash or produce the wrong result.
 
-**global** — exists for the whole program, not just inside one function.
+**exception** is an error detected while a program is running, such as `ValueError` or `ZeroDivisionError`. Unit 05 covers how to handle them.
 
-**docstring** — a short note at the top of a function saying what it does. Written
-as a string, not a comment.
+**try / except** is a Python construct for handling exceptions. Code that might fail goes inside `try`, and the matching `except` block defines how to recover if a specific exception type is raised.
 
----
+**catch** means intercepting an exception with an `except` block so the program can handle it instead of crashing.
 
-## The ones about errors
+**bare except** is an `except:` clause with no exception type specified. Avoid it, because it silently catches everything, including typos and bugs in your own code.
 
-**bug** — a mistake in a program. Everyone makes them, every day.
+**raise** means triggering an exception. Python raises exceptions automatically when something goes wrong, and you can raise them yourself with `raise ValueError("message")`.
 
-**exception** — Python's word for an error that happens while the program is
-running. Unit 05 is about them.
+**traceback** is the error report Python prints when an unhandled exception stops a program, starting with `Traceback (most recent call last)`. Read it from the bottom up.
 
-**try / except** — `try` runs code that might fail, and `except` says what to do if one
-named type of error happens. `except ValueError:` handles only a `ValueError`.
+**caret** is the `^` symbol that Python prints under a line of code in a `SyntaxError` or traceback to point at where the problem was detected.
 
-**catch** — handle an error with `except`, so the program does not stop.
+**syntax** is the set of grammar rules that defines valid Python code. If a file has a syntax error, Python refuses to run any of it until the error is fixed.
 
-**bare except** — an `except:` with no type after it. It catches every error, including
-typos in your own code, so do not use it.
+**whitespace** refers to spaces, tabs, and blank lines. In Python, leading whitespace at the start of a line defines code structure.
 
-**raise** — start an error. Python raises an error when something goes wrong, so "it
-raises a `ValueError`" means that error happened. You can also do it yourself with
-`raise ValueError("message")`.
+**indentation** is the leading spaces at the start of a line that group statements into blocks under `if`, `for`, `while`, `def`, and `class`. Use four spaces per level.
 
-**traceback** — the text Python prints when a program stops with an error. It starts
-with the words `Traceback (most recent call last)`. Read it from the bottom up.
+## Organising code and problem solving
 
-**caret** — the `^` mark. In a SyntaxError it points at the spot where Python got
-confused.
+**module** is a Python file containing reusable functions, classes, or variables that you can load into another file with `import`. Both standard library tools like `random` and your own `.py` files are modules.
 
-**syntax** — the rules about what valid Python looks like. A syntax error means the
-file is not valid Python, so none of it runs.
+**import** is the statement that loads a module so your code can use what it defines.
 
-**whitespace** — spaces, tabs and blank lines. In Python, whitespace at the start of
-a line is part of the code, not decoration.
+**comment** is a note for human readers starting with `#`. Python ignores comments completely when running your code.
 
-**indentation** — the spaces at the start of a line. Four spaces, always.
+**prompt** is the message shown to the user when asking for input, such as `"Name? "` in `input("Name? ")`.
 
----
+**editor** is the application where you write, save, and run your Python files.
 
-## The ones about organising code
+**console** is the text panel or window where your program prints output and reads keyboard input. It is also called a terminal or shell.
 
-**module** — a file of code you can import and use. `random`, `json`, and your own
-files.
+**parse** means analysing raw text and converting it into structured data your program can work with, such as turning a line of CSV text or JSON into Python lists and dictionaries.
 
-**import** — pull a module into your program so you can use it.
+**type hint** is an optional annotation that notes what type a parameter or return value is expected to have, such as `def double(n: int) -> int:`. Python does not enforce type hints at runtime, and this course does not require them.
 
-**comment** — a note for humans, starting with `#`. Python ignores it completely.
+**refactor** means reorganising or cleaning up existing code to make it clearer without changing what it does.
 
-**prompt** — the text shown to ask the user for something. In `input("Name? ")`, the
-prompt is `Name? `.
+**boilerplate** is standard, repetitive code that you include in many files with little change, such as the `if __name__ == "__main__":` guard.
 
-**editor** — the program where you type and run your code.
+**validation loop** is a loop (typically `while True` with `try` and `except`) that keeps prompting the user until they provide valid input. Unit 05 introduces this pattern.
 
-**console** — the window or panel where a program shows its output and where you can
-type. Also called the terminal or the shell.
+**guard** is an early check at the start of a function or block that handles an invalid or edge case right away, such as checking `if not items:` before computing an average.
 
-**type hint** — a note in the code about which type a value should have, like
-`def f(n: int)`. Python does not enforce it. Not taught in this course.
+**algorithm** is a clear, step-by-step procedure for solving a problem.
 
-**refactor** — change the code without changing what it does. You do it to make the
-code clearer.
+**binary search** is an efficient search algorithm for sorted data that repeatedly cuts the remaining search range in half.
 
-**boilerplate** — fixed code you copy and paste every time without changing much.
-The `if __name__ == "__main__":` block is boilerplate.
+**recursion** is a technique where a function solves a problem by calling itself on a smaller version of the same problem until it reaches a stopping case.
 
-**validation loop** — a loop that asks again until the answer is valid. Usually
-`while True` with `try`, `int(input())` and `break`, from unit 05.
+**comprehension** is a compact syntax for building a list, dictionary, or set from an iterable in a single expression. It is not required in this course, though you will see it often in Python code.
 
-**guard** — a check at the top of a block that stops something bad happening. The
-`if not items:` check before a loop is a guard.
+**library** is a collection of pre-written modules you can use in your own programs. Python's standard library comes built in with Python itself.
 
-**algorithm** — a set of steps for solving a problem. A recipe is an algorithm.
+**deprecated** describes a feature or function that still works for now but is considered outdated and may be removed in a future version.
 
-**binary search** — cutting the range in half again and again to find something
-fast. Guess 50, then 25 or 75, and so on.
+## Classes and inheritance
 
-**recursion** — a function that calls itself.
+**class** is a blueprint for creating your own custom type of value, defining its attributes and methods with the `class` keyword. Unit 11 covers classes in detail.
 
-**comprehension** — a short way of writing a loop that builds a list. Not taught in
-this course, but you will see it.
+**object** is a value in Python that bundles data and behaviour together. Every value in Python is an object, which is why error messages say things like `'str' object`.
 
-**library** — a collection of code somebody else wrote, ready to use. The standard
-library is the one that comes with Python.
+**instance** is a specific object created from a class. Running `account = BankAccount("Ada")` creates an instance of `BankAccount`.
 
----
+**instantiate** means creating a new instance of a class by calling the class like a function, such as `BankAccount("Ada")`.
 
-## The ones about classes
+**attribute** is a variable attached to an object and accessed with a dot, such as `account.balance`.
 
-**class** — a way to make your own type of value, with its own data and its own
-methods. Made with `class`, like `class BankAccount:`. Unit 11 is about them.
+**self** is the conventional name for the first parameter of every method in a class. It refers to the specific instance the method was called on, so attributes are accessed as `self.balance`.
 
-**object** — one value made from a class. `account = BankAccount("Ada")` makes an
-object. Every value in Python is an object, which is why errors say `'str' object`.
+**`__init__`** (often pronounced "dunder init") is the special method that Python runs automatically when you create a new instance of a class, used to set up its initial attributes.
 
-**instance** — another word for object. An object made from `BankAccount` is an
-instance of `BankAccount`. This course mostly says object.
+**`__str__`** is the special method that returns the human-readable string `print()` displays for an instance of your class.
 
-**attribute** — a variable that belongs to an object, written after a dot.
-`account.balance` is an attribute.
+**inheritance** is defining a new class based on an existing one so the new class automatically receives its attributes and methods. Unit 12 covers inheritance.
 
-**self** — the name a method uses for the object it was called on. It is always the
-first parameter of a method, and attributes inside the class are written
-`self.balance`.
+**parent class** is the existing class that another class inherits from. In `class Dog(Animal):`, `Animal` is the parent class. Other resources also call this a base class or superclass.
 
-**`__init__`** — the method that sets up a new object. Python runs it by itself when you
-create the object, so it is where the attributes get their first values. Two
-underscores on each side. People say it as "dunder init".
+**child class** is a new class that inherits from a parent class and can extend or customise its behaviour. In `class Dog(Animal):`, `Dog` is the child class, also called a subclass.
 
-**`__str__`** — the method that gives the text `print()` shows for an object.
+**override** means defining a method in a child class with the same name as one in the parent class so the child's version runs instead.
 
-**inheritance** — making a new class from one that already exists, so the new class
-gets all of its methods. Unit 12 is about it.
+**super()** gives a child class access to methods on its parent class, most commonly used in `super().__init__(...)` to run the parent's setup code.
 
-**parent class** — the class that another class is made from. In `class Dog(Animal):`,
-`Animal` is the parent class. Other tutorials say base class or superclass.
+**isinstance** is a built-in function that checks whether an object is an instance of a given class or one of its child classes, such as `isinstance(rex, Animal)`.
 
-**child class** — a class made from a parent class. In `class Dog(Animal):`, `Dog` is
-the child class. It gets everything the parent has, and can add or change things.
-Other tutorials say subclass.
-
-**override** — replace a method from the parent class, by writing a method with the same
-name in the child class. The child's version is the one that runs.
-
-**super()** — gives you the parent class from inside a child class.
-`super().__init__(name)` runs the parent's `__init__`.
-
-**isinstance** — a function that checks the type of an object. `isinstance(rex, Dog)`
-is `True` if `rex` is a `Dog`, or an object of a child class of `Dog`.
-
-**polymorphism** — many types of object answering the same method call, each in its own
-way. A list of shapes where every shape has its own `area()` is an example. This course
-does not use the word, but other tutorials do.
-
----
-
-## Words this course does not use, on purpose
-
-These are common in tutorials and in real code, and this course replaces them with
-something simpler. If you meet one, come back to this list.
-
-**iterate** — This course says "go through the items" instead. It means the same
-thing.
-
-**concatenate** — This course says "glue together" or "join". Python's own error
-messages use "concatenate", so you will see it in a `TypeError`.
-
-**parse** — This course says "read" or "work out". It means taking text apart and
-understanding its structure.
-
-**instantiate** — creating an object from a class. This course says "create an
-object" instead.
-
-**deprecated** — old and no longer recommended. You will see it in documentation.
-
-**terminate** — stop. This course says stop.
-
-**utilise** — use.
-
-**implement** — write. "Implement a function" just means "write a function".
-
-**invoke** — call. "Invoke a function" means "call a function".
-
-**redundant** — not needed, because something else already does it.
-
-**verbose** — too long. This course says "more code than it needs".
-
-**concise** — short. This course says "short".
-
-**explicit** — stated clearly, written out. This course says "spelled out".
-
-**implicit** — not stated, but understood. This course says "not written down".
-
-**arbitrary** — any value would do, it does not matter which. This course says
-"any" or "does not matter".
-
-**ambiguous** — could mean more than one thing. This course says "unclear".
-
-**caveat** — a warning. This course says "warning" or "but there is a catch".
-
-**boilerplate** is above, and it is the one exception, because there is no shorter
-way to say it.
+**polymorphism** is the ability for different classes to respond to the same method call in their own ways, such as a list containing both `Dog` and `Cat` instances where calling `pet.speak()` does the right thing for each one.

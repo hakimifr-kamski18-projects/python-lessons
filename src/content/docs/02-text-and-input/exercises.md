@@ -2,45 +2,10 @@
 title: Unit 02 exercises
 sidebar:
   label: Exercises
----
-Predict before you run. Convert before you calculate.
-
+  order: 2
 ---
 
-## Before you start
-
-A few small tools that the exercises below use.
-
-`repr(x)` gives `x` as Python would write it, with quotes around text. It makes hidden
-spaces visible. `print("hi ")` shows `hi`, but `print(repr("hi "))` shows `'hi '`, and
-now you can see the space at the end.
-
-A slice can leave out its start or its end. `name[:2]` means "from the beginning to
-position 2" and `name[2:]` means "from position 2 to the end". A slice that goes past the
-end does not give an error. It gives whatever is there, so `"cat"[0:100]` is `"cat"`.
-
-You can put methods (commands that belong to a value) one after another. Python runs them
-from left to right, and each one works on the result of the one before it.
-
-```python
-text = "  Ada  "
-print(text.strip().lower())   # first strip, then lower: ada
-print("hello".count("l"))     # how many times "l" appears: 2
-```
-
-`split()` cuts text into a list, which is several values kept in order. Square brackets
-pick one value out of it, starting at 0.
-
-```python
-parts = "ada lovelace".split()
-print(parts[0])      # ada
-print(parts[1][0])   # l  (the first letter of the second value)
-```
-
-Multiplying text by a number repeats it, so `"=" * 3` is `"==="`.
-
-Two exercises use `if` and `==`, which you will learn properly in unit 03. For now, copy
-the `if` lines as they are and put your attention on the text.
+Predict what each snippet will do before running it, and remember to convert user input before doing arithmetic with it. Two exercises below preview `if` and `==` from Unit 03; for now, copy those `if` lines as written and focus on the string handling.
 
 ---
 
@@ -48,8 +13,7 @@ the `if` lines as they are and put your attention on the text.
 
 ### 2.1 What type comes back?
 
-For each line, write down whether `value` is a `str`, `int` or `float`. Then check with
-`type()`.
+For each line, write down whether `value` is a `str`, `int`, or `float`, then verify with `type()`:
 
 ```python
 value = input("Type something: ")
@@ -67,8 +31,7 @@ value = float(input("Type something: "))
 value = str(input("Type something: "))
 ```
 
-The last one is a trick question. Think about why before you answer. Whatever the user
-types is text, even `25`, which is the characters 2 and 5.
+The fourth line is a small trick question. Think about why before running it.
 
 ### 2.2 Predict the slicing
 
@@ -76,7 +39,7 @@ types is text, even `25`, which is the characters 2 and 5.
 word = "elephant"
 ```
 
-Write down what each of these gives.
+Write down what each expression produces before checking it in Python:
 
 - `len(word)`
 - `word[0]`
@@ -92,7 +55,7 @@ Write down what each of these gives.
 text = " Hello World "
 ```
 
-Write down what each of these gives, and note which ones include spaces.
+Write down what each expression returns, paying close attention to whether spaces remain at the start or end:
 
 - `text.strip()`
 - `text.lower()`
@@ -103,8 +66,7 @@ Write down what each of these gives, and note which ones include spaces.
 
 ### 2.4 Spot the bug
 
-This is meant to check whether the user typed `yes`. It sometimes fails even though the
-user thinks they typed `yes`. Why? (`if` is unit 03, so copy the `if` lines for now.)
+This snippet is meant to check whether the user typed `yes`, but it sometimes fails even when the user thinks they typed `yes`. Explain why and fix it:
 
 ```python
 answer = input("Continue? ")
@@ -112,7 +74,7 @@ if answer == "yes":
     print("Continuing")
 ```
 
-Hint: `print(repr(answer))` shows the text with quotes, so any spaces become visible.
+Hint: try `print(repr(answer))` to see the exact characters stored in `answer`.
 
 ---
 
@@ -120,26 +82,24 @@ Hint: `print(repr(answer))` shows the text with quotes, so any spaces become vis
 
 ### 2.5 Name badge
 
-Ask for a first name and a last name, then print a badge.
+Ask for a first name and a last name, then print a badge like this:
 
-```
+```text
 ============================
   ADA LOVELACE
   ada.lovelace@example.com
 ============================
 ```
 
-The top and bottom lines are twenty eight equals signs, which you can just type out. The
-name should be in capitals, and the email should be the first name in lowercase, a dot,
-the last name in lowercase, then `@example.com`. Test it with `Ada` and `Lovelace`.
+The top and bottom borders are 28 equals signs (try using string repetition with `*`). The full name should be uppercase, and the email should be `firstname.lastname@example.com` in all lowercase. Test it with `Ada` and `Lovelace`.
 
 ### 2.6 Mad libs
 
-Ask for a noun, a verb and an adjective. Then print a silly sentence using all three.
+Ask the user for a noun, a verb, and an adjective, then print a silly sentence using all three.
 
-Example.
+Example:
 
-```
+```text
 Enter a noun: bicycle
 Enter a verb: dance
 Enter an adjective: sleepy
@@ -148,45 +108,33 @@ The sleepy bicycle likes to dance in the rain.
 
 ### 2.7 Rectangle
 
-Ask for the width and the height of a rectangle. Print the area and the perimeter, each
-rounded to one decimal place, and each labelled.
+Ask for the width and height of a rectangle. Calculate and print both the area and the perimeter, each clearly labelled and rounded to one decimal place.
 
-Test it with `2.5` and `4` to make sure decimals work.
+Test your program with `2.5` and `4` to make sure decimal inputs work properly.
 
 ### 2.8 Age calculator
 
-Ask for a name and a birth year. Print how old they will be in 2030, and also how old
-they turned in 2020.
-
-Both ages are the year minus the birth year. Ignore birthdays. Check the arithmetic
-carefully. The birth year is the only number you should have to change to get new answers.
+Ask for a name and a birth year. Print how old the person will be in 2030, and how old they turned in 2020 (ignoring exact birthdays).
 
 ### 2.9 Initials
 
-Ask for a full name, like `ada lovelace`. Print just the initials in capitals, so `A.L.`
+Ask for a full name such as `ada lovelace` and print the initials in uppercase: `A.L.`
 
-You will need `split()` to get the pieces apart. It gives a list, which is several values
-in order, and `parts[0]` is the first one.
-
-Write a version for two names. Then change it so that it works for three names, like
-`ada king lovelace`.
+Use `split()` to separate the name into parts, then index into those parts. Write a version for two names first, then adapt it to handle three names such as `ada king lovelace`.
 
 ### 2.10 Word count
 
-Ask for a sentence. Print how many characters it has, how many words it has, and what it
-looks like in title case (every word starts with a capital letter).
+Ask the user for a sentence. Print its character count, its word count, and the sentence converted to title case.
 
-Run it on this exact sentence to check.
+Test it with this sentence to check your numbers:
 
-```
+```text
 the quick brown fox jumps over the lazy dog
 ```
 
 ### 2.11 Username generator
 
-Ask for a full name. Generate a username made of the first letter of the first name, the
-whole last name, and a number the user types, all in lowercase. So for `Anna
-Smith` and `42`, the answer is `asmith42`.
+Ask for a full name and a favourite number. Build a lowercase username made from the first letter of the first name, the entire last name, and the number. For `Anna Smith` and `42`, the result should be `asmith42`.
 
 ---
 
@@ -194,46 +142,38 @@ Smith` and `42`, the answer is `asmith42`.
 
 ### 2.12 Sentence surgery
 
-Ask for a sentence. Print it with all the spaces replaced by underscores, then print it
-again in title case (use `title()`), then print how many times the letter `e` appears.
+Ask the user for a sentence. Print three things:
+
+1. The sentence with every space replaced by an underscore.
+2. The sentence in title case.
+3. How many times the letter `e` appears.
 
 ### 2.13 Acronym
 
-Ask for an organisation name, like `North Atlantic Treaty Organization`, and print the
-acronym, `NATO`.
+Ask for an organisation name such as `North Atlantic Treaty Organization` and print its uppercase acronym (`NATO`).
 
-`split()` and a loop would do it, but you do not have loops yet. See if you can do it with
-just indexing, if the input always has three or four words.
+You have not covered loops yet (that is Unit 04), so solve this with `split()` and indexing assuming a four-word input.
 
 ### 2.14 Palindrome check
 
-Ask for a word. Print whether it reads the same backwards. `racecar` and `level` do.
-`hello` does not.
+Ask the user for a word and check whether it reads the same backwards (`racecar` and `level` do; `hello` does not).
 
-You will need to reverse a string, which you have not been taught. Here is a hint: a
-slice can have a third number, the step. `word[::2]` takes every second character. Try a
-negative step and see what happens. Then write down in your own words why it works.
-(`if` is unit 03, so copy the `if` lines for now, or print `reversed_word == word`.)
+Hint: a slice can take a third number for the step size, such as `word[::2]` to take every second character. Experiment with a negative step in the console to reverse a string, then explain in your own words why it works. You can print `reversed_word == word`, or copy an `if`/`else` check from Unit 03.
 
 ### 2.15 The invisible bug
 
-Write a program that asks two questions, the second of which is "Type the word magic".
-Compare the answer to `"magic"` and print whether it is right. You can use
-`print(answer == "magic")`, or an `if` and `else` (unit 03) that you copy for now.
+Write a program that asks the user to type the word `magic`, then checks whether their answer equals `"magic"` (using `print(answer == "magic")` or an `if`/`else`).
 
-Now run it and type `magic` with two spaces after it. It says wrong. Fix the program so
-it says right.
-
-Then write down, in one sentence, why this kind of bug is worse than a crash.
+Run your program and type `magic` followed by two spaces. Watch it report the wrong result, then fix your program so trailing spaces and capitalisation do not break it. Write one sentence explaining why bugs like this are harder to spot than crashes.
 
 ---
 
 ## Check yourself
 
-Before you start unit 03, make sure you can do these without notes.
+Before starting Unit 03, make sure you can do these without looking at your notes:
 
-- Get a number from the user and use it in arithmetic.
-- Explain why `input()` needs converting and what `type()` shows you.
-- Take the first three characters of a string.
-- Clean up messy input with `strip()` and `lower()`.
-- Split a sentence into words and rejoin them with a different separator.
+- Ask the user for a number, convert it properly, and use it in arithmetic.
+- Explain why `input()` needs conversion and how `type()` helps you verify it.
+- Slice the first three characters (or last three characters) from a string.
+- Clean up messy user input with `strip()` and `lower()`.
+- Split a sentence into words and join them back together with a different separator.

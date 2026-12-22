@@ -1,45 +1,15 @@
 ---
 title: Unit 01 — Values and variables
 sidebar:
-  hidden: true
-pagefind: false
-head:
-  - tag: meta
-    attrs:
-      name: robots
-      content: noindex
-prev: false
-next: false
----
-**Files for this unit.** [`arithmetic.py`](/code/01-values-and-variables/arithmetic.py), [`fstrings.py`](/code/01-values-and-variables/fstrings.py), [`types.py`](/code/01-values-and-variables/types.py), [`variables.py`](/code/01-values-and-variables/variables.py)
-
-These live in `public/code/01-values-and-variables/` in the repository, and the links above
-open them as plain text. Every snippet the student needs is already inline in the
-exercises, so the files are for the session itself, when you are both at the
-keyboard.
-
-**Goal for the session.** They can store a value in a variable, do arithmetic with it,
-and print a sentence that includes it.
-
-**Time.** One session of 60 to 90 minutes.
-
-**Prerequisites.** Unit 00. They can run a `.py` file and read an error message.
-
-
+  label: Lesson
+  order: 1
 ---
 
-## 0. Warm-up
+**Example files for this unit:** [`variables.py`](/code/01-values-and-variables/variables.py), [`types.py`](/code/01-values-and-variables/types.py), [`arithmetic.py`](/code/01-values-and-variables/arithmetic.py), [`fstrings.py`](/code/01-values-and-variables/fstrings.py)
 
-Open `about_me.py` from last session and have them narrate it line by line, out loud.
-Then ask them what the `#` does, and what happens if you remove it.
+**Prerequisites:** Unit 00 (running a `.py` file and reading basic error messages).
 
-Then open the Python console and ask them to work out `17 * 3` in it. That is the
-bridge into today, since a variable is how you keep an answer around instead of losing
-it.
-
-## 1. The problem with printing only
-
-Start here, because it motivates everything.
+In Unit 00, you printed fixed lines of text. That works when the output never changes, but look at what happens as soon as numbers are involved:
 
 ```python
 print("The price is 20 dollars")
@@ -47,11 +17,9 @@ print("The tax is 3 dollars")
 print("The total is 23 dollars")
 ```
 
-Ask them what is wrong with this. Let them say it. The answer is that the numbers are
-built into the text. If the price changes, you have to edit three lines and do the
-arithmetic in your head.
+Here, every number is baked directly into the text. If the price changes to 50, you have to edit multiple lines and redo the arithmetic in your head.
 
-Then show what they will be able to do by the end of the session.
+**Variables** let you store values under a name and compute new values from them:
 
 ```python
 price = 20
@@ -60,77 +28,59 @@ total = price + tax
 print(f"The total is {total} dollars")
 ```
 
-Change `price` to `50`, run it, and the total updates itself. That is the whole point of
-variables.
+Now if you change `price` to `50` and run the file again, `total` updates automatically.
 
-## 2. Variables
+## 1. Variables and assignment
 
-A variable is a name for a value. You make one with `=`.
+Open [`variables.py`](/code/01-values-and-variables/variables.py) to follow along with these examples.
+
+A **variable** is a name that refers to a value. You create one using the assignment operator `=`:
 
 ```python
 age = 25
 name = "Ada"
 ```
 
-The `=` does not mean "is equal to", which is the trap. It means "put the value on the
-right into the name on the left". Read it as "age gets 25", not "age equals 25".
+In Python, `=` does not mean "is equal to" the way it does in maths. It means "evaluate the expression on the right, and bind the name on the left to that value". Read `age = 25` as "`age` gets `25`".
 
-The value goes on the right, the name goes on the left. This is always true.
+Because of that direction, the variable name always goes on the left and the value always goes on the right. Writing `25 = age` is a `SyntaxError` because you cannot assign a value to a literal number.
 
-```python
-25 = age      # NameError, and also nonsense
-```
+### Naming rules and conventions
 
-### Naming rules
+Python enforces four strict rules for variable names:
 
-Python is strict about some things and relaxed about others.
+- Names can contain only letters, digits, and underscores (`_`). Spaces are not allowed.
+- A name cannot start with a digit (`first_place` is valid, while `1st_place` is a `SyntaxError`).
+- Names are case-sensitive, so `age` and `Age` are two completely different variables.
+- You cannot use Python's reserved keywords, such as `if`, `for`, `class`, or `def`.
 
-The rules, which are enforced.
+Beyond those rules, Python programmers follow a few conventions that make code easier to read:
 
-- Letters, digits and underscores only.
-- Cannot start with a digit. `1st_place` is invalid, `first_place` is fine.
-- Case matters. `age` and `Age` are different variables.
-- Cannot be one of Python's reserved words, like `if`, `for`, `class`, `def`.
+- Use **snake_case** (all lowercase with underscores between words), such as `total_price` rather than `totalPrice` or `TotalPrice`.
+- Pick descriptive names like `minutes_per_hour` instead of vague abbreviations like `mph` or `x`.
+- Avoid reusing the names of built-in Python functions and types, such as `list`, `sum`, `str`, or `max`. Python will let you overwrite them, and then those built-ins will stop working properly later in your program.
 
-The usual ways, which are not enforced but everyone follows.
+### Reassigning a variable
 
-- Lowercase with underscores between words, called snake case. `total_price`
-  rather than `totalPrice` or `TotalPrice`.
-- Descriptive. `total_price` rather than `tp` or `x`.
-- Do not use names that already mean something, like `list`, `sum`, `str`, `max`.
-  Python will allow it and then behave strangely later.
-
-Ask them to name a variable that holds a person's first name, badly, then well. Then
-have them do the same for the number of minutes in an hour.
-
-### Assignment is a moment in time
-
-This is the idea students most often miss.
+A variable holds one value at a time. Assigning a new value replaces whatever was stored there before:
 
 ```python
 score = 10
 score = 20
-print(score)
+print(score)   # 20
 ```
 
-What prints? Ask them first. It prints `20`, because assignment replaces whatever was
-there. The variable holds one value at a time, and it holds the most recent one.
-
-Then this, which looks like an equation but is not.
+Because Python always evaluates the right side *before* updating the name on the left, you can update a variable based on its own current value:
 
 ```python
 score = 10
 score = score + 5
-print(score)
+print(score)   # 15
 ```
 
-In maths, `x = x + 5` is impossible. Here it means "work out `score + 5` first, then
-store the result back into `score`". So it prints `15`.
+In maths, `x = x + 5` makes no sense. In Python, it simply means "read the current value of `score` (`10`), add `5` to get `15`, and store `15` back into `score`".
 
-Have them predict first, then run. Then ask them what would happen with `score = score +
-5` written twice in a row. That is a good prediction exercise.
-
-Shortcut for this pattern, since it comes up constantly.
+Updating a variable like this is so common that Python has a shorthand called **augmented assignment**:
 
 ```python
 score = 10
@@ -138,164 +88,126 @@ score += 5     # same as score = score + 5
 print(score)   # 15
 ```
 
-Also `-=`, `*=`, `/=`. Show them but do not drill them.
+The same shorthand works for subtraction (`-=`), multiplication (`*=`), and division (`/=`).
 
-## 3. The basic types
+## 2. Data types
 
-Open [`types.py`](/code/01-values-and-variables/types.py) and work through it. The four types they need now.
+Open [`types.py`](/code/01-values-and-variables/types.py) to experiment with types directly.
 
-```python
-age = 25              # int, a whole number
-height = 1.75         # float, a number with a decimal point
-name = "Ada"          # str, text
-is_student = True     # bool, either True or False
-```
-
-Point out that `1.75` has no units and no meaning on its own. The type is only about
-what kind of value it is.
-
-Booleans (values that are True or False) are capitalised. `true` and `false` lowercase
-are `NameError`s, which catches everyone at least once.
-
-### Checking the type
-
-`type()` tells you what kind of value something is.
+Every value in Python has a **type**, which tells Python what kind of data it is and what operations are allowed on it. Four basic types cover almost everything you need at the start:
 
 ```python
-age = 25
-print(type(age))        # <class 'int'>
+age = 25              # int (integer, a whole number)
+height = 1.75         # float (floating-point number, with a decimal point)
+name = "Ada"          # str (string, a sequence of text characters)
+is_student = True     # bool (boolean, either True or False)
 ```
 
-The output `<class 'int'>` is ugly but readable. Ask them to do this for the number `2`
-and the number `2.0` and see whether they agree.
+Notice that booleans are capitalised: `True` and `False`. Writing lowercase `true` or `false` causes a `NameError` because Python treats them as undefined variable names.
+
+### Checking a value's type with `type()`
+
+Whenever you are unsure what type a value has, wrap it in `type()` and print it:
 
 ```python
-print(type(2))     # int
-print(type(2.0))   # float
-print(type("2"))   # str
+print(type(2))        # <class 'int'>
+print(type(2.0))      # <class 'float'>
+print(type("2"))      # <class 'str'>
 ```
 
-Those three lines are worth a minute of silence to let the distinction land. The digit
-two, the decimal two, and the quoted two are three different kinds of thing.
+The word inside the quotes (`int`, `float`, `str`) is the type. Look closely at those three lines: the whole number `2`, the decimal number `2.0`, and the quoted text `"2"` are three completely different types in Python, even though they look similar on paper.
 
-### Mixing types
+### Mixing types and concatenation
+
+What an operator like `+` does depends on the types of the values you give it:
 
 ```python
-print(2 + 3)        # 5, both ints, answer is int
-print(2 + 3.0)      # 5.0, one float, answer is float
-print("2" + "3")    # 23, both strings, they join
+print(2 + 3)          # 5    (two ints produce an int)
+print(2 + 3.0)        # 5.0  (mixing an int and a float produces a float)
+print("2" + "3")      # 23   (two strings are joined together)
 ```
 
-The third one is the one to spend time on. Adding two strings glues them together. It
-does not do maths. This is exactly why `input()` in unit 02 will cause so much trouble.
+Joining two strings together with `+` is called **concatenation**. Python does not do maths on strings; it simply glues `"2"` and `"3"` end to end to make `"23"`.
 
-And this, which fails.
+If you try to combine a string and a number with `+`, Python raises a `TypeError`:
 
 ```python
-print("2" + 3)      # TypeError
+print("2" + 3)        # TypeError: can only concatenate str (not "int") to str
 ```
 
-Have them run it and read the error. It will say something like `can only concatenate
-str (not "int") to str`. Ask them why Python refuses. Because it really cannot tell
-whether you meant `23` or `5`, and it would rather complain than guess. That is a
-reasonable design and worth saying, because it reframes the error as Python being
-careful rather than Python being difficult.
-
-## 4. Arithmetic
-
-Open [`arithmetic.py`](/code/01-values-and-variables/arithmetic.py).
-
-The operators (symbols that do something to values).
+Python refuses to guess whether you meant `"23"` (concatenation) or `5` (addition), so it stops and asks you to be explicit. If you genuinely want to glue a number onto a string with `+`, you can convert the number to text first using `str()`:
 
 ```python
-print(10 + 3)    # 13   addition
-print(10 - 3)    # 7    subtraction
-print(10 * 3)    # 30   multiplication
-print(10 / 3)    # 3.3333333333333335   division
-print(10 // 3)   # 3    floor division, how many whole times
-print(10 % 3)    # 1    remainder, what is left over
-print(10 ** 3)   # 1000 ten cubed
+print("Age: " + str(25))   # Age: 25
 ```
 
-Ask them to explain in English what `//` and `%` do. The honest answer. `//` asks "how
-many times does 3 fit into 10, ignoring the leftover bits" and `%` asks "what is left
-over after you take those out".
+In a moment, you will see a cleaner way to mix text and numbers using f-strings.
 
-Have them work out `17 // 5` and `17 % 5` on paper before running. Then check on a
-calculator. Then use them for something real, which is the next point.
+## 3. Arithmetic
 
-### `%` is really useful, not just an exam topic
-
-Two uses they will meet again in unit 04.
+Open [`arithmetic.py`](/code/01-values-and-variables/arithmetic.py) to try out all of Python's arithmetic operators:
 
 ```python
-print(10 % 2)    # 0
-print(11 % 2)    # 1
+print(10 + 3)    # 13                  addition
+print(10 - 3)    # 7                   subtraction
+print(10 * 3)    # 30                  multiplication
+print(10 / 3)    # 3.3333333333333335  division (always returns a float)
+print(10 // 3)   # 3                   floor division (whole number quotient)
+print(10 % 3)    # 1                   modulo (remainder after division)
+print(10 ** 3)   # 1000                exponentiation (10 to the power of 3)
 ```
 
-A number is even if `n % 2` is `0`. That is how you test for even numbers, and it is the
-standard exercise in every beginner course for a reason.
+Three details here are worth remembering right away.
+
+### Regular division (`/`) always returns a `float`
+
+Even when one number divides evenly into another, `/` produces a `float`:
+
+```python
+print(10 / 2)    # 5.0, not 5
+```
+
+If you specifically want a whole number result, use floor division (`//`), which asks how many whole times the second number fits into the first and drops any remainder.
+
+### Floor division (`//`) and modulo (`%`) in practice
+
+Floor division (`//`) and modulo (`%`) pair together constantly in real programs. Modulo gives you the remainder left over after division, which turns out to be useful for two classic patterns:
+
+- **Checking whether a number is even or odd.** Even numbers divide by `2` with no remainder (`10 % 2` is `0`), while odd numbers leave a remainder of `1` (`11 % 2` is `1`).
+- **Splitting a total into larger and smaller units.** Converting minutes into hours and leftover minutes, or seconds into hours, minutes, and seconds, uses `//` for the whole units and `%` for what remains:
 
 ```python
 minutes = 137
 print(minutes // 60)   # 2 hours
-print(minutes % 60)    # 17 minutes left
+print(minutes % 60)    # 17 leftover minutes
 ```
 
-Splitting a total into hours and minutes, or dollars and cents, or days and hours, is
-the same pattern every time. Have them do this one for `total_seconds = 5000` and check
-the answer.
+### Operator precedence
 
-### Order of operations
+Just like in maths, Python follows **operator precedence** rules: exponentiation (`**`) runs first, then multiplication and division (`*`, `/`, `//`, `%`) from left to right, and finally addition and subtraction (`+`, `-`).
 
 ```python
-print(2 + 3 * 4)      # 14, not 20
-print((2 + 3) * 4)    # 20
+print(2 + 3 * 4)      # 14 (multiplication happens first)
+print((2 + 3) * 4)    # 20 (parentheses override the default order)
 ```
 
-Multiplication before addition, same as maths. The advice to give them. Use brackets
-whenever there is any doubt, even when they are not strictly needed. Being clear beats
-being short here, and nobody has ever been criticised for too many brackets in an
-expression, which just means anything that produces a value.
+Whenever an expression looks even slightly ambiguous, add parentheses to make your intent unmistakable. Extra parentheses never hurt, and they prevent subtle arithmetic bugs.
 
-### Division gives a float, always
+### Very large integers and decimal quirks
+
+Python integers can grow arbitrarily large without overflowing (try `print(2 ** 100)` to see it in action). Floats, however, cannot represent every decimal fraction with perfect precision in binary:
 
 ```python
-print(10 / 2)     # 5.0, not 5
+print(0.1 + 0.2)      # 0.30000000000000004
 ```
 
-Ask them to predict this before running, and to say why they think it comes out with a
-decimal point. The answer is that `/` always gives a float, even when the division is
-exact, because Python does not want to surprise you with a decimal later. If you want a
-whole number, use `//`.
+You do not need to worry about the underlying binary details yet. Just keep in mind that tiny trailing digits like this are normal for floats, which is why we format floats when displaying them and avoid checking floats for exact equality.
 
-### Very big and very small numbers
+## 4. Formatting output with f-strings
 
-Not important, but fun and quick.
+Open [`fstrings.py`](/code/01-values-and-variables/fstrings.py).
 
-```python
-print(2 ** 100)
-```
-
-Python handles huge integers that other languages would choke on. Worth ten seconds of
-appreciation.
-
-And the caution, shown once in unit 01 and never taught.
-
-```python
-print(0.1 + 0.2)     # 0.30000000000000004
-```
-
-Do not explain floating point. Just say decimals are not stored exactly, so do not be
-surprised by a tiny tail of digits, and do not compare decimal numbers for exact
-equality. Move on.
-
-## 5. f-strings
-
-Open [`fstrings.py`](/code/01-values-and-variables/fstrings.py). This is the bit they will use every single session from now on,
-so give it proper time.
-
-Putting a variable into text. First the painful way, so they appreciate the good one.
+Earlier, you saw that concatenating strings and numbers with `+` and `str()` gets clumsy quickly:
 
 ```python
 name = "Ada"
@@ -303,11 +215,7 @@ age = 36
 print("My name is " + name + " and I am " + str(age))
 ```
 
-That works, and it is awful. The `str()` is needed because you cannot glue a number onto
-a string, and the quotes and plus signs get tangled as soon as there is more than one
-variable.
-
-Now the good way.
+Python's **f-strings** (formatted string literals) solve this cleanly. Put the letter `f` directly before the opening quote, and place any variable name inside curly braces `{ }`:
 
 ```python
 name = "Ada"
@@ -315,59 +223,41 @@ age = 36
 print(f"My name is {name} and I am {age}")
 ```
 
-One `f` before the opening quote, and braces around the variable names. That is the
-whole syntax.
+Python evaluates whatever is inside the braces, converts it to text automatically, and inserts it into the string.
 
-Have them retype the painful version as an f-string themselves. Comparing the two side
-by side is the lesson.
+### Expressions inside braces
 
-### Braces contain expressions, not just names
-
-This is the part that makes f-strings powerful.
+You are not limited to bare variable names inside `{ }`. Any valid Python expression works:
 
 ```python
 price = 20
 quantity = 3
 print(f"{quantity} items at {price} dollars each is {price * quantity} dollars")
-```
-
-Anything inside the braces gets calculated. So this works.
-
-```python
 print(f"Half of 100 is {100 / 2}")
 ```
 
-### Formatting decimals
+### Controlling decimal places
 
-Useful and short.
+To round a float to a fixed number of decimal places when printing, add a format specifier like `:.2f` after the value inside the braces:
 
 ```python
 price = 19.9876
-print(f"{price:.2f}")
+print(f"{price:.2f}")   # 19.99
+print(f"{price:.1f}")   # 20.0
+print(f"{price:.0f}")   # 20
 ```
 
-That prints `19.99`, rounded to two decimal places. The `.2f` means "two digits after
-the point, as a fixed point number". Have them try `.0f`, `.1f`, `.4f` and predict each.
-They will use this the moment they do anything with money.
+Here `.2f` means "format as a fixed-point decimal with 2 digits after the decimal point". This is especially handy for money, temperatures, and averages so your output reads `19.99` instead of `19.987600000000001`.
 
-### Things to warn them about
+### Three common f-string mistakes
 
-The `f` must be right before the quote, touching it. `f "hello"` with a space is a
-`SyntaxError`. And a quote without the `f` is just text, so `"{name}"` prints the braces
-literally. Both are instant feedback, so let them hit them.
+- **Putting a space after the `f`.** Writing `f "hello"` is a `SyntaxError`; the `f` must touch the opening quote.
+- **Forgetting the `f`.** Writing `print("My name is {name}")` prints the literal text `My name is {name}` without replacing `{name}`.
+- **Forgetting the braces.** Writing `print(f"My name is name")` produces no error at all; it silently prints `My name is name`.
 
-Missing braces is the silent one.
+## 5. Putting it together
 
-```python
-print(f"My name is name")
-```
-
-This prints `My name is name`. No error, just wrong. Worth doing on purpose once so they
-know what it looks like.
-
-## 6. Putting it together
-
-Build this live with them, not for them. A small receipt.
+Here is a small receipt program that combines variables, arithmetic, and formatted f-strings:
 
 ```python
 item = "coffee"
@@ -379,42 +269,4 @@ print(f"{quantity} x {item}")
 print(f"Total: {total:.2f}")
 ```
 
-Then change `quantity` and rerun, and note that only one number changed in the code and
-everything else followed.
-
-Then ask them to add a `tax` variable of 0.15 and print the total with tax. Let them
-struggle with it for a moment before helping. The multiplication is the easy part. The
-interesting decision is whether to overwrite `total` or make a new variable, and either
-answer is fine, so ask them which they prefer and why.
-
----
-
-## Teaching notes for this unit
-
-**Do not rush variables, even though it looks easy.** Everything for the next eight
-units rests on the idea that a name points at a value and the value can be replaced.
-Students who are shaky here will be shaky everywhere.
-
-**The `=` versus `==` distinction belongs in unit 03,** but if they ask now, say "two
-equals signs asks a question, one gives an answer", and move on.
-
-**Types are the thing to over-invest in.** The `int` versus `float` versus `str`
-distinction, and specifically that `"2"` is not `2`, is the root cause of a large
-fraction of beginner bugs. Give `type()` a lot of time. From now on, whenever something
-confusing happens, the first question is "what type is it, and how could you check?"
-
-**`%` deserves real time.** It looks like a useless bit of arithmetic trivia and it is
-actually the tool for even and odd, for hours and minutes, for every "every nth item"
-pattern, and for the classic beginner exercise of converting a number of seconds into
-hours, minutes and seconds.
-
-**Float formatting with `.2f` is worth it immediately.** If they are going to do
-anything with money in their exercises, teach it here so their answers look like `19.99`
-rather than `19.987600000000001`.
-
-**If they are finding it easy, skip ahead to unit 02 quickly** and let them do the
-stretch exercises in their own time. Do not add new material to unit 01 to fill time.
-
-**Preview of next unit.** They can store values and print them. Next session they get
-values from the user, which means meeting text as something you can inspect and take
-apart, and meeting the single most common beginner bug in Python.
+Try running this yourself, then change `quantity` to `5` and watch the total update automatically. As a quick extra step, try adding a `tax_rate = 0.15` variable and printing the final total including tax.

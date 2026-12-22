@@ -2,62 +2,10 @@
 title: Unit 07 exercises
 sidebar:
   label: Exercises
----
-For each function, ask yourself the question first. Does this need to give something
-back, or does it just need to show something? Most of these need to return.
-
+  order: 2
 ---
 
-## Before you start
-
-These are the ideas the exercises use. Read them once, then come back if you get stuck.
-
-`def` only defines a function. It does not run it. To run it you call it, with brackets.
-
-```python
-def greet():
-    print("Hello")
-
-greet()   # this line runs the function
-greet     # no brackets, so this is the function itself and nothing runs
-```
-
-`print()` shows a value on the screen. `return` hands a value back to the code that called
-the function, so you can store it or use it in a sum. If a function has no `return`, the
-call gives you `None` (a value that means "nothing here").
-
-```python
-def double(n):
-    return n * 2
-
-x = double(4)   # x is 8
-```
-
-The moment a `return` runs, the function stops. Any lines after it in that function are
-skipped, even if the `return` is inside a loop.
-
-A function can call another function, as long as that other function is defined before
-the call actually runs.
-
-```python
-def double(n):
-    return n * 2
-
-def double_plus_one(n):
-    return double(n) + 1
-
-print(double_plus_one(4))   # 9
-```
-
-A function can also return several values at once, by separating them with commas. You
-pick them up with the same number of names on the left.
-
-```python
-def two_things():
-    return 1, 2
-
-a, b = two_things()   # a is 1, b is 2
-```
+Before writing each function below, ask yourself whether it should return a value to its caller or print output for a human. Most of these functions should return a value and leave the printing to the main program.
 
 ---
 
@@ -83,7 +31,7 @@ result = add(2, 3)
 print(result)
 ```
 
-Compare 7.1 and 7.2 and write the difference down in one sentence.
+Compare 7.1 and 7.2, and summarize the difference in one sentence.
 
 ### 7.3 Predict the output
 
@@ -100,7 +48,7 @@ print(mystery(10))
 
 ### 7.4 Find the bug
 
-This is meant to work out the area of a rectangle. Calling it gives `None`.
+This function is meant to calculate the area of a rectangle, but calling it gives `None`.
 
 ```python
 def area(width, height):
@@ -109,9 +57,11 @@ def area(width, height):
 print(area(3, 4))
 ```
 
+Explain why it gives `None` and fix it.
+
 ### 7.5 Find the bug, part two
 
-This is meant to print the total price including tax. It crashes.
+This program is meant to print the total price including tax, plus a shipping fee of 5, but it crashes.
 
 ```python
 def with_tax(price):
@@ -120,6 +70,8 @@ def with_tax(price):
 total = with_tax(20) + 5
 print(total)
 ```
+
+Explain what exception it raises, why it happens, and how to fix it.
 
 ### 7.6 Scope
 
@@ -131,7 +83,7 @@ make_name()
 print(name)
 ```
 
-What happens, and why?
+What happens when you run this code, and why?
 
 ---
 
@@ -139,105 +91,70 @@ What happens, and why?
 
 ### 7.7 Celsius to Fahrenheit
 
-Write a function `to_fahrenheit(celsius)` that returns the fahrenheit value. Then call
-it three times with different values and print the results.
+Write a function `to_fahrenheit(celsius)` that returns the equivalent Fahrenheit temperature. Call it three times with different values and print the results from the main program.
 
-Notice that the function does not print anything. That is on purpose. Printing is the
-caller's job.
+Make sure the function itself does not call `print()`. Printing belongs to the caller.
 
 ### 7.8 Even or odd, as a function
 
-Write `is_even(number)` that returns `True` or `False`, not a string. Then use it in a
-loop to print only the even numbers from 1 to 20.
-
-A function that answers a yes or no question and returns a real boolean (a value that is
-True or False) is one of the most useful shapes a function can have.
+Write `is_even(number)` so that it returns the boolean `True` or `False` (not a string). Then use it in a loop to print only the even numbers from 1 to 20.
 
 ### 7.9 Biggest of three, as a function
 
-Write `biggest(a, b, c)` that returns the largest. Do not use `max()`. Then use it to find
-the biggest of three numbers the user enters.
+Write `biggest(a, b, c)` so that it returns the largest of the three values without using `max()`. Ask the user for three numbers and use your function to print the biggest one.
 
-This is exercise 3.6 wrapped in a function. The logic is the same, and now it can be
-called whenever you like.
+This wraps the logic from Exercise 3.6 into a reusable function.
 
 ### 7.10 Greeting with a default
 
-Write `greet(name, greeting="Hello")` that returns a greeting string, not prints it.
-A parameter with a default value must come after the ones without. Call it once with one
-argument and once with two.
+Write `greet(name, greeting="Hello")` so that it returns a greeting string rather than printing it. Remember that parameters with default values must come after parameters without defaults.
 
-Then call it with `greeting` as a keyword argument (passing a value by naming the
-parameter) and see that it works.
+Call it once with one argument, once with two positional arguments, and once passing `greeting` as a keyword argument.
 
 ### 7.11 BMI
 
-Write `bmi(weight, height)` that returns the BMI value.
+Write `bmi(weight, height)` that returns the BMI value (`weight / (height ** 2)`). Then write `bmi_category(value)` that takes a BMI number and returns the matching category string from Exercise 3.11 (`"underweight"`, `"normal"`, `"overweight"`, or `"obese"`).
 
-Then write `bmi_category(value)` that takes a BMI and returns the category string from
-exercise 3.11.
-
-Then write a short program that asks for weight and height, works out the BMI, and
-prints the category, using both functions.
-
-Notice how the main program is now three lines instead of fifteen.
+Finally, write a short main program that asks the user for their weight and height, calculates the BMI, and prints both the value and the category using your two functions.
 
 ### 7.12 Count vowels, as a function
 
-Write `count_vowels(text)` that returns the number of vowels in the text. Then ask the
-user for a sentence and print the count using the function.
+Write `count_vowels(text)` so that it returns the number of vowels in `text`. Ask the user for a sentence and print the vowel count using your function.
 
-Then write `count_letters(text, letter)` that counts any letter. Then rewrite
-`count_vowels` so that it uses `count_letters`. That is a function using a function.
-Inside a function you can call any function that is already defined.
+Next, write a more general function `count_letters(text, letter)` that counts how many times any single character appears in `text`. Rewrite `count_vowels` so that it calls `count_letters` instead of looping over every character itself.
 
 ### 7.13 Statistics
 
-Write `statistics(numbers)` that takes a list and returns three things, the smallest,
-the largest, and the average.
+Write `statistics(numbers)` that takes a list of numbers and returns three values: the smallest number, the largest number, and the average. Unpack the returned values at the call site with `low, high, avg = statistics(numbers)`.
 
-To return several values, write `return a, b, c`. To pick them up, write
-`x, y, z = statistics(numbers)`.
-
-Test it with an empty list and see what happens. You will probably get an error first,
-which is the point. Decide what you think the function should do for an empty list, then
-make it do that.
+Test your function with an empty list `[]` and see what happens. Decide what your function should do for an empty list and update it to handle that case cleanly.
 
 ### 7.14 Squares list
 
-Write `squares_up_to(n)` that returns a list of the squares from 1 to n. So
-`squares_up_to(4)` returns `[1, 4, 9, 16]`.
+Write `squares_up_to(n)` so that it returns a list of the squares from `1` up to `n`. For example, `squares_up_to(4)` should return `[1, 4, 9, 16]`.
 
-This is the accumulator pattern from unit 06, inside a function. Notice that the
-function must create the list itself, and that the list has to be returned or it
-disappears when the function ends.
+Create the accumulator list inside the function and make sure you return it.
 
 ### 7.15 Is it a prime, as a function
 
-Write `is_prime(number)` that returns `True` or `False`. Do not print anything inside
-it.
+Write `is_prime(number)` so that it returns `True` or `False` without printing anything. Then use it in a loop to print all prime numbers below 50.
 
-Then use it to print all the primes below 50.
-
-This is exercise 4.15 wrapped in a function, and it is much more useful this way because
-now you can call it inside a loop.
+This wraps Exercise 4.15 into a function so you can call it repeatedly inside a loop.
 
 ### 7.16 Menu
 
-Write a program with four functions, one for each option, and a menu that asks the user
-which one they want. Run it in a `while True` loop until they choose to quit.
+Write a program with a small set of functions (one per option) and a menu inside a `while True` loop that keeps asking the user what they want to do until they choose to quit.
 
-You can pick your own options. These are an example.
+You can choose your own options, or reuse functions from earlier exercises:
 
-```
+```text
 1. Celsius to Fahrenheit
 2. Biggest of three
 3. Count vowels
 4. Quit
 ```
 
-Keep the main part of the program short. It should mostly be calling functions, not
-doing work itself.
+Keep the main loop short so it mostly reads input and delegates the actual work to your functions.
 
 ---
 
@@ -245,25 +162,15 @@ doing work itself.
 
 ### 7.17 Refactor a grade calculator
 
-To refactor (change the code without changing what it does) is to pull code out into
-functions. First write a small program that asks for a name and a score out of 100, and
-prints a letter grade. A is 90 and up, B is 80 and up, C is 70 and up, D is 60 and up,
-and anything lower is F.
+First, write a small program that asks for a student's name and a score out of 100, then prints a letter grade (`A` for 90+, `B` for 80+, `C` for 70+, `D` for 60+, and `F` below 60).
 
-Then pull out functions. A good target is a `letter_grade(score)` function and a
-`print_report(name, score)` function. Pick one chunk of code that does one job, move it
-into a function, and replace it with a call.
+Next, refactor it by pulling out a `letter_grade(score)` function and a `print_report(name, score)` function so that the main part of the program is only a few lines long and reads clearly.
 
-The final program should read like a description of what it does, with almost no logic
-in the main part.
-
-Do the same for the shopping list from exercise 6.6. That one is harder, and the
-functions may need to take a list as a parameter and return a new list.
+Then do the same kind of refactoring on the shopping list from Exercise 6.8, splitting reading items, displaying items, and removing an item into separate functions.
 
 ### 7.18 Debugging by cutting down
 
-Here is a function with a bug. It is meant to return the number of words in the sentence
-that are longer than three characters.
+The function below is supposed to return the number of words in `sentence` that are longer than three characters, but it has a bug.
 
 ```python
 def count_long_words(sentence):
@@ -276,14 +183,11 @@ def count_long_words(sentence):
     return count
 ```
 
-Find the bug by reducing it to a tiny case. Call it with `"a bb ccc dddd"` and work out
-what it should return, then trace what it actually does.
-
-Then fix it, and explain what the `return` was doing in the wrong place.
+Test it on a tiny input like `"a bb ccc dddd"`. Work out what it should return, trace what it actually returns step by step, fix the bug, and explain why the misplaced `return` caused the wrong answer.
 
 ### 7.19 Recursion, a first look
 
-You have not been taught this, and it is not required. A function can call itself.
+A function is allowed to call itself, a technique known as **recursion**:
 
 ```python
 def countdown(n):
@@ -296,16 +200,11 @@ def countdown(n):
 countdown(5)
 ```
 
-Trace `countdown(3)` by hand (follow it line by line on paper) and convince yourself that it stops. The key question is what stops
-it, and why the function does not run forever.
-
-Then rewrite it as a loop. Both versions are correct, and the loop version is usually
-easier to read.
+Trace `countdown(3)` by hand line by line to see how each call finishes. Identify the condition that stops the function from calling itself forever, then rewrite `countdown` using a `while` loop instead.
 
 ### 7.20 Functions that take functions
 
-This is well beyond what you need, and it is here because it is a real thing you will
-see. Python lets you pass a function as an argument.
+In Python, functions are values just like numbers or strings, which means you can pass a function as an argument to another function:
 
 ```python
 def apply_twice(func, value):
@@ -314,23 +213,19 @@ def apply_twice(func, value):
 def double(n):
     return n * 2
 
-print(apply_twice(double, 5)) # 20
+print(apply_twice(double, 5))   # 20
 ```
 
-Work out what `apply_twice(double, 5)` does step by step. Then try it with an `add_one`
-function of your own.
-
-You met this idea already in exercise 6.14 with `sorted(words, key=len)`. `len()` was
-being passed around as a value, exactly like `double` here.
+Trace `apply_twice(double, 5)` step by step, then write your own `add_one(n)` function and pass it to `apply_twice`. Notice how this connects to `sorted(words, key=len)` from Exercise 6.16, where `len` was passed without parentheses.
 
 ---
 
 ## Check yourself
 
-Try to do these without looking at your notes.
+Try to do these without looking at your notes:
 
-- Define a function with parameters and call it.
-- Explain the difference between printing and returning.
-- Say what a function returns when you forget the `return`.
-- Explain why a variable created inside a function does not exist outside it.
-- Write a program that is mostly a set of small functions being called in order.
+- Define a function with parameters, call it with arguments, and explain the difference between `greet` and `greet()`.
+- Explain the difference between printing a value inside a function and returning it.
+- State what a function returns when there is no `return` statement.
+- Explain why a local variable created inside a function cannot be accessed outside it.
+- Break a multi-step program into small, focused functions called from a clean main block.

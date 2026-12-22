@@ -2,74 +2,49 @@
 title: Unit 10 solutions
 sidebar:
   label: Solutions
+  order: 3
 ---
+
 ## Warm-ups
 
 ### 10.1 Predict the output
 
-With `random.seed(1)` in place, both runs give the same answer, which on current Python
-is `18`. Remove the `seed` line and the two runs give different answers.
+With `random.seed(1)` in place, both runs produce the exact same number (`18` on current Python). Remove the `seed` line and the two runs produce different numbers.
 
-`random.seed(n)` sets the starting point for the random number generator. It does not
-make the numbers any less random, it makes them repeatable. Give the same seed and you
-get the same sequence every time.
+`random.seed(n)` sets the starting point for Python's pseudorandom number generator. It does not make the sequence any less random in shape, it simply makes it repeatable so the same seed always produces the exact same sequence of values.
 
-People want this for reproducibility (getting the same result again). If a bug only
-shows up occasionally, and it depends on random numbers, you cannot debug it unless you
-can make the same random sequence happen again. Seeding lets you replay the exact run that failed.
-
-It is also how you write tests for code that uses randomness. Set the seed, run the
-test, and expect a specific answer.
-
-The seed value itself does not matter. It is not a secret and it does not need to be
-random. It just has to be the same every time you want the same sequence.
+Repeatable randomness is essential for debugging and testing. If a bug only happens on certain random outcomes, setting a fixed seed lets you replay the exact run that failed. Automated tests also use fixed seeds so they can expect a specific answer every time they run.
 
 ### 10.2 Import styles
 
 ```python
-# the original
+# Original: import the module
 import math
 print(math.sqrt(25))
 ```
 
 ```python
-# importing the name directly
+# Import the name directly
 from math import sqrt
 print(sqrt(25))
 ```
 
 ```python
-# with a nickname
+# Import with an alias
 import math as m
 print(m.sqrt(25))
 ```
 
-The one to prefer is the first one. The dot tells you where the name came
-from, so `math.sqrt` is self-explanatory and a bare `sqrt` is not. Predicting where a
-name comes from is a real part of reading code.
-
-The nickname form is useful for long module names, and the direct form is fine for one
-or two names that are unambiguous.
+The first style (`import math`) is usually the best choice because `math.sqrt` immediately tells any reader where the function came from. Direct imports (`from math import sqrt`) are fine when you only need one or two unambiguous names, and aliases (`import math as m`) are helpful when a module has a long name.
 
 ### 10.3 The star import
 
-`from math import *` pulls every public name out of the module and drops it into your
-file as if you had defined it yourself.
+`from math import *` copies every public name from `math` directly into your file's namespace. That causes two practical problems:
 
-Two concrete problems.
+1. **It hides where names come from.** Seeing `sqrt(16)` in a long file gives you no clue whether it came from `math`, another imported module, or a function defined in your own file.
+2. **It can silently overwrite your own names.** If you already have a variable or function called `floor` and then run `from math import *`, Python replaces your `floor` with `math.floor` without any warning or error, leading to confusing bugs far away from the import line.
 
-**It hides where things came from.** Seeing `sqrt(16)` in a file gives you no clue
-whether that is from the standard library, from a file you wrote, or from something you
-installed. In a large file, you really cannot tell.
-
-**It can silently overwrite your own names.** If you defined a variable or function
-called `floor`, and then do `from math import *`, your `floor` is replaced by the one
-from `math`, with no warning and no error. Your code then behaves wrongly in a way that is very
-hard to find, because the line that caused it is nowhere near the symptom.
-
-For `math` specifically the damage is mild, since the names are distinctive. For larger
-modules, star imports are a real source of mysterious bugs. The rule is simply never to
-use them.
+The simplest rule is never to use star imports.
 
 ---
 
@@ -97,7 +72,7 @@ print(f"Average: {total / how_many:.2f}")
 
 print()
 
-# now 1000 rolls of a six sided die
+# Roll a six-sided die 1,000 times
 counts = {}
 
 for i in range(1000):
@@ -108,15 +83,7 @@ for face in sorted(counts):
     print(f"{face}: {counts[face]}")
 ```
 
-The counts should come out roughly 166 each, without being exactly equal. That uneven
-spread is expected. If they came out exactly equal, something would be wrong with the
-random number generator.
-
-Run it a few times and watch the numbers move around. Real random numbers are lumpier
-than most people expect.
-
-Note that `random.randint(1, 6)` includes both 1 and 6, unlike `range()`, which stops
-before the end.
+The six counts should land roughly around 166 each without being identical. Genuine randomness is lumpier than most people expect, so seeing numbers like 154 and 181 is completely normal. Also remember that `random.randint(1, 6)` includes both endpoints (`1` and `6`), unlike `range()`.
 
 ### 10.5 Random password generator
 
@@ -135,48 +102,35 @@ for i in range(length):
 print(password)
 ```
 
-You should not use this for a real password because `random` is built for games and
-simulations. A person who sees enough of its output can work out what comes next, and
-an attacker who can do that can guess your password.
+You should not use `random` for real passwords because its pseudorandom generator is designed for games and simulations, not security. Someone who observes enough outputs from `random` can predict future values and guess generated passwords.
 
-There is a separate module for this, `secrets`, which is designed to be unguessable. The
-change is small.
+For real passwords or security tokens, Python provides the `secrets` module in the standard library, which draws from the operating system's cryptographically secure source of randomness. The code looks almost identical:
 
 ```python
 import secrets
 password += secrets.choice(allowed)
 ```
 
-There is a right and a wrong way to generate random numbers, and the wrong way looks
-identical. A program that works and a program that is correct can be different things.
-
 ### 10.6 Coin flip statistics
 
 ```python
 import random
 
+flips = 1000
 heads = 0
 tails = 0
 
-for i in range(1000):
+for i in range(flips):
     if random.choice(["heads", "tails"]) == "heads":
         heads += 1
     else:
         tails += 1
 
-print(f"Heads: {heads} ({heads / 10:.1f}%)")
-print(f"Tails: {tails} ({tails / 10:.1f}%)")
+print(f"Heads: {heads} ({heads / flips * 100:.1f}%)")
+print(f"Tails: {tails} ({tails / flips * 100:.1f}%)")
 ```
 
-The percentage is `heads / 1000 * 100`, which simplifies to `heads / 10`. Write it the
-long way first so the arithmetic is clear.
-
-Running it several times, the percentages wander around 50 by a few points. At 100000
-flips, they get much closer. That is the law of large numbers (more trials give results
-closer to the true chance), and you can see it happen in your own program.
-
-If you are interested, you can run the experiment 100 times and plot the spread of
-results, which is a nice thing to do with a list and a loop.
+With 1,000 flips, the percentages typically wander a few points above or below 50%. When you bump `flips` to 100,000, the percentages stay much closer to 50.0%. That is the law of large numbers in action: as the number of trials grows, the observed proportion settles closer to the true probability.
 
 ### 10.7 Pick a random name
 
@@ -193,27 +147,19 @@ while True:
         names.append(name)
 
 if not names:
-    print("No names")
+    print("No names entered")
 else:
     print(f"Chosen: {random.choice(names)}")
 
     if len(names) >= 3:
         print("Three of you:")
         for name in random.sample(names, 3):
-            print(f" {name}")
+            print(f"  {name}")
     else:
-        print("Not enough names for three")
+        print("Not enough names to pick three")
 ```
 
-`random.choice` picks one item and can pick the same one again if you call it twice.
-`random.sample` picks several **different** items, and it will not repeat.
-
-Remember this difference. Calling `choice()` three times in a loop to pick a team of
-three can pick the same person twice, which is a bug. `sample()` is the right tool for
-this.
-
-The `len(names) >= 3` check exists because `random.sample` raises a `ValueError` if you
-ask for more items than there are.
+`random.choice()` picks one element at a time and can return the same element again if you call it repeatedly. `random.sample(names, 3)` selects three distinct elements without replacement, so nobody gets picked twice. Checking `len(names) >= 3` first avoids a `ValueError`, which `random.sample()` raises if you ask for more items than the list contains.
 
 ### 10.8 Dates
 
@@ -234,26 +180,13 @@ weekday = birth.strftime("%A")
 print(f"That was a {weekday}")
 ```
 
-Subtracting two dates gives a `timedelta` object, and `.days` is how many days it
-covers. The rest of the `timedelta`, hours and seconds, is whatever time of day the two
-dates happened to be at, which is usually not interesting.
+Subtracting two `datetime` objects yields a `timedelta`, and `.days` extracts the whole number of days between them. Dividing by `365` is an approximation that ignores leap years and can be off by one around a person's birthday.
 
-`difference.days // 365` is an approximation and it will be wrong for people whose
-birthday has not happened yet this year. Doing it exactly means comparing months and
-days, which is fiddly. So this answer is not exact, and it is up to you whether to fix
-it.
-
-`strftime("%A")` turns a date into text, here the name of the day of the week. Each
-`%` code stands for one part of the date. Look the codes up when you need them instead
-of memorising them.
-
-If the input does not match the format, `strptime` raises a `ValueError`. This is the
-same error handling as unit 05, so a validation loop (a loop that asks again until the
-answer is valid) works well here.
+`strftime("%A")` formats the date as the full weekday name. If the user types something that does not match `YYYY-MM-DD`, `strptime()` raises a `ValueError`, which you can handle with a `try`/`except` validation loop from Unit 05.
 
 ### 10.9 Your own module
 
-`input_helpers.py`.
+`input_helpers.py`:
 
 ```python
 def get_number(prompt):
@@ -277,7 +210,7 @@ if __name__ == "__main__":
     print(get_number("Test: "))
 ```
 
-And the file that uses it.
+And the program that imports it (in the same folder):
 
 ```python
 import input_helpers
@@ -288,25 +221,23 @@ age = input_helpers.get_number("Age: ")
 print(f"{name} is {age}")
 ```
 
-The main guard is what stops the test line at the bottom of `input_helpers.py` from
-running when the second file imports it. Prove it by removing the guard,
-running the second file, and watching the test prompt appear before your own program
-even starts.
-
-Now you have seen the problem that the guard fixes.
+The main guard stops `print(get_number("Test: "))` from running when the second file imports `input_helpers`. To see the problem it solves, try temporarily removing the `if __name__ == "__main__":` line and running the second file: the `Test: ` prompt will appear before your main program even asks for a name.
 
 ### 10.10 A geometry helper module
 
-`shapes.py`.
+`shapes.py`:
 
 ```python
 import math
 
+
 def rectangle_area(width, height):
     return width * height
 
+
 def circle_area(radius):
     return math.pi * radius ** 2
+
 
 def triangle_area(base, height):
     return base * height / 2
@@ -316,12 +247,12 @@ if __name__ == "__main__":
     print(rectangle_area(3, 4))
 ```
 
-And the program.
+And the program that uses it:
 
 ```python
 import shapes
 
-print("1. Rectangle 2. Circle 3. Triangle")
+print("1. Rectangle  2. Circle  3. Triangle")
 choice = input("Which shape? ").strip()
 
 if choice == "1":
@@ -342,13 +273,7 @@ else:
     print("I did not understand that")
 ```
 
-Note that `shapes.py` does not print anything at all, and does not ask for input. It is
-a file of functions that only calculate and return values, and that is what makes it
-reusable. A module that asks questions when you import it is a module you can only use
-in one way.
-
-Keep code that talks to the user separate from code that produces values. This is a good
-design rule.
+Notice that `shapes.py` never calls `input()` or `print()` inside its area functions. Keeping calculation functions separate from user interaction is a core design habit because it lets you reuse `shapes.py` in any program, whether it uses a terminal menu, a web app, or a batch script.
 
 ---
 
@@ -365,9 +290,9 @@ print("Wait for it...")
 
 time.sleep(random.uniform(1.5, 4.0))
 
-start = time.time()
+start = time.perf_counter()
 input("NOW! Press Enter!")
-elapsed = time.time() - start
+elapsed = time.perf_counter() - start
 
 print(f"Your reaction time: {elapsed:.3f} seconds")
 
@@ -375,23 +300,13 @@ if elapsed < 0.25:
     print("That is suspiciously fast. Did you press Enter early?")
 ```
 
-`time.sleep(n)` pauses for `n` seconds, and it accepts decimals. `random.uniform(a, b)`
-gives a random float between the two, unlike `randint()` which gives whole numbers.
-
-`time.time` gives the current time as a number of seconds since some starting point in
-1970. The actual number is meaningless, and the difference between two of them is what
-you want.
-
-The check for an implausibly fast reaction is useful, because people sometimes press
-Enter early.
-
-`time` also has `time.perf_counter`, which is better for measuring short durations
-because it does not jump around if the system clock changes.
+`time.sleep()` pauses execution for the given number of seconds and accepts floats, while `random.uniform(1.5, 4.0)` picks a random float in that range. Both `time.time()` and `time.perf_counter()` work for measuring elapsed time, though `time.perf_counter()` is preferred for timing short durations because it has higher resolution and is unaffected if the system clock adjusts mid-run.
 
 ### 10.12 Number guessing with a limit
 
 ```python
 import random
+
 
 def play():
     secret = random.randint(1, 100)
@@ -410,19 +325,15 @@ def play():
     print(f"Out of guesses. It was {secret}")
     return False
 
+
 play()
 ```
 
-The `return True` and `return False` let the caller find out what happened without
-printing inside the function. This is the unit 07 idea of returning values instead of
-printing them.
+Returning `True` or `False` lets any caller know whether the player won without having to parse printed text.
 
-The strategy is to always guess the middle of the remaining range. With 1 to
-100, guess 50, then 25 or 75, and so on. Each guess halves what is left, and seven
-guesses is enough because 2 to the power 7 is 128, which is more than 100.
+The guaranteed strategy is **binary search**: always guess the middle of the remaining possible range. Starting from 1 to 100, you guess 50, then 25 or 75, and so on. Each guess cuts the remaining candidates in half, and seven guesses are always enough because `2 ** 7` is `128`, which is larger than `100`.
 
-The computer playing against itself looks like this. It needs `import random` from the
-block above.
+Here is the computer playing binary search against itself (using `import random` from above):
 
 ```python
 def computer_play():
@@ -445,9 +356,7 @@ def computer_play():
     print("Failed")
 ```
 
-The two variables `low` and `high` track the range that the answer could still be in,
-and each guess cuts it in half. This is binary search, and it is the same method behind
-searching a sorted list, and behind the "guess the number between 1 and 1000" trick.
+`low` and `high` track the narrowest range that can still contain `secret`. Whenever the guess is too low, everything up to and including `guess` is ruled out, so `low` becomes `guess + 1`. Whenever it is too high, `high` becomes `guess - 1`.
 
 ### 10.13 Rock paper scissors tournament
 
@@ -456,12 +365,16 @@ import random
 
 moves = ["rock", "paper", "scissors"]
 
-def beats(a, b):
-    return (a == "rock" and b == "scissors") or \
-           (a == "scissors" and b == "paper") or \
-           (a == "paper" and b == "rock")
 
-# first part: two random players
+def beats(a, b):
+    return (
+        (a == "rock" and b == "scissors")
+        or (a == "scissors" and b == "paper")
+        or (a == "paper" and b == "rock")
+    )
+
+
+# Part 1: two random players
 first_wins = 0
 second_wins = 0
 draws = 0
@@ -479,7 +392,7 @@ for i in range(1000):
 
 print(f"First: {first_wins}, Second: {second_wins}, Draws: {draws}")
 
-# second part: a random player against always rock
+# Part 2: random player against always-rock
 wins = 0
 losses = 0
 draws = 0
@@ -498,22 +411,9 @@ for i in range(1000):
 print(f"Wins: {wins}, Losses: {losses}, Draws: {draws}")
 ```
 
-With two random players, each of the three results comes out at roughly a third. Against
-always-rock the answer is the same, roughly a third of each.
+In both simulations, wins, losses, and draws each land near one-third (roughly 333 out of 1,000).
 
-The wrong reasoning is "two of the three moves beat rock, so the random player wins two
-thirds of the time". The flaw is that only one move beats rock, which is paper. Scissors
-loses to rock, and rock against rock is a draw. So the three outcomes are one third win,
-one third lose, one third draw, and the random player does no better than always-rock.
-
-Always-rock is not a bad strategy against random play. Wins and losses are equal, and a
-third of the rounds are draws. Rock only loses to a fixed strategy that always plays
-paper, and only wins against one that always plays scissors.
-
-If you want to take it further, find the strategy that beats always-rock reliably (it
-is always-paper, which wins every round). Then note that always-paper loses every round
-to always-scissors. This circle is what makes rock paper scissors interesting. No
-single strategy beats all the others.
+The intuition that the random player should win two-thirds of the time against always-rock breaks down as soon as you check the three possible moves: paper beats rock (one-third win), scissors loses to rock (one-third loss), and rock ties rock (one-third draw). Always-rock does just as well as random play against a random opponent. It only loses consistently to a player who notices the pattern and switches to always-paper.
 
 ### 10.14 Shuffle and sort
 
@@ -525,25 +425,22 @@ names = ["Ada", "Grace", "Alan", "Barbara", "Edsger"]
 random.shuffle(names)
 print("Shuffled:", names)
 
-print("Sorted: ", sorted(names))
+print("Sorted:", sorted(names))
 print("By length:", sorted(names, key=len))
 print("Longest first:", sorted(names, key=len, reverse=True))
 ```
 
-`random.shuffle` changes the list in place (changed directly, without a copy) and
-returns `None`. `sorted()` returns a new list and leaves the original alone. This is the
-same difference as `sort()` and `sorted()` in unit 06.
+`random.shuffle()` modifies the list in place and returns `None`, whereas `sorted()` builds and returns a new sorted list while leaving `names` untouched. That is the same distinction you saw between `list.sort()` and `sorted()` in Unit 06.
 
-`shuffle` is a function from `random`, not a list method. There is no built-in that
-returns a shuffled copy, but `random.sample(names, len(names))` does the same job and
-leaves the original list alone.
+If you ever want a shuffled copy of a list without mutating the original, `random.sample(names, len(names))` returns a new list with all the same items in random order.
 
 ### 10.15 Split your to-do list
 
-`todo_lib.py`.
+`todo_lib.py`:
 
 ```python
 import json
+
 
 def load_todos(filename):
     try:
@@ -582,7 +479,7 @@ if __name__ == "__main__":
     print("This is the library file. Run todo.py instead.")
 ```
 
-And `todo.py`.
+`todo.py`:
 
 ```python
 import todo_lib
@@ -595,7 +492,7 @@ while True:
     print()
     todo_lib.show_todos(todos)
 
-    print("\n1. Add 2. Remove 3. Quit")
+    print("\n1. Add  2. Remove  3. Quit")
     choice = input("Choose: ").strip()
 
     if choice == "1":
@@ -612,16 +509,12 @@ while True:
         break
 ```
 
-This solution splits the basic version of 9.15, where each item is plain text. The
-improvement over the single file version is that the filename becomes a parameter rather
-than a fixed string. Now the library can be used for more than one list, and you can
-test it without touching a real file.
-
-Note also that `todo.py` is almost entirely input and output, and the other work lives
-in the library. A program that has grown large should take this shape.
+Notice that `filename` is now a parameter to `load_todos()` and `save_todos()` rather than a hardcoded string inside the library. That means `todo_lib.py` can manage multiple separate lists or be tested with a temporary filename without touching your real save file.
 
 ---
 
 ## The last exercise
 
-There is no solution to 10.16, on purpose. Whatever you wrote is the answer.
+### 10.16 Write something you want
+
+There is no single solution to Exercise 10.16. Whatever small program you built and understand is the right answer.

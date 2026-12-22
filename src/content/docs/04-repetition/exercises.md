@@ -2,58 +2,18 @@
 title: Unit 04 exercises
 sidebar:
   label: Exercises
----
-For every loop in this set, trace it on paper before you run it. To trace a loop means
-to follow it step by step and write down the value of the variable on each pass. Do this
-while you are learning, because it is faster than guessing and rerunning.
-
+  order: 2
 ---
 
-## Before you start
-
-A loop runs the same lines of code again and again. Each run of the lines is one pass.
-
-A `while` loop checks its condition before every pass. If the condition is `True`, the
-lines inside run once. Then Python checks again. When the condition is `False`, the loop
-ends.
-
-```python
-count = 1
-while count <= 3:
-    print(count)
-    count = count + 1
-```
-
-Trace it: `count` is 1, so print 1 and `count` becomes 2. Then 2, so print 2 and `count`
-becomes 3. Then 3, so print 3 and `count` becomes 4. Now `4 <= 3` is `False` and the loop
-ends. A `while` loop needs a line inside that changes what the condition looks at. If
-nothing changes it, the loop never ends. This is called an infinite loop. To stop a
-runaway program, press the Stop button next to Run, or press Ctrl and C in the terminal.
-
-A `for` loop walks through a series of values, one per pass. `range()` makes a series of
-numbers. It starts at the first number and stops before the last one.
-
-```python
-for i in range(1, 4):
-    print(i)
-```
-
-This prints 1, 2, 3 and not 4. `range(5)` means 0 to 4. `range(2, 11, 2)` counts in steps
-of 2. A negative step counts down, and `range(5, 0, -1)` gives 5, 4, 3, 2, 1. To see the
-numbers of a range, use `list(range(3))`, which turns the range into a list you can
-print. A `for` loop can also walk through the letters of a string, as in
-`for letter in "hi":`.
-
-Two keywords change a pass. `break` leaves the loop at once. `continue` skips the rest of
-the current pass and goes on to the next one.
+For every loop in this set, trace it on paper before you run it by writing down the value of each variable on each iteration. Tracing by hand is much faster than guessing and rerunning.
 
 ---
 
 ## Warm-ups
 
-### 4.1 What does range give?
+### 4.1 What does `range()` give?
 
-Write down what each of these produces, then check with `list()`.
+Write down the exact sequence of numbers each `range()` produces, then check your answers using `list()` in Python.
 
 ```python
 range(3)
@@ -63,12 +23,11 @@ range(5, 0, -1)
 range(2, 2)
 ```
 
-The last one is not a trick question. What does a range from 2 to 2 give?
+Pay attention to the last one: what does a range starting at `2` and stopping before `2` produce?
 
 ### 4.2 Trace this loop
 
-Do not run it. Write down the value of `total` after every pass, then say what it
-prints.
+Without running it, write down the value of `total` after every iteration, then predict what the program prints.
 
 ```python
 total = 0
@@ -79,8 +38,7 @@ print(total)
 
 ### 4.3 Find the infinite loop
 
-This is meant to print the numbers 5 down to 1. It never stops. Find the bug and
-fix it.
+This loop is meant to print the numbers `5` down to `1`, but it never stops. Find the bug and fix it.
 
 ```python
 count = 5
@@ -90,7 +48,9 @@ while count >= 1:
     count = count + 1
 ```
 
-### 4.4 Predict break and continue
+### 4.4 Predict `break` and `continue`
+
+Predict the exact output of this loop before running it:
 
 ```python
 for i in range(1, 8):
@@ -103,7 +63,7 @@ for i in range(1, 8):
 
 ### 4.5 How many times?
 
-Without running anything, say how many times the body of each loop runs.
+Without running any code, determine how many times the body of each loop executes.
 
 ```python
 for i in range(10):
@@ -131,15 +91,15 @@ for i in range(5, 0, -1):
 
 ### 4.6 Countdown
 
-Ask for a number and print a countdown from it down to 1, then print "Lift off!".
+Ask the user for a starting number and print a countdown from that number down to `1`, followed by `"Lift off!"`.
 
-You will need `range()` with a negative step, or a `while` loop.
+Try writing it with `range()` using a negative step, and then try writing the same behavior with a `while` loop.
 
 ### 4.7 Times table
 
-Ask for a number and print its times table from 1 to 12.
+Ask for a number and print its multiplication table from `1` to `12`:
 
-```
+```text
 7 x 1 = 7
 7 x 2 = 14
 ...
@@ -148,34 +108,28 @@ Ask for a number and print its times table from 1 to 12.
 
 ### 4.8 Sum and average
 
-Ask how many numbers the user wants to enter, then ask for that many numbers, adding
-them up as you go. At the end print the total and the average, each to two decimal
-places. If the user asks for 0 numbers, print a message instead of crashing.
+Ask how many numbers the user wants to enter, then prompt for that many numbers and sum them as you go. At the end, print the total and the average, each formatted to two decimal places. If the user enters `0`, print a message instead of crashing with a division-by-zero error.
 
 ### 4.9 Count the vowels
 
-Ask for a sentence and print how many vowels it contains.
-
-Careful with case. `a` and `A` should both count. Remember that a `for` loop can walk
-through the letters of a string.
+Ask for a sentence and print how many vowels (`a`, `e`, `i`, `o`, `u`) it contains. Make sure both uppercase and lowercase vowels are counted.
 
 ### 4.10 FizzBuzz
 
-The most famous exercise in beginner programming. Print the numbers 1 to 100, with these rules:
+Print the numbers from `1` to `100` using these rules:
 
-- If the number is divisible by 3, print `Fizz` instead
-- If it is divisible by 5, print `Buzz` instead
-- If it is divisible by both, print `FizzBuzz`
-- Otherwise print the number
+- If the number is divisible by 3, print `Fizz` instead.
+- If the number is divisible by 5, print `Buzz` instead.
+- If the number is divisible by both 3 and 5, print `FizzBuzz` instead.
+- Otherwise, print the number itself.
 
-The trap is the order of the checks. Think about which condition has to come first, and
-why. Print the first 20 and check them against what you expect before printing all 100.
+Pay close attention to the order of your `if`/`elif` checks, and inspect the first 20 outputs carefully (especially `15`).
 
 ### 4.11 Star triangle and pyramid
 
-Ask for a number and print a pyramid of stars with that many rows.
+Ask for a number of rows and print a left-aligned triangle of stars:
 
-```
+```text
 *
 **
 ***
@@ -183,9 +137,9 @@ Ask for a number and print a pyramid of stars with that many rows.
 *****
 ```
 
-Then, as a second version, centre it so it looks like a proper pyramid.
+Then write a second version that right-aligns the stars with leading spaces:
 
-```
+```text
     *
    **
   ***
@@ -193,68 +147,38 @@ Then, as a second version, centre it so it looks like a proper pyramid.
 *****
 ```
 
-The centring needs a string times a number, which repeats the string, as in `"ab" * 3`
-from unit 00. Use `" " * n` for the spaces. You also need to work out how many spaces
-each row needs.
+You can repeat a string with `*` (for example `" " * 4` produces four spaces). Work out how many spaces each row needs in terms of the total number of rows and the current row number.
 
 ### 4.12 Multiplication table grid
 
-Print a full 1 to 5 times table, showing every product from 1x1 to 5x5. This needs a
-loop inside a loop. The inner loop runs completely for every pass of the outer loop.
+Print a 1-to-5 multiplication table grid showing every product from `1 x 1` to `5 x 5` using nested `for` loops:
 
-```python
-for row in range(1, 3):
-    for column in range(1, 4):
-        print(row, column)
+```text
+  1  2  3  4  5
+  2  4  6  8 10
+  3  6  9 12 15
+  4  8 12 16 20
+  5 10 15 20 25
 ```
 
-This prints `1 1`, `1 2`, `1 3`, `2 1`, `2 2`, `2 3`. To keep several values on one
-line, use `print(value, end="")`, which stops `print` from starting a new line. A plain
-`print()` then starts the new line.
-
-Expected shape, roughly.
-
-```
-1 2 3 4 5
-2 4 6 8 10
-3 6 9 12 15
-4 8 12 16 20
-5 10 15 20 25
-```
-
-Getting the columns to line up is the annoying part. Do not worry too much about it, but
-if you want to try, look up how to pad a number inside an f-string.
+Use `print(..., end="")` to keep values on the same line and a bare `print()` at the end of each row to move to the next line. If you want the columns to line up neatly, look up width formatting inside f-strings (such as `{value:3}`).
 
 ### 4.13 Guess the number
 
-Write a number guessing game. It must do this:
+Write a number guessing game that:
 
-- The program picks a secret whole number from 1 to 100.
-- It asks the user for a guess, again and again.
-- If the guess is too low, print `Too low`. If it is too high, print `Too high`.
-- It counts the guesses.
-- When the guess is right, print how many guesses it took, and stop.
+- Picks a random secret integer from `1` to `100` using `import random` and `random.randint(1, 100)`.
+- Repeatedly asks the user for a guess.
+- Prints `"Too low"` or `"Too high"` when the guess is wrong.
+- Counts valid guesses and prints the total number of attempts when the user guesses correctly.
 
-To pick the secret number, put `import random` at the top of the file. Then
-`random.randint(1, 100)` gives a whole number from 1 to 100, and both 1 and 100 can
-come up.
-
-When that works, add one thing. If the user enters something that is not a number,
-ignore it and ask again instead of crashing. A wrong entry should not count as a guess.
-
-The next unit, unit 05, shows the proper way to do the second part, with `try` and
-`except`. For now, here is a hint. You can check whether a string is made of digits with
-`.isdigit()`, which gives back `True` or `False`. Use that before converting.
+Once that works, handle non-numeric input gracefully: if the user types something that is not a number, print a message and ask again without crashing and without counting it as a guess. For now, use the string method `.isdigit()` (which returns `True` if every character in the string is a digit) before calling `int()`. In Unit 05 you will learn the more general way to handle this with `try` and `except`.
 
 ### 4.14 Sum of digits
 
-Ask for a whole number, and add up its digits. So `472` gives `13`, because 4 plus 7
-plus 2 is 13.
+Ask for a positive whole number and print the sum of its digits (for example, `472` gives `13` because `4 + 7 + 2 = 13`).
 
-You can do this with `%` and `//` in a `while` loop, taking off one digit at a time, or
-by treating the number as a string and looping over the characters (a `for` loop can
-walk through a string). Try the string way
-first, since it is easier, then try the arithmetic way.
+Try solving this in two different ways: first by iterating over the characters of the input string and converting each digit with `int()`, and then mathematically using a `while` loop with `% 10` and `// 10`.
 
 ---
 
@@ -262,55 +186,41 @@ first, since it is easier, then try the arithmetic way.
 
 ### 4.15 Prime check
 
-Ask for a number and print whether it is prime. A prime is only divisible by 1 and
-itself.
+Ask for a whole number and print whether it is prime (a number greater than 1 that is only divisible by 1 and itself).
 
-The naive way is to check every number from 2 up to one less than the number. Once that
-works, think about how much of that work is necessary. If you have checked up to the
-square root, is there anything left to check? In Python, `number ** 0.5` is the square
-root. `range()` needs a whole number, so wrap it in `int()`.
+Start by checking every potential divisor from `2` up to `number - 1`. Once that works, optimize it: if a number has no divisors up to its square root (`int(number ** 0.5)`), can it have any divisors larger than its square root?
 
 ### 4.16 Factorial
 
-Ask for a number and print its factorial. The factorial of 5 is 5 times 4 times 3 times
-2 times 1, which is 120.
+Ask for a non-negative whole number and print its factorial. For example, `5!` is `5 * 4 * 3 * 2 * 1 = 120`, and `0!` is `1`.
 
-Then try it with 20. Compare the answer with `2 ** 100`, which you can type in the console, and see how big
-the numbers get. Python handles it fine, which is not true of every language.
+Try running your program with `20`, and also check `2 ** 100` in the Python console. Unlike many other programming languages, Python integers grow automatically to hold arbitrarily large numbers without overflowing.
 
 ### 4.17 Fibonacci
 
-Print the first 20 numbers of the Fibonacci sequence, where each number is the sum of
-the two before it. It starts 1, 1, 2, 3, 5, 8, 13.
+Print the first 20 numbers of the Fibonacci sequence, where each number is the sum of the two before it, starting with `1, 1, 2, 3, 5, 8, 13, ...`.
 
-You will need two variables that you update on each pass. Think carefully about the
-order of the updates, because doing it in the wrong order loses one of the values. If
-you get stuck, the three-variable swap trick from exercise 1.8 is the answer.
+You will need two variables that update on every iteration. Be careful with the order of assignments so you do not overwrite a value before you still need it.
 
 ### 4.18 Collatz
 
-Start with any whole number above 0. Repeat these rules until you reach 1.
+Start with any positive whole number and repeat these rules until you reach `1`:
 
-- If it is even, halve it
-- If it is odd, multiply by 3 and add 1
+- If the number is even, divide it by 2 (`number //= 2`).
+- If the number is odd, multiply it by 3 and add 1.
 
-So starting at 6 you get 6, 3, 10, 5, 16, 8, 4, 2, 1. That is 8 steps.
+For example, starting at `6` produces `6, 3, 10, 5, 16, 8, 4, 2, 1`, which is `8` steps.
 
-Ask for a starting number and print every value in the sequence and how many steps it
-took. No one has ever found a starting number that does not eventually reach 1, and no
-one has proved that none exists. That is a real open problem in mathematics.
-
-Careful, the loop needs `while number != 1` rather than a `for`, because you do not know
-in advance how many steps there will be. That is exactly the situation `while` is for.
+Ask for a starting number, print every value in the sequence, and print how many steps it took to reach `1`. Because you cannot know in advance how many steps a starting number will take, this is a natural problem for a `while number != 1:` loop.
 
 ---
 
 ## Check yourself
 
-Try to do these without notes.
+Try to do these without looking at your notes:
 
-- Write a `for` loop with `range()` that prints 1 to 10.
-- Explain why `range(1, 5)` stops at 4.
-- Sum a series of numbers inside a loop.
-- Write `while True` with a `break` for a loop that ends when the user says so.
-- Say to yourself what `break` does and what `continue` does.
+- Write a `for` loop with `range()` that prints the numbers `1` through `10`.
+- Explain why `range(1, 5)` stops at `4`.
+- Use an accumulator variable to sum a series of numbers inside a loop.
+- Write a `while True` loop with `break` that stops when the user types `"quit"`.
+- Explain the difference between `break` and `continue`.

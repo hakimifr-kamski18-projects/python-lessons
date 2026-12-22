@@ -1,49 +1,21 @@
 ---
 title: Unit 03 — Making decisions
 sidebar:
-  hidden: true
-pagefind: false
-head:
-  - tag: meta
-    attrs:
-      name: robots
-      content: noindex
-prev: false
-next: false
----
-**Files for this unit.** [`comparisons.py`](/code/03-decisions/comparisons.py), [`grade.py`](/code/03-decisions/grade.py), [`if_demo.py`](/code/03-decisions/if_demo.py), [`logic.py`](/code/03-decisions/logic.py)
-
-These live in `public/code/03-decisions/` in the repository, and the links above
-open them as plain text. Every snippet the student needs is already inline in the
-exercises, so the files are for the session itself, when you are both at the
-keyboard.
-
-**Goal for the session.** Their programs can choose between different paths based on the
-data.
-
-**Time.** One to two sessions. This unit introduces the largest single batch of new
-syntax so far, so do not push the pace.
-
-**Prerequisites.** Unit 02. Input, conversions, comparison of strings.
-
-
+  label: Lesson
+  order: 1
 ---
 
-## 0. Warm-up
+**Example files for this unit:** [`comparisons.py`](/code/03-decisions/comparisons.py), [`if_demo.py`](/code/03-decisions/if_demo.py), [`logic.py`](/code/03-decisions/logic.py), [`grade.py`](/code/03-decisions/grade.py)
 
-Have them write, from scratch, a program that asks for a number and prints its double.
-That is pure retrieval of unit 02, and it tells you whether the conversion idea has
-stuck.
+**Prerequisites:** Unit 02 (`input()`, type conversions like `int()` and `float()`, and string methods).
 
-Then ask them what happens if the user types `hello` instead. They should be able to
-predict the `ValueError` now. If they can, unit 02 is solid.
+So far, every program you have written runs from top to bottom in a straight line, executing the exact same lines every time. Real programs need to react to the data they receive and take different paths depending on the situation. In Python, you do that with comparisons, boolean logic, and `if` statements.
 
-## 1. Questions with yes or no answers
+## 1. Comparisons and booleans
 
-Every decision in a program comes down to a question with a `True` or `False` answer.
-Start with the comparisons that produce those answers.
+Every decision in a program comes down to a question whose answer is either `True` or `False` (a **boolean** value). Comparison operators compare two values and produce one of those two booleans.
 
-Open [`comparisons.py`](/code/03-decisions/comparisons.py).
+Open [`comparisons.py`](/code/03-decisions/comparisons.py) to run these yourself:
 
 ```python
 print(5 > 3)      # True
@@ -54,69 +26,48 @@ print(5 >= 5)     # True
 print(5 <= 4)     # False
 ```
 
-There are six operators (symbols that do something to values) and they are all pretty
-readable. The one to stop on is `==`.
+Python has six comparison operators: `>` (greater than), `<` (less than), `==` (equal to), `!=` (not equal to), `>=` (greater than or equal to), and `<=` (less than or equal to).
 
-### `=` versus `==`
+### Assignment (`=`) versus equality (`==`)
 
-This is the most important thing in the unit and it costs a lot of debugging time if it
-does not land.
+The single most common syntax mistake in this unit is mixing up `=` and `==`. They look similar, but they do completely different jobs:
 
-```
-=    one equals sign     put this value in that name
-==   two equals signs    ask whether these two are equal
-```
+- `=` is **assignment**. It stores a value in a variable.
+- `==` is **equality comparison**. It asks whether two values are equal and evaluates to `True` or `False`.
 
-Have them read each one out loud as a sentence.
-
-- `age = 25` is "age gets twenty five".
-- `age == 25` is "is age equal to twenty five".
-
-The out-loud reading is not a gimmick, it really fixes this faster than any explanation.
-Do it several times over the next few sessions.
-
-Then have them write this and run it.
+Reading each one out loud as a sentence helps keep them separate. Read `age = 25` as "age gets 25", and read `age == 25` as "is age equal to 25?".
 
 ```python
 age = 25
-print(age == 25)
-print(age == 26)
+print(age == 25)   # True
+print(age == 26)   # False
 ```
 
-And this, which is a `SyntaxError`.
-
-```python
-if age = 25:
-```
-
-The error message will complain about something. That is fine, it is the same mistake in
-a different form.
+If you accidentally write a single `=` inside an `if` condition, such as `if age = 25:`, Python stops immediately with a `SyntaxError` because an `if` statement expects a condition to test, not an assignment.
 
 ### Comparing strings
 
-Everything above also works on text.
+The same six comparison operators work on strings as well as numbers:
 
 ```python
 print("apple" == "apple")     # True
-print("apple" == "Apple")     # False, case matters
-print("apple" < "banana")     # True, alphabetical order
-print("Zebra" < "apple")      # True, because capitals come first
+print("apple" == "Apple")     # False (case matters)
+print("apple" < "banana")     # True (alphabetical order)
+print("Zebra" < "apple")      # True (uppercase letters sort before lowercase)
 ```
 
-The last one is worth a moment. Capital letters have lower character codes than
-lowercase ones, so `Zebra` sorts before `apple`. This is not a bug, and it is why you
-almost always compare `.lower()` versions of strings.
+Notice the last example. Python compares strings character by character using their underlying character codes, and all uppercase letters (`A`–`Z`) have lower codes than lowercase letters (`a`–`z`). Because of that, `"Zebra"` comes before `"apple"`.
 
-The comparison that matters in practice, and which they will write badly at least once.
+In practice, when you compare text typed by a user, normalize it first with `.strip().lower()` so extra spaces or capitalization do not cause surprises:
 
 ```python
 answer = input("Continue? ").strip().lower()
-print(answer == "yes")      # now this works for Yes, YES, and " yes "
+print(answer == "yes")   # True for "yes", "Yes", "YES", or " yes "
 ```
 
 ## 2. The `if` statement
 
-Open [`if_demo.py`](/code/03-decisions/if_demo.py).
+An `if` statement lets you run a block of code only when a condition evaluates to `True`. Open [`if_demo.py`](/code/03-decisions/if_demo.py) to experiment with these examples.
 
 ```python
 age = 20
@@ -125,32 +76,23 @@ if age >= 18:
     print("You can vote")
 ```
 
-Three things about this shape, and they all matter.
+Notice three details about the syntax:
 
-1. The condition ends with a colon.
-2. The body is indented.
-3. The body runs only when the condition is `True`.
+1. The condition line ends with a colon (`:`).
+2. The body of the `if` statement is indented underneath it.
+3. The indented lines run only if the condition is `True`. If you change `age` to `15`, nothing is printed.
 
-Have them remove the colon and run it. Then put it back and un-indent the print. Then
-put it back and change `20` to `15` and run it again.
+Try breaking the example on purpose once or twice to see what Python tells you. Removing the colon raises a `SyntaxError`, and removing the indentation raises an `IndentationError`. Seeing those errors on a tiny three-line program makes them much easier to recognize later.
 
-That sequence teaches the syntax better than describing it. Two of the three variations
-produce errors that say exactly what to do.
+### Indentation is part of the syntax
 
-### Indentation is the syntax
+Many languages use curly braces `{}` to group lines of code together. Python uses **indentation** (leading whitespace) instead. Everything indented at the same level under an `if` belongs to that block, and the block ends as soon as the indentation returns to the previous level.
 
-Python uses indentation to mean "this is inside that". Other languages use brackets.
-Python uses the whitespace itself (spaces, tabs and blank lines).
-
-The rule to give them. Four spaces, always, and never mix tabs and spaces. Let the
-editor insert them with the Tab key.
-
-The one thing to be careful about. Because indentation is invisible, a broken
-indentation is hard to see. If they get an `IndentationError` and the line looks
-correct, it is worth looking at whether the file has a mix of tabs and spaces, which is
-usually caused by starting in one editor and finishing in another.
+The standard convention in Python is four spaces per indentation level. Configure your editor so the Tab key inserts four spaces, and never mix tabs and spaces in the same file. If Python reports an `IndentationError` on a line that looks visually aligned, hidden tabs mixed with spaces are usually the culprit.
 
 ### `else`
+
+When you want one block to run if the condition is `True` and an alternative block to run if it is `False`, add an `else` branch:
 
 ```python
 age = 15
@@ -161,11 +103,11 @@ else:
     print("Too young to vote")
 ```
 
-Exactly one of the two branches runs. Never both, never neither.
+With an `if`/`else` pair, exactly one of the two branches always runs, never both and never neither.
 
-### `elif`
+### `elif` and branch order
 
-For more than two options.
+When you have more than two possible outcomes, chain them with `elif` (short for "else if"):
 
 ```python
 score = 75
@@ -180,13 +122,9 @@ else:
     print("Needs work")
 ```
 
-Two things worth dwelling on, because both surprise students.
+Python evaluates an `if`/`elif`/`else` chain **from top to bottom** and executes **only the first branch whose condition is `True`**. Even if a later condition would also be `True`, Python skips the rest of the chain once it finds a match.
 
-**Only the first matching branch runs.** Even if a later condition would also be true,
-Python stops at the first one that matched. This is why the order matters.
-
-**The conditions are checked top to bottom.** So this version is broken in a way that is
-easy to miss.
+Because of this, the order of your conditions matters. Look at this broken version:
 
 ```python
 score = 95
@@ -197,26 +135,22 @@ elif score >= 90:
     print("A")
 ```
 
-Ask them what this prints for 95. It prints `C or better`, and it never reaches the `A`
-branch, because the first condition was already true. This is a real bug that people
-write. Have them fix it by reordering, and ask them to state the rule. Specific and
-strict conditions go first.
+For `score = 95`, the first condition `score >= 70` is already `True`, so this prints `C or better` and never reaches `elif score >= 90:`. That second branch is completely unreachable for any score. Whenever your conditions overlap like this, put the strictest or most specific condition first.
 
-### `if` with nothing to do
+### Using `pass` as a placeholder
 
-Not needed yet, but they might meet it.
+Occasionally you will see `pass` inside an `if` block:
 
 ```python
 if x > 5:
     pass
 ```
 
-`pass` means "do nothing, on purpose". Worth mentioning so they recognise it, and worth
-warning them not to use it to leave half-finished code lying around.
+Because Python requires at least one indented statement inside a block, `pass` acts as an explicit "do nothing" placeholder. It is useful to recognize when reading other people's code, though you should avoid leaving unfinished `pass` blocks sitting around in finished programs.
 
 ## 3. Combining conditions
 
-Open [`logic.py`](/code/03-decisions/logic.py).
+Real decisions often depend on more than one condition at once. Python provides three **logical operators** (`and`, `or`, and `not`) to combine boolean expressions. Open [`logic.py`](/code/03-decisions/logic.py) to try them out.
 
 ```python
 age = 20
@@ -226,8 +160,11 @@ if age >= 18 and has_ticket:
     print("You can enter")
 ```
 
-`and` is true when both sides are true. `or` is true when at least one side is. `not`
-flips a `True` to `False` and the other way round.
+Here is how each logical operator behaves:
+
+- `and` evaluates to `True` only when **both** sides are `True`.
+- `or` evaluates to `True` when **at least one** side is `True`.
+- `not` flips `True` to `False` and `False` to `True`.
 
 ```python
 print(True and True)      # True
@@ -237,10 +174,9 @@ print(False or False)     # False
 print(not True)           # False
 ```
 
-Have them fill in a truth table by hand, then check it in the shell. It takes three
-minutes and removes all doubt.
+### The `or` trap
 
-### The mistake everyone makes
+A classic beginner mistake is writing an `or` condition the way you would say it in English:
 
 ```python
 answer = input("Continue? ")
@@ -249,44 +185,40 @@ if answer == "yes" or "y":
     print("Continuing")
 ```
 
-This always prints, no matter what they type. Have them run it with `no` and watch it
-print anyway. That is the "wow, what" moment.
+If you run this and type `no`, it still prints `Continuing`. Why? Because `or` joins two complete expressions, so Python reads that line as `(answer == "yes") or ("y")`. The left side `answer == "yes"` is `False`, but the right side is just the string `"y"`, not a comparison. As you will see in the next section, any non-empty string counts as true in Python, so the whole condition is always true no matter what the user typed.
 
-The reason, in plain terms. `answer == "yes" or "y"` is read as `(answer == "yes") or
-("y")`. The second part is just the string `"y"`, and a non-empty string counts as true,
-so the whole thing is always true.
-
-The fix.
+To fix it, write out both comparisons explicitly:
 
 ```python
 if answer == "yes" or answer == "y":
+    print("Continuing")
 ```
 
-Which is repetitive, and there is a better way that uses `in`.
+Even cleaner, you can check whether `answer` is one of several values using `in` with a list (square brackets, which you will study in full in Unit 06):
 
 ```python
 if answer in ["yes", "y"]:
+    print("Continuing")
 ```
 
-That is a list, which is unit 06, but this one use is so handy that it is worth
-introducing early as a fixed pattern. "Is the answer one of these things."
+This reads naturally ("is `answer` in this group of choices?") and avoids repeating the variable name.
 
 ### Chained comparisons
 
-A Python nicety worth thirty seconds.
+Python lets you chain comparisons together the way you would in mathematics:
 
 ```python
 age = 25
 
 if 18 <= age < 65:
     print("Working age")
-
-# the same as, but nicer to read than
-if age >= 18 and age < 65:
-    print("Working age")
 ```
 
-### `in` and `not in`
+This does the exact same thing as `if age >= 18 and age < 65:`, and is often much easier to read when checking whether a value falls within a range.
+
+### Membership checks with `in` and `not in`
+
+You can also use `in` and `not in` to check whether a substring appears inside a string:
 
 ```python
 name = "Ada Lovelace"
@@ -298,53 +230,41 @@ if "xyz" not in name:
     print("Not there")
 ```
 
-This reads like English, so they will like it. Note that it is case sensitive, so the
-usual `.lower()` applies.
+Like `==`, substring checks are case-sensitive, so convert both sides with `.lower()` if case should not matter.
 
 ## 4. Truthiness
 
-This is optional material. Cover it if they are moving well, or keep it for a
-consolidation session.
+In Python, every value can be treated as either true (**truthy**) or false (**falsy**) when used in a condition, even if it is not literally `True` or `False`.
 
-Some values count as false even though they are not `False`.
+The rule is simple: **zero and empty things are falsy, and almost everything else is truthy**. Specifically, `0`, `0.0`, `""` (empty string), `[]` (empty list), and `None` are all falsy. You can check how Python evaluates any value by passing it to `bool()`:
 
 ```python
-if 0:
-    print("does not print")
-
-if "":
-    print("does not print either")
-
-if []:
-    print("nor this one")
-
-if "hello":
-    print("this one prints")
+print(bool("hello"))   # True
+print(bool("False"))   # True (it is a non-empty string!)
+print(bool(""))        # False
+print(bool(5))         # True
+print(bool(0))         # False
+print(bool([]))        # False
 ```
 
-The rule. Empty things are false, and zero is false. Everything else is true.
+Watch out for `"False"`. Because it is a string with five characters in it, it is non-empty and therefore truthy.
 
-This matters because it produces a common way of writing it.
+Truthiness is what makes this common pattern work cleanly:
 
 ```python
 name = input("Name: ").strip()
 
 if name:
-    print(f"Hello {name}")
+    print(f"Hello, {name}")
 else:
     print("You did not enter a name")
 ```
 
-That is cleaner than `if name != ""` and they will see it everywhere.
+If the user types nothing (or only spaces, which `.strip()` removes), `name` becomes `""`, which is falsy, so the `else` branch runs. If they type any non-empty name, `name` is truthy and the `if` branch runs. Writing `if name:` is shorter and more idiomatic than `if name != "":`, and you will see it throughout Python code.
 
-Do not teach the full truthiness table. `0`, `""`, empty collections and `None` covered
-as "empty or zero means false" is enough. Be careful not to imply that `"False"` is
-false, because the string `"False"` is a non-empty string, so it is true. That trap
-catches people in other languages.
+## 5. Nested `if` statements
 
-## 5. Nesting (put inside another one)
-
-An `if` inside an `if`.
+You can place an `if` statement inside another `if` statement, which is called **nesting**:
 
 ```python
 age = 20
@@ -359,7 +279,7 @@ else:
     print("Too young")
 ```
 
-Show it, then show the flatter version.
+You can also write the exact same logic in a flatter `if`/`elif`/`else` chain using `and`:
 
 ```python
 if age >= 18 and has_ticket:
@@ -370,14 +290,11 @@ else:
     print("Too young")
 ```
 
-Ask them which they find easier to read. There is no single right answer, but the
-conversation is the point. Deep nesting gets very hard to follow, so a good default is
-to use `and` when the conditions are about the same decision, and to nest when one
-decision really depends on another.
+Neither version is universally better, and both are valid. As a rule of thumb, deep nesting quickly becomes hard to follow, so prefer a flat `elif` chain with `and` when the conditions are part of the same decision, and nest when one decision genuinely depends on the outcome of another.
 
 ## 6. Putting it together
 
-Open [`grade.py`](/code/03-decisions/grade.py). Build a small program with them.
+Open [`grade.py`](/code/03-decisions/grade.py) to see a complete program that puts input normalization, type conversion, and an `if`/`elif`/`else` chain together:
 
 ```python
 name = input("Name: ").strip().title()
@@ -397,51 +314,9 @@ else:
 print(f"{name} scored {score}, which is a {grade}")
 ```
 
-Then extend it together. Some ideas, in increasing difficulty.
+Before moving on to the exercises, try modifying `grade.py` on your own with a few extensions:
 
-- Print "passed" if the grade is not F, using `or` or a list.
-- Add a "merit" comment for a grade of A.
-- Ask whether they attended every class, and only award a high grade if they did.
-  That needs `and`.
-- Print a different message for anyone scoring over 100, since that is probably a
-  mistake.
-
-The last one is worth doing, because it makes them think about where in the chain a
-condition has to go, and why order matters.
-
----
-
-## Teaching notes for this unit
-
-**The colon and the indentation need to be practised on purpose.** Do not just show
-correct code. Show code missing the colon, code with the wrong indentation, and code
-with an extra space. Each produces a different error, and reading them is worth more
-than any explanation.
-
-**`=` versus `==` gets its own few minutes, out loud, with the sentence reading.** Every
-student hits this and most hit it repeatedly. Say it again next session.
-
-**The `or` trap is the best single lesson in this unit.** Students are convinced that
-`if answer == "yes" or "y"` reads the way English does. Letting them run it with `no`
-and seeing it pass anyway is more convincing than any explanation, and it teaches them
-that code and English have different rules.
-
-**Ordering of `elif` branches is a really tricky idea.** The `score >= 70` first example
-above is worth actually doing rather than just reading. Reachability of branches is a
-real skill and it takes a while.
-
-**Truthiness is optional, and the empty string case is the important one.** If you skip
-the section, at least mention `if name:` so the common way of writing it does not look
-mysterious when they meet it in someone else's code.
-
-**Do not teach the conditional expression yet.** `x if cond else y` on one line is a
-real feature and it is really confusing to beginners. Unit 10 at the earliest.
-
-**Exercise 3.15, the arithmetic version.** Do not teach this. The list and `.index`
-are later material. If a student discovers
-something like this themselves, celebrate it and move on. If you show it, show it as a
-curiosity rather than a solution.
-
-**Preview of next unit.** They can make decisions. Next session they make the computer
-do the same thing many times, which is where programs stop feeling like fancy
-calculators.
+- Print `"Passed"` if the grade is not `"F"` (using `!=` or `in`).
+- Add a `"Merit"` message when the grade is `"A"`.
+- Ask whether the student attended every class, and only award `"Merit"` if they got an `"A"` **and** attended every class.
+- Print a warning if someone enters a score above `100` or below `0`, paying close attention to where in the `if`/`elif` chain that check needs to go so it is not shadowed by `score >= 90`.

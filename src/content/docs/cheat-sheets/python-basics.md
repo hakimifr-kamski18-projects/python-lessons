@@ -1,44 +1,38 @@
 ---
 title: Python basics, one page
 ---
-A reference sheet. Keep it open while you work, and try to need it less each week.
 
----
+Keep this reference open while you work through the exercises, and aim to rely on it less each week as the patterns become familiar.
 
 ## Values and types
 
+Every value in Python has a type that determines what you can do with it.
+
 ```python
 25            # int      whole number
-1.75          # float    has a decimal point
-"hello"       # str      text, in quotes
-True          # bool     True or False, capitalised
-None          # NoneType nothing
+1.75          # float    number with a decimal point
+"hello"       # str      string of text, in quotes
+True          # bool     boolean, True or False (capitalised)
+None          # NoneType represents the absence of a value
 
-print(type(25))     # shows which one: <class 'int'>
-str(25)             # "25"   turns a number into text
+print(type(25))     # shows the type: <class 'int'>
+str(25)             # "25"   converts a number into a string
 ```
 
-`"25"` is text, not a number. That distinction causes most beginner bugs.
+Keep in mind that `"25"` is a string and `25` is an integer. Mixing up text and numbers is the single most common source of beginner bugs.
 
-Some values count as False inside an `if`. These are `0`, `""` (empty text), `[]`
-(an empty list) and `None`. Almost everything else counts as True. Programmers call
-these values falsy and truthy.
-
----
+When Python checks a value inside an `if` condition, some values count as `False`. Those values are `0`, `0.0`, `""` (an empty string), `[]` (an empty list), `{}` (an empty dictionary), and `None`. Almost everything else counts as `True`. Programmers call these falsy and truthy values.
 
 ## Variables
 
 ```python
-age = 25          # age GETS 25. Not "age equals 25"
-age = age + 1     # works out the right side first, then stores it
-age += 1          # the same thing, shorter
-age -= 1          # also *=  and  //=  and  /=
+age = 25          # stores 25 in the variable age
+age = age + 1     # evaluates the right side first, then updates age
+age += 1          # the same thing, written more concisely
+age -= 1          # also *=, /=, and //=
 ```
 
-Names. Letters, digits and underscores, cannot start with a digit, case sensitive.
-Use lowercase with underscores, and be descriptive.
-
----
+Variable names can contain letters, digits, and underscores, but they cannot start with a digit. Names are case sensitive, so `Age` and `age` are two different variables. Use lowercase words separated by underscores, and pick names that describe what the variable holds.
 
 ## Arithmetic
 
@@ -46,77 +40,64 @@ Use lowercase with underscores, and be descriptive.
 10 + 3      # 13
 10 - 3      # 7
 10 * 3      # 30
-10 / 3      # 3.333...   division ALWAYS gives a float
-10 // 3     # 3          how many whole times it fits
-10 % 3      # 1          what is left over
-10 ** 3     # 1000       to the power of
-9 ** 0.5    # 3.0        a square root
+10 / 3      # 3.333...   normal division always produces a float
+10 // 3     # 3          floor division, how many whole times it fits
+10 % 3      # 1          modulo, the remainder after division
+10 ** 3     # 1000       exponentiation (to the power of)
+9 ** 0.5    # 3.0        square root
 
-(2 + 3) * 4    # 20. Use brackets whenever there is any doubt
-2 + 3 * 4      # 14. ** first, then * / // %, then + -, left to right
+(2 + 3) * 4    # 20   use parentheses whenever there is any doubt
+2 + 3 * 4      # 14   ** first, then * / // %, then + - left to right
 
 round(3.14159, 2)    # 3.14
 abs(-3)              # 3
 ```
 
-`%` is how you test even and odd (`n % 2 == 0`), and how you split things into hours
-and minutes.
+The modulo operator `%` is especially handy for checking whether a number is even or odd (`n % 2 == 0`) and for splitting quantities like total minutes into hours and remaining minutes.
 
----
-
-## Text
+## Strings
 
 ```python
 name = "Ada"
-f"Hello {name}"          # puts values into text. The f is required
-f"{price:.2f}"           # two decimal places
-f"[{value:>5}]"          # right-align in a width of 5
-f"[{name:<5}]"           # left-align in a width of 5
+f"Hello {name}"          # f-string: inserts values into text (the f is required)
+f"{price:.2f}"           # formats a float to two decimal places
+f"[{value:>5}]"          # right-aligns in a width of 5
+f"[{name:<5}]"           # left-aligns in a width of 5
 
-"Age: " + str(25)        # "Age: 25"  + glues text, but both sides must be text
-"=" * 10                 # "=========="  repeats the text
-"a\tb"                   # \t is a tab
+"Age: " + str(25)        # "Age: 25"   + concatenates strings (both sides must be str)
+"=" * 10                 # "==========" repeats the string
+"a\tb"                   # \t is a tab character
 "line one\nline two"     # \n starts a new line
 
 len(name)                # 3
-name[0]                  # "A"     first. Positions start at ZERO
-name[-1]                 # "a"     last
-name[0:2]                # "Ad"    start included, end excluded
-name[:2]                 # "Ad"    no start means from the beginning
-name[1:]                 # "da"    no end means to the end
-name[0:100]              # "Ada"   too big an end is fine for slices
+name[0]                  # "A"     first character (indices start at 0)
+name[-1]                 # "a"     last character
 
-name.upper()             # "ADA"   gives a NEW string
-name.lower()
-name.strip()             # removes spaces from both ends
-name.strip(".,!?")       # removes those characters from both ends
-name.title()             # each Word Starts With A Capital
-name.replace("A", "B")
-name.count("a")          # 1       how many times it appears
-name.isalpha()           # True    only letters
-"123".isdigit()          # True    only digits
+name.upper()             # "ADA"   returns a new string
+name.lower()             # "ada"
+name.strip()             # removes whitespace from both ends
+name.strip(".,!?")       # removes any of those characters from both ends
+name.title()             # capitalises the first letter of each word
+name.replace("A", "B")   # "Bda"
+name.count("a")          # 1       counts how many times a substring appears
+name.isalpha()           # True    all characters are letters
+"123".isdigit()          # True    all characters are digits
 name.startswith("A")     # True
-name.split()             # gives a list of pieces
-" ".join(words)          # puts a list back together
+name.split()             # splits on whitespace and returns a list of strings
+" ".join(words)          # joins a list of strings with a space between them
 "x" in name              # False
 
-name.strip().lower()     # chaining. Works left to right
+name.strip().lower()     # method chaining works from left to right
 ```
 
-String methods give you back a new string. They do not change the original. If
-"nothing happened", you forgot to assign the result back.
-
-A method is a function that belongs to a value. You write it after a dot, like
-`name.upper()`.
-
----
+A method is a function that belongs to a value and is called after a dot, such as `name.upper()`. Because strings are immutable, string methods never change the original string. They always return a new string, so if nothing seems to have happened, check whether you forgot to assign the return value back to a variable.
 
 ## Input and output
 
 ```python
-name = input("Name? ")           # always gives back TEXT
-age = int(input("Age? "))        # convert it yourself
-price = float(input("Price? "))  # int() refuses decimals
+name = input("Name? ")           # always returns a string
+age = int(input("Age? "))        # convert to an integer yourself
+price = float(input("Price? "))  # int() refuses decimals, so use float()
 
 print("a", "b", "c")                 # a b c
 print("a", "b", "c", sep="-")        # a-b-c
@@ -124,34 +105,25 @@ print("one", end="")                 # stays on the same line
 print(" two")                        # one two
 ```
 
-`"5" + 5` is a TypeError. `input()` always gives a string, no matter what was typed.
-Whatever a person types is text, even `25`, which is the characters 2 and 5.
-
-Add `.strip()` to input to remove stray spaces, and `.lower()` to ignore case.
-
----
+Whatever a user types into `input()` comes back as a string, even if they type `25`. Trying to compute `"5" + 5` raises a `TypeError` because Python will not add a string and an integer. Calling `.strip()` on user input removes accidental leading or trailing spaces, and `.lower()` lets you compare answers without worrying about capitalisation.
 
 ## Comparisons and logic
 
 ```python
-=       put this value in that name
-==      ask whether these are equal
+=       assignment: stores a value in a variable
+==      equality check: asks whether two values are equal
 
 5 > 3      5 < 3      5 >= 5      5 <= 4      5 != 3
 
-and     both sides must be true
-or      at least one side must be true
-not     flips it
+and     both conditions must be True
+or      at least one condition must be True
+not     flips True to False and False to True
 
-0 <= x <= 10            # a range, reads naturally
+0 <= x <= 10            # chained comparison for a range
 "a" in "cat"            # True
 ```
 
-Watch out for `if answer == "yes" or "y"`, which is always true. The part `"y"` on its
-own is a value, not a question, and any text that is not empty counts as true. Use
-`if answer in ["yes", "y"]` instead, which asks whether `answer` is one of those.
-
----
+Be careful with conditions like `if answer == "yes" or "y"`, which is always `True`. Python evaluates `answer == "yes"` first, and then evaluates `"y"` on its own. Because a non-empty string is truthy, the `or` expression always succeeds. Write `if answer == "yes" or answer == "y":` or `if answer in ["yes", "y"]:` instead.
 
 ## Decisions
 
@@ -164,58 +136,51 @@ else:
     print("C")
 ```
 
-The colon is required. The indentation is required, and it is how Python knows what
-is inside what. Four spaces, never tabs.
+Both the colon at the end of the condition and the indentation underneath are required, because indentation is how Python knows which lines belong inside each block. Always use four spaces per level rather than tabs.
 
-Only the first matching branch runs, so put the strictest condition first. A branch
-is one of the paths: the `if`, an `elif`, or the `else`.
-
-An `if` can go inside another `if`. Indent the inner one by four more spaces.
-
----
+Only the first matching branch runs, so put the strictest or most specific condition first. You can also nest an `if` statement inside another `if` statement by indenting the inner block four more spaces.
 
 ## Loops
 
 ```python
-for i in range(5):          # 0 1 2 3 4.  Stops BEFORE the end
+for i in range(5):          # 0, 1, 2, 3, 4 (stops before the end value)
     print(i)
 
-for i in range(1, 6):       # 1 2 3 4 5
-for i in range(0, 10, 2):   # 0 2 4 6 8
-for i in range(5, 0, -1):   # 5 4 3 2 1
-list(range(3))              # [0, 1, 2]  see what a range holds
+for i in range(1, 6):       # 1, 2, 3, 4, 5
+for i in range(0, 10, 2):   # 0, 2, 4, 6, 8
+for i in range(5, 0, -1):   # 5, 4, 3, 2, 1
+list(range(3))              # [0, 1, 2]   turns a range into a list to inspect it
 
-for item in my_list:        # the natural way to walk a list
+for item in my_list:        # iterate directly over the items of a list
     print(item)
 
-for letter in "hi":         # a string can be walked too: "h" then "i"
+for letter in "hi":         # iterate over each character of a string
     print(letter)
 
-for i in range(len(items)): # when you need the position as well
+for i in range(len(items)): # when you need the index as well
     print(i, items[i])
 
-for i, item in enumerate(items, start=1):   # position and item together
+for i, item in enumerate(items, start=1):   # index and item together
     print(i, item)
 
-for a, b in zip(list_a, list_b):            # two lists side by side
+for a, b in zip(list_a, list_b):            # iterate over two lists side by side
     print(a, b)
 
-while count < 10:           # when you do not know how many times
+while count < 10:           # repeat while a condition stays True
     count += 1
 
-while True:                 # keep going until something happens
-    text = input("...")
+while True:                 # repeat until a break condition is met
+    text = input("Command? ")
     if text == "q":
         break
 
-break        # leave the loop
-continue     # skip the rest of this pass
+break        # exit the loop immediately
+continue     # skip the rest of this iteration and move to the next one
 ```
 
-A loop inside a loop is called nested. The inner loop runs all the way through for
-every pass of the outer one.
+A loop inside another loop is called a nested loop. For every single iteration of the outer loop, the inner loop runs all the way through.
 
-The accumulator pattern (a variable such as `total` that grows on each pass) is everywhere.
+One of the most common loop patterns is the accumulator pattern, where a variable starts at an initial value and gets updated on every iteration.
 
 ```python
 total = 0
@@ -223,45 +188,35 @@ for number in numbers:
     total += number
 ```
 
-To check a loop by hand, trace it. Draw a table on paper with one column for each
-variable and one row for each pass. Write down the new values after each pass.
-
-If your program never stops, press the **Stop** button in your editor. If you started
-it in a terminal, press `Ctrl` and `C` together. You will then see `KeyboardInterrupt`.
-That is normal. It only means you stopped it.
-
----
+When a loop does not behave the way you expect, trace it by hand on paper with one column for each variable and one row for each iteration. If a `while` loop never stops, click the Stop button in your editor or press `Ctrl+C` in a terminal. Seeing `KeyboardInterrupt` is completely normal and just means you stopped the program.
 
 ## Exceptions
 
-An exception is an error that happens while the program is running. You can handle it
-with `try` and `except`, so the program does not stop.
+An exception is an error that happens while a program is running. You can catch and handle it with `try` and `except` so your program recovers instead of crashing.
 
 ```python
 try:
     number = int(input("Number? "))
-except ValueError:                    # only this type is caught
+except ValueError:                    # catches only ValueError
     print("That was not a number")
 ```
 
-Catch the specific type you expect, and keep the `try` block small. Never use a bare
-`except:`, because it also hides typos in your own code.
+Always name the specific exception type you expect, and keep the `try` block as small as possible. Never write a bare `except:`, because it catches everything, including typos and bugs in your own code.
 
-You can also catch several types at once, give the error a name with `as`, and add
-`else` and `finally`.
+You can catch multiple exception types together as a tuple, bind the exception object to a variable with `as`, and optionally include `else` and `finally` blocks.
 
 ```python
 try:
     result = 100 / int(input("Number? "))
-except (ValueError, ZeroDivisionError) as error:   # a tuple of types
-    print(f"That did not work: {error}")           # error holds Python's message
+except (ValueError, ZeroDivisionError) as error:
+    print(f"That did not work: {error}")
 else:
-    print(result)             # runs only if nothing went wrong
+    print(result)             # runs only if the try block succeeded
 finally:
-    print("Done")             # runs every time
+    print("Done")             # runs every time, whether an exception occurred or not
 ```
 
-You can start an error yourself with `raise`.
+You can also trigger an exception yourself with `raise` when a value breaks a rule your code depends on.
 
 ```python
 age = int(input("Age? "))
@@ -269,8 +224,7 @@ if age < 0:
     raise ValueError("age cannot be negative")
 ```
 
-This is the validation loop (a loop that asks again until the answer is valid). The
-`break` only runs when `int()` worked.
+Combining `while True` with `try` and `except` gives you a validation loop that keeps asking until the user enters a valid value. The `break` only runs if `int()` succeeds.
 
 ```python
 while True:
@@ -283,10 +237,7 @@ while True:
 print(f"Next year you will be {age + 1}")
 ```
 
-Checking first also works for simple cases. `text.isdigit()` is `True` for `"42"`, but
-it is `False` for `"-5"`, so `try` is the safer test for a whole number.
-
-Inside a function, `return` does the job of `break`.
+While `"42".isdigit()` works for positive whole numbers, it returns `False` for negative numbers like `"-5"`, so `try` and `except ValueError` is the more reliable way to validate integer input. Inside a function, `return` exits both the loop and the function at once.
 
 ```python
 def get_number(prompt):
@@ -298,43 +249,38 @@ def get_number(prompt):
             print("Not a number, try again")
 ```
 
----
-
 ## Lists
 
 ```python
 items = [1, 2, 3]
-items[0]              # first. Positions start at ZERO
-items[-1]             # last
-items[0] = 99         # replace an item. Lists can be changed
-items[1:3]            # a slice: a new list, end excluded
-items[:2]             # the first two
+items[0]              # 1     first item (indices start at 0)
+items[-1]             # 3     last item
+items[0] = 99         # replaces the item at index 0 (lists are mutable)
 len(items)
 sum(items)            # also min() and max()
 
-items.append(4)       # add to the end
-items.insert(0, 9)    # add at a position
-items.remove(3)       # remove by value
-items.pop()           # remove and give back the last
-items.pop(0)          # remove and give back the first
-items.sort()          # sorts IN PLACE
-items.sort(reverse=True)   # biggest first
-items.reverse()       # flips the order. It does NOT sort
-sorted(items)         # gives a NEW sorted list
-sorted(words, key=len)     # sort by length. key= says what to compare
+items.append(4)       # adds 4 to the end
+items.insert(0, 9)    # inserts 9 at index 0
+items.remove(3)       # removes the first occurrence of 3
+items.pop()           # removes and returns the last item
+items.pop(0)          # removes and returns the item at index 0
+items.sort()          # sorts the list in place
+items.sort(reverse=True)
+items.reverse()       # reverses the list in place (does not sort)
+sorted(items)         # returns a new sorted list without changing the original
+sorted(words, key=len)     # sorts by length using a key function
 sorted(words, reverse=True)
 
 3 in items
-items.count(3)
-items.index(3)        # the position
+items.count(3)        # counts how many times 3 appears
+items.index(3)        # returns the index of the first 3
 ```
 
-List methods change the list. String methods do not. `items = items.append(4)` is a
-bug, because `append` gives back `None`.
+Unlike strings, lists are mutable, so list methods like `append()` and `sort()` modify the list in place and return `None`. Writing `items = items.append(4)` is a common bug that replaces your list with `None`.
 
-`b = a` does not copy a list, it gives it a second name. Use `b = a[:]` for a copy.
+Assigning `b = a` does not copy a list. It creates a second name (an alias) pointing to the exact same list, so changing one changes the other. Use `b = a[:]` or `b = list(a)` when you need an independent copy.
 
-A list can hold lists. Lists of lists sort by their first item.
+A list can contain other lists. When you sort a list of lists, Python compares them by their first item first.
 
 ```python
 pairs = [[95, "Grace"], [88, "Ada"]]
@@ -343,34 +289,65 @@ pairs[0][1]           # "Grace"
 sorted(pairs)         # [[88, "Ada"], [95, "Grace"]]
 ```
 
----
+## Slicing
+
+Slicing extracts a portion of any sequence, including strings, lists, and tuples, and returns a new sequence of the same type. The full syntax is `sequence[start:stop:step]`.
+
+`start` is inclusive and `stop` is exclusive, meaning the slice includes the item at `start` and stops just before `stop`. Any of the three parts can be omitted.
+
+```python
+letters = ["a", "b", "c", "d", "e", "f"]
+word = "Python"
+
+letters[1:4]          # ["b", "c", "d"]     from index 1 up to (not including) 4
+letters[:3]           # ["a", "b", "c"]     omit start to begin at index 0
+letters[3:]           # ["d", "e", "f"]     omit stop to go all the way to the end
+letters[:]            # ["a", "b", "c", "d", "e", "f"]  shallow copy of the whole list
+word[0:100]           # "Python"            out-of-range slice endpoints never raise IndexError
+
+# Negative indices count backwards from the end (-1 is the last item)
+letters[-3:]          # ["d", "e", "f"]     last three items
+letters[:-2]          # ["a", "b", "c", "d"] everything except the last two items
+letters[-4:-1]        # ["c", "d", "e"]     from 4th-from-end up to (not including) last
+
+# Step controls the stride between items
+letters[::2]          # ["a", "c", "e"]     every second item
+letters[1:6:2]        # ["b", "d", "f"]     from index 1 to 6, stepping by 2
+
+# A negative step walks backwards from right to left
+letters[4:1:-1]       # ["e", "d", "c"]     starts at index 4, stops before index 1
+letters[::-2]         # ["f", "d", "b"]     every second item in reverse
+letters[::-1]         # ["f", "e", "d", "c", "b", "a"]  reverses the list
+word[::-1]            # "nohtyP"            reverses the string
+```
+
+When you use a negative step, `start` should be further right than `stop` (or omitted so Python starts from the end). If you use a negative step with `start` to the left of `stop`, such as `letters[1:4:-1]`, you get an empty slice `[]`.
 
 ## Dictionaries
 
 ```python
 scores = {"Ada": 88, "Grace": 95}
 
-scores["Ada"]              # 88.  KeyError if it is not there
-scores.get("Bob")          # None instead of an error
-scores.get("Bob", 0)       # a default instead
+scores["Ada"]              # 88   raises KeyError if the key is missing
+scores.get("Bob")          # None instead of raising KeyError
+scores.get("Bob", 0)       # returns 0 as a default if "Bob" is missing
 
-scores["Alan"] = 72        # adds a new key
-del scores["Alan"]         # removes it
-"Ada" in scores            # True. It checks the KEYS
+scores["Alan"] = 72        # adds a new key-value pair (or updates an existing one)
+del scores["Alan"]         # removes the key and its value
+"Ada" in scores            # True   checks the keys, not the values
 
 for key in scores: ...
 for value in scores.values(): ...
-for key, value in scores.items(): ...      # the one you want most
+for key, value in scores.items(): ...      # most common way to iterate over a dict
 
 len(scores)
-sorted(scores)             # the keys, in order
-copy = dict(scores)        # a real copy. b = a is not
+sorted(scores)             # returns the keys in sorted order
+copy = dict(scores)        # creates a real copy (b = a only makes an alias)
 ```
 
-`88 in scores` is False. `in` checks keys, and `88` is a value. Use
-`88 in scores.values()`.
+Remember that `88 in scores` evaluates to `False` because `in` checks dictionary keys, and `88` is a value. Use `88 in scores.values()` if you need to check values.
 
-The counting pattern.
+Counting how many times each item appears is a classic dictionary pattern.
 
 ```python
 counts = {}
@@ -378,7 +355,7 @@ for word in words:
     counts[word] = counts.get(word, 0) + 1
 ```
 
-Grouping into a dictionary of lists. Make the empty list first, then add to it.
+Grouping items into a dictionary of lists follows a similar idea. Create the empty list the first time you see a key, then append to it.
 
 ```python
 groups = {}
@@ -389,37 +366,28 @@ for word in words:
     groups[letter].append(word)
 ```
 
-A dictionary can hold dictionaries.
+Dictionaries can also hold other dictionaries as values.
 
 ```python
 grades = {"Ada": {"maths": 90, "art": 75}}
 grades["Ada"]["maths"]     # 90
 ```
 
----
-
 ## Tuples
 
 ```python
-point = (3, 4)          # like a list, but cannot be changed
-single = (5,)           # a tuple with one item needs the comma
-x, y = point            # unpacking
-a, b = b, a             # the swap trick
+point = (3, 4)          # ordered like a list, but immutable
+single = (5,)           # a one-item tuple requires a trailing comma
+x, y = point            # unpacking into separate variables
+a, b = b, a             # swapping two variables without a temporary variable
 
-for name, score in [("Ada", 88), ("Grace", 95)]:   # unpacks each pair
+for name, score in [("Ada", 88), ("Grace", 95)]:   # unpacking inside a loop
     print(name, score)
 ```
 
-A function returning several values makes one.
+When a function returns several values separated by commas, Python packs them into a tuple for you.
 
-Which one to use.
-
-- A **list** holds many things in order, and you change it as you go.
-- A **dictionary** holds things you look up by a name (a key).
-- A **tuple** holds a few things that belong together and should not change, like
-  `(x, y)`.
-
----
+Choosing between the three main collections comes down to how you plan to use the data. Use a list when you have an ordered collection that will grow or change over time. Use a dictionary when you want to look up values by a meaningful key. Use a tuple when you have a fixed group of values that belong together and should not be modified, like `(x, y)` coordinates.
 
 ## Functions
 
@@ -431,29 +399,13 @@ result = greet("Ada")
 print(greet("Ada", "Hi"))
 ```
 
-`def` only defines the function. Nothing runs until you call it with brackets, like
-`greet("Ada")`. `greet` without brackets is the function itself, not a result.
+A `def` statement only defines the function. Nothing inside it runs until you call it with parentheses, such as `greet("Ada")`. Writing `greet` without parentheses refers to the function object itself rather than calling it.
 
-`print` shows a human. `return` hands a value back to the program. If you forget the
-`return`, the function gives back `None`, and you will see errors about `None` later.
+`print` displays text for a human to read, while `return` hands a value back to the caller so the rest of your program can use it. If you forget `return`, the function automatically returns `None`, which often shows up later as a `TypeError` or `AttributeError` on `NoneType`. As soon as a `return` statement executes, the function ends immediately and any lines below it are skipped.
 
-The moment a `return` runs, the function stops. Any lines after it are skipped.
+One function can call another as long as the second function has been defined by the time the call runs. Parameters and variables created inside a function have local scope, meaning they only exist inside that function. Parameters with default values must come after parameters without defaults, so `def f(a=1, b):` is a `SyntaxError`. Passing the wrong number of arguments raises a `TypeError`.
 
-A function can call another function, as long as that one is defined before the call
-happens.
-
-Parameters and the variables you make inside a function are local. They do not exist
-outside.
-
-Parameters with a default must come last. `def f(a=1, b)` is a SyntaxError.
-
-Give the wrong number of arguments and you get a TypeError, for example
-`greet()` gives `missing 1 required positional argument: 'name'`.
-
-A function name should say what it does, and `is_even` should return `True` or
-`False`, not print.
-
----
+Give functions clear names that describe what they do. Functions that answer a yes-or-no question, like `is_even(n)`, should return `True` or `False` rather than printing.
 
 ## Files
 
@@ -462,77 +414,66 @@ with open("data.txt") as file:
     for line in file:
         print(line.strip())
 
-with open("out.txt", "w") as file:      # "w" WIPES the file
-    file.write("hello\n")               # write does not add a newline
+with open("out.txt", "w") as file:      # "w" overwrites the file if it exists
+    file.write("hello\n")               # write() does not add a newline automatically
 
-with open("log.txt", "a") as file:      # "a" adds to the end
+with open("log.txt", "a") as file:      # "a" appends to the end of the file
     file.write("another line\n")
 ```
 
-Each line read from a file includes its newline character, which is why you get blank
-lines unless you `.strip()`.
-
-Everything from a file is text, just like `input()`. Convert it yourself.
-
----
+Each line you read from a file still has its trailing newline character (`\n`), which is why you will see extra blank lines when printing unless you call `.strip()`. Everything read from a file is a string, just like `input()`, so convert numbers with `int()` or `float()` when you need to do arithmetic.
 
 ## Modules
 
 ```python
 import random
-random.randint(1, 6)        # 1 to 6, both ends included
-random.choice(["a", "b"])   # one item from a list
-random.shuffle(items)       # mixes the list in place
-random.sample(items, 3)     # 3 different items
-random.uniform(1, 2)        # a float between 1 and 2
-random.seed(1)              # makes the random numbers repeat each run
+random.randint(1, 6)        # random integer from 1 to 6, both ends included
+random.choice(["a", "b"])   # picks one item from a sequence
+random.shuffle(items)       # shuffles the list in place
+random.sample(items, 3)     # picks 3 distinct items without modifying the list
+random.uniform(1, 2)        # random float between 1 and 2
+random.seed(1)              # makes random results repeatable across runs
 
-from math import sqrt      # imports just that name
-import random as rnd       # a nickname
+from math import sqrt      # imports a single name directly
+import random as rnd       # imports a module under an alias
 import math
 math.pi                    # 3.14159...
 math.floor(2.7)            # 2
 
 import datetime
 now = datetime.datetime.now()
-now.strftime("%A %d %B %Y")    # a date as text, like "Monday 12 October 2026"
+now.strftime("%A %d %B %Y")    # formats a date as text, e.g. "Monday 12 October 2026"
 start = datetime.datetime(2025, 1, 10)
 (now - start).days             # whole days between two dates
 
 import json
-json.dump(data, file)      # save a structure
-data = json.load(file)     # load it back
+json.dump(data, file)      # saves a Python structure as JSON
+data = json.load(file)     # loads JSON back into Python values
 ```
 
-Useful ones. `random`, `math`, `datetime`, `statistics`, `string`, `time`.
+Some of the most useful standard library modules to know are `random`, `math`, `datetime`, `statistics`, `string`, `time`, and `json`. Avoid `from module import *`, because it dumps unknown names into your file and makes it hard to tell where anything came from.
 
-Never use `from module import *`.
-
-Your own file is a module too. If `my_tools.py` is in the same folder, `import my_tools`
-runs it, and `my_tools.double(5)` calls a function from it. Put the code that should
-run only when you press Run under this guard.
+Any `.py` file you write is also a module. If `my_tools.py` sits in the same folder as your program, `import my_tools` runs it and lets you call `my_tools.double(5)`. Wrap code that should only run when you execute the file directly inside an `if __name__ == "__main__":` guard so importing the file does not trigger it.
 
 ```python
 def double(n):
     return n * 2
 
 if __name__ == "__main__":
-    print(double(4))       # runs when you run this file, not when it is imported
+    print(double(4))       # runs only when this file is executed directly
 ```
-
----
 
 ## Classes
 
-A class is your own type of value. An object is one value made from it.
+A class defines your own custom type of value, bundling data (attributes) and behaviour (methods) together. An object created from a class is called an instance.
 
 ```python
 class BankAccount:
-    def __init__(self, owner, balance=0):   # runs when you create an object
-        self.owner = owner                   # an attribute
+    def __init__(self, owner, balance=0):   # runs when a new instance is created
+        self.owner = owner                  # instance attribute
         self.balance = balance
 
-    def deposit(self, amount):               # a method
+    def deposit(self, amount):              # method
         self.balance += amount
 
     def withdraw(self, amount):
@@ -540,22 +481,18 @@ class BankAccount:
             raise ValueError("not enough money")
         self.balance -= amount
 
-    def __str__(self):                       # the text print() shows
+    def __str__(self):                      # controls what print() displays
         return f"{self.owner} has {self.balance}"
 
-account = BankAccount("Ada")     # creates an object, with brackets
+account = BankAccount("Ada")     # creates an instance
 account.deposit(50)
 print(account.balance)           # 50
 print(account)                   # Ada has 50
 ```
 
-Every method has `self` as its first parameter. `self` is the object the method was
-called on. Inside the class, an attribute is always `self.something`. Without `self.`,
-the value goes into a local variable and is lost.
+Every method takes `self` as its first parameter, which refers to the instance the method was called on. Inside a class, always attach attributes to `self`, like `self.balance`. If you leave off `self.`, you only create a temporary local variable that disappears when the method finishes. Remember to call methods with parentheses, like `account.deposit(50)`, or nothing runs.
 
-Call a method with brackets, `account.deposit(50)`. Without them, nothing runs.
-
-A list of objects works like any other list.
+Instances can be stored in lists and dictionaries just like any other value.
 
 ```python
 accounts = [BankAccount("Ada", 20), BankAccount("Grace", 75)]
@@ -563,15 +500,11 @@ for item in accounts:
     print(item)
 ```
 
-Use a dictionary for simple data that you look up by key. Use a class when the data
-comes with actions (methods) that belong to it, like `deposit` and `withdraw`.
-
----
+Use a dictionary when you just have simple key-value data. Use a class when your data has clear behaviour and rules attached to it, such as `deposit` and `withdraw`.
 
 ## Inheritance
 
-A child class is made from a parent class. It gets every method of the parent, and it
-can add new ones or override (replace) them.
+A child class is built on top of a parent class. It inherits all of the parent's attributes and methods, and it can add new ones or override existing ones.
 
 ```python
 class Animal:
@@ -584,13 +517,13 @@ class Animal:
     def __str__(self):
         return f"{self.name} says {self.speak()}"
 
-class Dog(Animal):                    # Dog is a child class of Animal
-    def speak(self):                  # overrides Animal's speak
+class Dog(Animal):                    # Dog inherits from Animal
+    def speak(self):                  # overrides Animal.speak()
         return "Woof"
 
 class Cat(Animal):
     def __init__(self, name, indoor):
-        super().__init__(name)        # runs Animal's __init__ first
+        super().__init__(name)        # runs Animal.__init__ first
         self.indoor = indoor
 
     def speak(self):
@@ -601,39 +534,33 @@ for pet in pets:
     print(pet)                        # Rex says Woof, then Tom says Meow
 
 print(isinstance(pets[0], Dog))       # True
-print(isinstance(pets[0], Animal))    # True, a Dog is an Animal
+print(isinstance(pets[0], Animal))    # True, because a Dog is an Animal
 print(isinstance(pets[0], Cat))       # False
 ```
 
-Inherit only when "a Dog is an Animal" is a true sentence. If the sentence is "a car
-has an engine", give the car an attribute instead.
+Use inheritance only when an "is a" relationship genuinely holds, like "a Dog is an Animal". When the relationship is "has a", like "a Car has an Engine", give the class an attribute instead of inheriting.
 
----
-
-## The errors you will actually meet
+## Common errors
 
 ```
-SyntaxError        the file is not valid Python, so NOTHING ran
+SyntaxError        the file is not valid Python, so nothing ran
 IndentationError   the spacing at the start of a line is wrong
-NameError          a name that does not exist, usually a typo or a capital
-TypeError          wrong kind of value, like "5" + 5
-ValueError         right kind, bad content, like int("hello")
-KeyError           a dictionary key that is not there
-IndexError         a position the list does not have
-AttributeError     asking a value for a method or attribute it does not have
-FileNotFoundError  the file is not where the program is looking
-ZeroDivisionError  divided by zero
+NameError          a name does not exist, usually a typo or wrong capitalisation
+TypeError          wrong type of value for the operation, like "5" + 5
+ValueError         right type, invalid content, like int("hello")
+KeyError           a dictionary key does not exist
+IndexError         a list or string index is out of range
+AttributeError     a value does not have that method or attribute
+FileNotFoundError  the file is not where Python is looking
+ZeroDivisionError  attempted to divide by zero
 ```
 
-More detail on each one is on the [errors page](/cheat-sheets/errors/).
+You can read more about each of these, including examples and fixes, on the [errors reference page](/cheat-sheets/errors/).
 
----
+## Five habits that save hours
 
-## The five habits
-
-1. Read the error from the BOTTOM UP, out loud. The last line says what went wrong.
-   The `File ... line N` line above the code says where.
-2. Print things to find out what is in them. `print(repr(x))` shows hidden spaces.
-3. Run your code often, in small pieces.
-4. When something is confusing, check the TYPE. `print(type(x))`.
-5. Name things well. `total_price`, not `tp`.
+1. Read error tracebacks from the bottom up, out loud. The last line tells you what went wrong, and the `File ... line N` line above the code snippet tells you where.
+2. Print values whenever you are unsure what a variable holds. Using `print(repr(x))` reveals quotes and hidden spaces.
+3. Run your code frequently in small steps instead of writing fifty lines before testing.
+4. When a bug makes no sense, check the type with `print(type(x))`.
+5. Choose clear, descriptive names like `total_price` instead of cryptic abbreviations like `tp`.

@@ -2,7 +2,9 @@
 title: Unit 01 solutions
 sidebar:
   label: Solutions
+  order: 3
 ---
+
 ## Warm-ups
 
 ### 1.1 Predict the output
@@ -10,51 +12,43 @@ sidebar:
 ```python
 a = 5
 b = 2
-print(a + b) # 7
-print(a - b) # 3
-print(a * b) # 10
-print(a / b) # 2.5 <- float, always
-print(a // b) # 2 <- how many whole times 2 fits in 5
-print(a % b) # 1 <- what is left over
-print(a ** b) # 25 <- 5 to the power 2
+print(a + b)    # 7
+print(a - b)    # 3
+print(a * b)    # 10
+print(a / b)    # 2.5  (regular division always produces a float)
+print(a // b)   # 2    (how many whole times 2 fits into 5)
+print(a % b)    # 1    (the remainder left over)
+print(a ** b)   # 25   (5 to the power of 2)
 ```
 
-Three of these are worth a second look. `a / b` gives `2.5` rather than `2`, because
-`/` always produces a float. `//` gives how many whole times 2 fits into 5, which is 2.
-`%` gives what is left over, which is 1. Together: `5 = 2 * 2 + 1`.
+Notice how floor division and modulo fit together: `5 == 2 * 2 + 1`.
 
-### 1.2 Predict the output
+### 1.2 Predict the output, part two
 
 It prints `25`.
 
-Line by line. `x` gets 10. Then `x` gets 20, replacing the 10 entirely, because a
-variable holds one value at a time. Then `x = x + 5` reads the current 20, works out 25,
-and stores it back. So the final value is 25.
+Tracing line by line: `x` starts as `10`, then `x = 20` replaces `10` completely because a variable only holds one value at a time. On the next line, `x = x + 5` reads the current value (`20`), adds `5` to produce `25`, and stores `25` back into `x`.
 
-The common wrong answer is 35. If you got 35, you added all three values together.
-Assignment replaces, it does not add up. If you got 15, you worked down from 10 and
-ignored the middle line, which is a different mistake, about the order of reading.
-It is just as useful to notice.
+If you predicted `35`, you added all three numbers together instead of replacing `10` with `20`. If you predicted `15`, you skipped the middle reassignment.
 
 ### 1.3 What is the type?
 
 | Value | Type | Why |
 | --- | --- | --- |
-| `42` | `int` | whole number, no decimal point |
-| `42.0` | `float` | has a decimal point, even though the value is whole |
-| `"42"` | `str` | quoted, so it is text, not a number |
-| `"hello"` | `str` | quoted |
-| `True` | `bool` | starts with a capital letter, and is a name Python already treats specially |
-| `7 / 2` | `float` | division always gives float, even when it divides evenly |
+| `42` | `int` | Whole number with no decimal point |
+| `42.0` | `float` | Has a decimal point, even though its value is whole |
+| `"42"` | `str` | Enclosed in quotes, so it is text rather than a number |
+| `"hello"` | `str` | Enclosed in quotes |
+| `True` | `bool` | Capitalised boolean value |
+| `7 / 2` | `float` | Regular division (`/`) always returns a `float` |
 
-A float is a number that has a decimal point in it, or that came from `/`. `42.0` is a
-float even though it is a whole number. `4 / 2` gives `2.0`, not `2`. Try it and see.
+Even an exact division like `4 / 2` returns `2.0` (a `float`), not `2`.
 
 ---
 
 ## Core
 
-### 1.4 Age in 2100
+### 1.4 Age in the year 2100
 
 ```python
 birth_year = 1990
@@ -63,16 +57,7 @@ age_in_2100 = 2100 - birth_year
 print(f"In 2100 I will be {age_in_2100} years old.")
 ```
 
-The only thing to check here is that you used an f-string rather than gluing with `+`.
-If you wrote `print("In 2100 I will be " + age_in_2100 + " years old.")` that is a
-`TypeError` (the wrong type of value for the job), since you cannot add a number to
-text. You can fix it with `str()`, which turns the number into text.
-
-```python
-print("In 2100 I will be " + str(age_in_2100) + " years old.")
-```
-
-The f-string version is shorter and easier to read.
+Using an f-string avoids the `TypeError` you would get from trying to concatenate a string and an integer with `+`. If you did use `+`, you would have to convert the number manually with `str(age_in_2100)`, which is much noisier to read.
 
 ### 1.5 Temperature conversion
 
@@ -82,12 +67,9 @@ fahrenheit = celsius * 9 / 5 + 32
 print(f"{celsius}C is {fahrenheit:.1f}F")
 ```
 
-Output for 37 is `37C is 98.6F`.
+For `37`, this prints `37C is 98.6F`.
 
-In `celsius * 9 / 5 + 32`, Python does the multiplication and division first, left to
-right, and then the addition. That gives the right answer. If you write
-`celsius * 9 / (5 + 32)` you get a wildly wrong answer, 9.0 for 37. Try it, and see why
-the brackets change everything.
+Because `*` and `/` have higher precedence than `+`, Python evaluates `celsius * 9 / 5` from left to right first and adds `32` last. If you accidentally wrote `celsius * 9 / (5 + 32)`, you would get `9.0` instead of `98.6`.
 
 ### 1.6 Split a bill
 
@@ -105,21 +87,16 @@ print(f"Total: {total:.2f}")
 print(f"Each person pays {each:.2f}")
 ```
 
-Output.
+Output:
 
-```
+```text
 Bill: 187.50
 Tip: 22.50
 Total: 210.00
 Each person pays 70.00
 ```
 
-On precedence. `bill * tip_rate / 100` multiplies first and then divides, which is
-correct. `bill * (tip_rate / 100)` gives the same answer.
-
-Both `tip_rate = 12` with `/ 100`, and `tip_rate = 0.12` with no division, give 22.50.
-The second is cleaner, some people say. `bill + tip_rate / 100` is wrong, because it adds
-0.12 to the bill.
+In `bill * tip_rate / 100`, multiplication and division share the same precedence and run left to right, so it produces the same result as `bill * (tip_rate / 100)`. Storing `tip_rate = 0.12` and computing `bill * tip_rate` is equally valid.
 
 ### 1.7 Seconds into hours and minutes
 
@@ -133,28 +110,20 @@ seconds = total_seconds % 60
 print(f"{hours} hours, {minutes} minutes, {seconds} seconds")
 ```
 
-Output is `2 hours, 3 minutes, 5 seconds`.
+Output: `2 hours, 3 minutes, 5 seconds`.
 
-The reasoning, which is worth working through since it is the pattern for a lot of later
-exercises.
+Step by step:
 
-1. An hour is 3600 seconds. `7385 // 3600` gives 2, the number of whole hours.
-2. What is left over is `7385 % 3600`, which is 185 seconds.
-3. A minute is 60 seconds. `185 // 60` gives 3 whole minutes.
-4. What is left is `185 % 60`, which is 5 seconds.
+1. One hour is `3600` seconds, so `7385 // 3600` gives `2` whole hours.
+2. `7385 % 3600` gives the `185` leftover seconds after removing those 2 hours.
+3. One minute is `60` seconds, so `185 // 60` gives `3` whole minutes.
+4. `total_seconds % 60` (or `185 % 60`) gives the `5` remaining seconds.
 
-Note the shape of step 2 and 3 together. `(total_seconds % 3600) // 60` takes the
-leftover after removing hours and then counts minutes in it. You may also write
-`total_seconds // 60 % 60`, which gives the same answer for this input. Both are
-correct. Use whichever you can explain.
-
-The `seconds` line can just be `total_seconds % 60`, because after removing whole hours
-and whole minutes, the leftover seconds are already what is left. Notice that the
-answer came out of the shape of the problem, not from a formula you had to memorise.
+You could also write `minutes = (total_seconds // 60) % 60`, which first converts the total into minutes and then takes the remainder after removing full 60-minute hours. Both approaches give the exact same result.
 
 ### 1.8 Swap two variables
 
-The version with a third variable, which is the one to work out first.
+Using a temporary variable:
 
 ```python
 a = "first"
@@ -164,22 +133,13 @@ temp = a
 a = b
 b = temp
 
-print(a) # second
-print(b) # first
+print(a)   # second
+print(b)   # first
 ```
 
-The reasoning matters more than the code. If you do `a = b` first, you have overwritten
-`a` and lost the value you needed. So you hold one value in a spare variable before
-overwriting anything. Try the broken order first
+If you tried writing `a = b` followed by `b = a` without `temp`, the first line would overwrite `"first"` before you saved it, leaving both `a` and `b` holding `"second"`. Storing `a` in `temp` first preserves the original value until `b` is ready for it.
 
-```python
-a = b
-b = a
-```
-
-and see that both end up holding `"second"`. That failure is the point of the exercise.
-
-The Python trick.
+Python's one-line swap:
 
 ```python
 a = "first"
@@ -187,41 +147,21 @@ b = "second"
 
 a, b = b, a
 
-print(a) # second
-print(b) # first
+print(a)   # second
+print(b)   # first
 ```
 
-This works because Python evaluates the whole right side before assigning anything, so
-both values are read before either is overwritten. Think of it as "Python holds the old
-value for you". Learn the three line version first, because it works the same in other
-programming languages, and the one line version does not.
+Python evaluates the entire right-hand side (`b, a`) before binding the names on the left, so neither value is lost during the swap.
 
 ### 1.9 Broken code
 
-Here is the broken version again.
+The three mistakes in the original snippet are:
 
-```python
-Item price = 12.50
-quantity = 4
-total = item_price * Quantity
-print(f"Total: {total)
-```
+1. **`Item price` contains a space.** Variable names cannot have spaces, so Python raises a `SyntaxError`. Use an underscore instead: `item_price`.
+2. **`Quantity` is capitalised differently from `quantity`.** Python is case-sensitive, so `Quantity` raises a `NameError`. Change it to `quantity`.
+3. **The f-string is missing its closing brace and quote.** `f"Total: {total)` has a `)` where `}"` should be, causing a `SyntaxError`. It should be `f"Total: {total}"`.
 
-The three mistakes.
-
-**One. `Item price` has a space in it.** Variable names cannot contain spaces. This is a
-`SyntaxError` (Python cannot read the line), so nothing runs at all. The fix is an
-underscore, giving `item_price`.
-
-**Two. `Quantity` has a capital Q.** The variable was defined as `quantity`. Python is
-case sensitive, so `Quantity` is a different name that does not exist. This is a
-`NameError` (Python does not know the name).
-
-**Three. The f-string is not closed properly.** `f"Total: {total)` has a `)` where there
-should be a `}` and then a closing `"`. This is a `SyntaxError`. It should read
-`f"Total: {total}"`.
-
-The fixed version.
+Fixed version:
 
 ```python
 item_price = 12.50
@@ -230,12 +170,7 @@ total = item_price * quantity
 print(f"Total: {total}")
 ```
 
-Output is `Total: 50.0`. If you want `50.00`, write `{total:.2f}` instead.
-
-Note the order of the fixes. Mistakes one and three are SyntaxErrors, so Python reports
-those first and the program does not run at all until both are fixed. The `NameError`
-for `Quantity` only shows up after that. You often cannot see all the problems at once.
-Fix one, run again, and look again.
+This prints `Total: 50.0` (or `Total: 50.00` if you format it as `{total:.2f}`). Notice that Python reports the syntax errors first and refuses to run the file until both of them are fixed; only then does the runtime `NameError` for `Quantity` appear.
 
 ---
 
@@ -256,21 +191,17 @@ print(f"Large: {large_area:.2f} square units, {large_area / price:.2f} per dolla
 print("The large gives more area per dollar.")
 ```
 
-Output.
+Output:
 
-```
+```text
 Small: 314.16 square units, 26.18 per dollar
 Large: 706.86 square units, 58.90 per dollar
+The large gives more area per dollar.
 ```
 
-The answer is the large, by a lot, because area grows with the square of the radius.
-Doubling the radius quadruples the area. At one and a half times the radius, the large
-has about 2.25 times the area for the same price.
+Because `**` has higher precedence than `*`, `3.14159 * small_radius ** 2` squares only the radius before multiplying by pi. Wrapping the multiplication in parentheses like `(3.14159 * small_radius) ** 2` would square pi as well and give a completely wrong answer.
 
-Also try `small_radius ** 2` against `(3.14159 * small_radius) ** 2`. The second is a
-common mistake and gives a totally different answer. This is precedence again.
-
-### 1.11 Days, hours, minutes and seconds
+### 1.11 Days, hours, minutes, and seconds
 
 ```python
 total = 1000000
@@ -283,53 +214,24 @@ seconds = total % 60
 print(f"{total} seconds is {days} days, {hours} hours, {minutes} minutes and {seconds} seconds")
 ```
 
-Output.
+Output:
 
-```
+```text
 1000000 seconds is 11 days, 13 hours, 46 minutes and 40 seconds
 ```
 
-The reasoning, same shape as 1.7 applied four times.
+One day is `86400` seconds (`24 * 3600`). Taking `total // 86400` gives `11` whole days with `49600` seconds left over (`total % 86400`). Dividing those leftover seconds by `3600` gives `13` whole hours, and then `(total % 3600) // 60` and `total % 60` extract the remaining `46` minutes and `40` seconds.
 
-1. A day is 86400 seconds. `1000000 // 86400` is 11, so 11 days.
-2. Left over is `1000000 % 86400`, which is 49600 seconds.
-3. An hour is 3600. `49600 // 3600` is 13 hours.
-4. Left over is `49600 % 3600`, which is 2800 seconds.
-5. A minute is 60. `2800 // 60` is 46 minutes.
-6. Left over is `2800 % 60`, which is 40 seconds.
-
-The minutes line must use `total % 3600`. Using `total % 86400` would count the hours
-again and give 826 minutes.
-
-A sanity check worth doing. If the leftover values came out negative or larger than
-they should be, something is wrong. Hours should be under 24, minutes under 60, seconds
-under 60. Say this to yourself before you check. It is a good habit.
+A quick sanity check is to make sure hours is under 24, minutes is under 60, and seconds is under 60. If any unit exceeds its cap, one of your modulo divisors is off.
 
 ### 1.12 The silent bug
 
-```python
-print(f"Each person pays each:.2f")
-```
+Removing the braces prints the literal text:
 
-This prints literally
-
-```
+```text
 Each person pays each:.2f
 ```
 
-No error at all. The braces were removed, so `each` is just a word in the text and `.2f`
-is just characters. Python has no way to know that you meant a variable there, because
-as far as it is concerned the string is entirely literal text.
+Without `{ }`, Python treats `each:.2f` as ordinary characters inside the string rather than a variable and format specifier.
 
-Why this is more dangerous than an error message. When code crashes, you know
-immediately, you get a line number, and the fix is usually close by. When code silently
-does the wrong thing, you might not notice for a long time, and if you do notice, the
-output gives you no clue about where to look. It could be this line, or a wrong
-calculation ten lines earlier.
-
-The habit to build in response. When output is wrong but there is no error, do not stare
-at the output. Go to the print statement and read it character by character, checking
-that every value you want to put into the text is actually inside braces.
-
-Remember this. Errors that crash are your friends. Errors that do not are the ones to be
-careful about.
+Silent bugs like this are much trickier than crashes. When a program crashes, Python immediately stops and hands you an error type and a line number. When a program runs cleanly but prints the wrong thing, it is easy to miss the mistake altogether, and you have to inspect your code line by line to see where the logic or formatting went wrong.

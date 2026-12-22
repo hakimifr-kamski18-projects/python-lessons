@@ -1,39 +1,15 @@
 ---
 title: Unit 12 — Inheritance
 sidebar:
-  hidden: true
-pagefind: false
-head:
-  - tag: meta
-    attrs:
-      name: robots
-      content: noindex
-prev: false
-next: false
----
-**Files for this unit.** [`animals.py`](/code/12-inheritance/animals.py), [`mixed_list.py`](/code/12-inheritance/mixed_list.py)
-
-These live in `public/code/12-inheritance/` in the repository, and the links above
-open them as plain text. Every snippet the student needs is already inline in the
-exercises, so the files are for the session itself, when you are both at the
-keyboard.
-
-**Goal for the session.** They can build a child class from a parent class, override one
-method, and use `super().__init__(...)` to add an attribute. And they can say when
-inheritance is the wrong tool, which matters as much as knowing how to use it.
-
-**Time.** One session. This is a short unit on purpose, and it is the last one.
-
-**Prerequisites.** Unit 11. They must be comfortable with `__init__`, `self` and
-methods. If `self` is still shaky, spend the first half of the session on unit 11
-exercises instead, because nothing here will make sense without it.
-
-
+  label: Lesson
+  order: 1
 ---
 
-## 0. Warm-up
+**Example files for this unit:** [`animals.py`](/code/12-inheritance/animals.py), [`mixed_list.py`](/code/12-inheritance/mixed_list.py)
 
-Have them write these two classes, typing both in full.
+**Prerequisites:** Unit 11 (`__init__`, `self`, attributes, and methods). Make sure you feel comfortable with `self` before diving in, because inheritance builds directly on it.
+
+Imagine writing two classes, `Dog` and `Cat`, that behave almost identically:
 
 ```python
 class Dog:
@@ -70,15 +46,13 @@ print(Dog("Rex", 3).describe())
 print(Cat("Tom", 5).describe())
 ```
 
-Then ask them how much of the `Cat` class is different from the `Dog` class. Wait for the
-answer. Only one word is different, `"Meow"`, and everything else was copied. Ask what happens if they find a bug in
-`describe`, or want to add a `rename` method. They would have to do it twice, and three
-times when a `Bird` comes along. It is the same feeling as the copy and paste at the
-start of unit 07, and the fix is similar.
+Only a single string (`"Woof"` vs. `"Meow"`) differs between those two classes, while `__init__`, `describe()`, and `have_birthday()` are duplicated word for word. If you later fix a bug in `describe()` or add a `rename()` method, you have to edit both classes, and a third time if you add `Bird`.
 
-## 1. A child class gets everything
+**Inheritance** lets you put the shared behaviour in one class and build specialized classes on top of it without copying code.
 
-Open [`animals.py`](/code/12-inheritance/animals.py).
+## 1. Inheriting from a parent class
+
+Open [`animals.py`](/code/12-inheritance/animals.py) to run this example.
 
 ```python
 class Animal:
@@ -102,30 +76,20 @@ class Hamster(Animal):
 
 nibbles = Hamster("Nibbles", 1)
 nibbles.have_birthday()
-print(nibbles.describe())
+print(nibbles.describe())   # Nibbles is 2 and says ...
 ```
 
-The new part is the brackets after the class name. `class Hamster(Animal):` means "a
-Hamster is made from an Animal". This is inheritance (making a new class from one that
-already exists). `Animal` is the parent class (the class that another class is made
-from), and `Hamster` is the child class (a class made from a parent class).
+Putting `(Animal)` after `class Hamster` tells Python that `Hamster` inherits from `Animal`. `Animal` is the **parent class** (also called the base class or superclass), and `Hamster` is the **child class** (or subclass).
 
-`Hamster` has only `pass` in its body, and yet `Hamster("Nibbles", 1)` works, and so do
-`have_birthday` and `describe`. Ask them where those came from. The child gets every
-method the parent has, including `__init__`.
+Even though `Hamster` has only `pass` in its body, `Hamster("Nibbles", 1)`, `nibbles.have_birthday()`, and `nibbles.describe()` all work automatically. A child class inherits every method from its parent, including `__init__`.
 
-Then explain how Python finds a method. When you call `nibbles.describe()`, Python
-looks in `Hamster` first. It is not there, so it looks in the parent, `Animal`, finds it,
-and runs it with `nibbles` as `self`.
+When you call a method like `nibbles.describe()`, Python performs **method lookup** from the bottom up: it checks `Hamster` first, does not find `describe` there, moves up to `Animal`, finds `describe`, and runs it with `nibbles` as `self`.
 
-The parent has to be defined above the child. Have them move `Hamster` above `Animal`
-and read the error.
-
-```
-NameError: name 'Animal' is not defined
-```
+Also remember that Python reads files from top to bottom, so the parent class must be defined above any child class that inherits from it. Putting `Hamster(Animal)` above `class Animal:` raises `NameError: name 'Animal' is not defined`.
 
 ## 2. Overriding a method
+
+To customize a behaviour in a child class, **override** the method by defining a method with the exact same name inside the child class:
 
 ```python
 class Animal:
@@ -150,31 +114,23 @@ class Cat(Animal):
         return "Meow"
 
 
-print(Dog("Rex", 3).describe())
-print(Cat("Tom", 5).describe())
+print(Dog("Rex", 3).describe())   # Rex is 3 and says Woof
+print(Cat("Tom", 5).describe())   # Tom is 5 and says Meow
 ```
 
-`Dog` and `Cat` override `speak`. To override (replace a method from the parent class),
-you write a method with the same name in the child class. Python looks in the child
-first, finds `speak` there, and never gets as far as the parent's version.
+Look closely at what happens when `Dog("Rex", 3).describe()` runs:
 
-Now the warm-up is solved. Put the two versions side by side. The two copies of
-`describe` and `have_birthday` became one, in `Animal`.
+1. Python looks for `describe` on `Dog`, does not find it, and finds `Animal.describe`.
+2. Inside `Animal.describe`, Python runs `self.speak()`.
+3. Because `self` is the `Dog` instance (`Rex`), Python looks for `speak` starting in `Dog` first, finds `Dog.speak`, and gets `"Woof"`.
 
-The part to slow down on is `describe`. It is written in `Animal`, and it calls
-`self.speak()`. Ask them which `speak` runs for `Rex`. Wait. `self` is Rex, and Rex is a
-`Dog`, so Python looks in `Dog` first and finds `"Woof"`. The parent's method calls the
-child's version without knowing the child exists. This is the idea that makes
-inheritance useful, and it is worth tracing on paper once.
+Even though `describe()` was written in `Animal`, calling `self.speak()` still dispatches to the child class's overridden method. The parent method automatically works with any child class you create later without knowing those child classes exist.
 
-Have them break it by misspelling the override as `def speek(self):` in a `Cow` class.
-There is no error. `describe` calls `speak`, which `Cow` does not have, so the parent's
-`"..."` comes back. A misspelt override fails silently, which is worth knowing when "my
-method is not running" comes up later.
+Watch out for one subtle bug when overriding: if you accidentally misspell the method name in the child (say `def speek(self):`), Python raises no error at all. Calling `describe()` simply looks for `speak`, misses your typo, and silently falls back to the parent's `"..."`.
 
-## 3. `super().__init__(...)`
+## 3. Extending the parent with `super()`
 
-A child often needs one more attribute than its parent. A guide dog has an owner.
+Often a child class needs an extra attribute that its parent does not have. For example, a `GuideDog` has an `owner` in addition to a `name` and `age`.
 
 ```python
 class Animal:
@@ -201,28 +157,21 @@ class GuideDog(Dog):
 
 
 buddy = GuideDog("Buddy", 4, "Sam")
-print(buddy.name, buddy.owner)
-print(buddy.describe())
+print(buddy.name, buddy.owner)   # Buddy Sam
+print(buddy.describe())          # Buddy is 4 and says Woof
 ```
 
-Writing `__init__` in the child overrides the parent's `__init__`, exactly like `speak`.
-That means the parent's setup no longer runs by itself. `super()` fixes that, because it
-gives you the parent class from inside a child class. `super().__init__(name, age)` runs
-the parent's `__init__`, which sets `self.name` and `self.age`. Then the child adds what
-is new.
+Defining `__init__` in `GuideDog` overrides the parent's `__init__`, so the parent's initialization will not run unless you call it explicitly. `super()` gives you access to the parent class's methods from inside a child class. Calling `super().__init__(name, age)` runs `Animal.__init__` to set `self.name` and `self.age`, and then `GuideDog.__init__` sets `self.owner`.
 
-Three things to point out.
+Keep three rules in mind when using `super()`:
 
-- `super()` passes `self` for you, the same as calling a method with a dot. You never
-  write `super().__init__(self, name, age)`.
-- Put the `super().__init__` line first. Then the child can use or change what the parent
-  set up.
-- `GuideDog` is made from `Dog`, which is made from `Animal`. A chain like that works,
-  and Python looks in each class in turn. Keep chains short, because two levels is
-  plenty.
+- **Never pass `self` to `super().__init__(...)`.** `super()` already binds `self` for you, so writing `super().__init__(self, name, age)` causes a `TypeError` saying one too many arguments were given.
+- **Always include the parentheses on `super()`.** Writing `super.__init__(name, age)` raises a confusing `TypeError` mentioning a `super` descriptor.
+- **Call `super().__init__(...)` first** so that all parent attributes exist before the child's code uses them.
 
-`super()` works for any method, not only `__init__`. A child can add to the parent's
-version rather than replacing it.
+If you forget `super().__init__(...)` altogether, the error shows up later rather than inside `__init__`, as an `AttributeError` (for example `'GuideDog' object has no attribute 'name'`) the first time any method tries to read an attribute the parent was supposed to set. Whenever a child instance is missing a parent attribute, check `__init__` for a missing `super().__init__()` call.
+
+`super()` works on any method, not just `__init__`, allowing a child to extend the parent's result rather than replacing it completely:
 
 ```python
 class Animal:
@@ -243,26 +192,12 @@ class GuideDog(Animal):
 
 
 print(GuideDog("Buddy", "Sam").describe())
+# This is Buddy, who guides Sam
 ```
 
-Show it, but do not spend long on it. The `__init__` case is the one they will use.
+## 4. Checking types with `isinstance()`
 
-### Break it on purpose
-
-Have them delete the `super().__init__` line and call `describe()`.
-
-```
-AttributeError: 'GuideDog' object has no attribute 'name'
-```
-
-This is the classic bug of the unit, and the error points at the wrong place. It
-appears in `describe`, in the parent, but the mistake is in the child's `__init__`. The
-parent's setup never ran, so `name` was never set. Tell them that when a child object is
-missing an attribute the parent sets, the first thing to look for is `super().__init__`.
-
-## 4. `isinstance()`
-
-Open [`mixed_list.py`](/code/12-inheritance/mixed_list.py).
+Open [`mixed_list.py`](/code/12-inheritance/mixed_list.py) to try this and the next section.
 
 ```python
 class Animal:
@@ -279,25 +214,17 @@ class Cat(Animal):
 
 
 rex = Dog("Rex")
-print(isinstance(rex, Dog))
-print(isinstance(rex, Animal))
-print(isinstance(rex, Cat))
-print(isinstance("hello", str))
+print(isinstance(rex, Dog))      # True
+print(isinstance(rex, Animal))   # True
+print(isinstance(rex, Cat))      # False
+print(isinstance("hello", str))  # True
 ```
 
-`isinstance(object, class)` is a function that checks the type of an object, and it
-answers `True` or `False`. The second line is the one to stop on. Rex is a `Dog`, and a `Dog` is an `Animal`, so the answer is `True`. Compare it
-with `type(rex) == Animal`, which is `False`, because `type()` only gives the exact
-class. That difference is why `isinstance` is the one to use.
+`isinstance(obj, ClassName)` returns `True` if `obj` is an instance of `ClassName` **or any subclass of `ClassName`**. Because `Dog` inherits from `Animal`, `isinstance(rex, Animal)` is `True`, whereas `type(rex) == Animal` would be `False` because `type()` only checks the exact class. That is why `isinstance()` is the right way to check types in Python, and it works on built-in types like `int` and `str` too.
 
-It works with the built-in types too, which they can use in validation code.
+With your own classes, reach for `isinstance()` sparingly. If you find yourself writing a long `if isinstance(x, Dog): ... elif isinstance(x, Cat): ...` chain, that logic usually belongs inside an overridden method on each class instead.
 
-With their own classes, they will rarely need it. If they find
-themselves writing `if isinstance(animal, Dog): ... elif isinstance(animal, Cat): ...`,
-that is usually a sign the code belongs in a method that each class overrides. That is
-the next section.
-
-## 5. One call, many answers
+## 5. Polymorphism: one call, many answers
 
 ```python
 class Animal:
@@ -329,86 +256,21 @@ for animal in animals:
     print(f"{animal.name}: {animal.speak()}")
 ```
 
-One list holds several kinds of object. The loop calls the same method on each one, and
-each object answers in its own way. The loop never asks what kind of animal it has.
+A single list can hold instances of different subclasses, and the loop calls `animal.speak()` on every item without ever checking which subclass it is. Each object responds using its own version of `speak()`.
 
-Ask them what has to change in the loop to add a `Cow`. The answer is nothing. They write
-the `Cow` class and put a cow in the list. This is the main reason to use inheritance,
-because the code that uses the objects does not grow every time a new kind is added.
-
-If they read about this elsewhere, they will meet the word polymorphism (many kinds of
-object answering the same method call, each in its own way). Give them the word once, so
-they recognise it, and then go back to plain words.
+If you later add a `Cow(Animal)` class and put a `Cow` into `animals`, the loop does not need a single line changed. In object-oriented programming, having different types respond to the same method call in their own ways is called **polymorphism**, and it is the main practical payoff of inheritance.
 
 ## 6. When not to use inheritance
 
-Give this section as much time as the rest of the unit, because beginners who have just
-learned inheritance tend to use it everywhere.
+Knowing when *not* to use inheritance is just as important as knowing how to write it.
 
-**The test is to read it out loud.** "A Dog is an Animal" is true, so `Dog(Animal)` is
-fine. "A SavingsAccount is a BankAccount" is true. "A Car is an Engine" is false. A car
-has an engine. "A ShoppingCart is an Item" is false. A cart holds items. When the true
-sentence uses "has" or "holds", use an attribute instead of inheritance, as with the
-cart and its list of items in exercise 11.15.
+Apply the **"is a" vs. "has a"** test by reading the relationship out loud:
 
-Go through a few with them and let them decide.
+- "A `Dog` **is an** `Animal`" makes sense, so `Dog(Animal)` is a good fit for inheritance.
+- "A `SavingsAccount` **is a** `BankAccount`" makes sense, so inheritance fits.
+- "A `Car` **is an** `Engine`" is false. A car **has an** engine.
+- "A `ShoppingCart` **is an** `Item`" is false. A shopping cart **has** (holds) items.
 
-- Square and Shape. A square is a shape, so inheritance can fit.
-- Library and Book. A library has books, so use an attribute that holds a list.
-- Student and Person. A student is a person, so it can fit, but only if the program
-  also has other kinds of person.
-- Wheel and Bike. A bike has wheels, so use an attribute.
+Whenever the true sentence uses "has" or "holds", do not inherit. Instead, store the other object (or a list of objects) as an attribute, just like `ShoppingCart` did in Exercise 11.15. That pattern is called **composition**, and in real programs it is far more common than inheritance.
 
-**Prefer simple classes.** One class with no parent is the normal case. Only reach for
-inheritance when there are two or more classes that really share code, and the "is a"
-sentence reads true. If there is only one kind of thing, there is nothing to share.
-
-**Keep the chain short.** One parent and a few children is the shape that stays easy to
-follow. When a method is five classes away, finding out what runs becomes a puzzle.
-
----
-
-## Teaching notes for this unit
-
-**This is a short unit and it should feel like one.** One session, a handful of core
-exercises, and the final open exercise. Do not add multiple inheritance, abstract
-classes, or `__repr__`, even if the student asks. Say that they exist and that the
-course stops here.
-
-**Tracing "which method runs" is the core skill.** The rule to give them is "look in the
-object's own class first, then the parent". When they get a prediction wrong, have them
-say that rule out loud while pointing at the code, rather than explaining it again.
-
-**The `self.speak()` call inside the parent is the moment that matters.** Most students
-expect the parent's method to call the parent's `speak`. Seeing the child's version run
-is the surprise that makes inheritance make sense. Exercise 12.2 is built around it.
-
-**The classic mistakes, with the real messages from Python 3.14.**
-
-- Forgetting `super().__init__(...)`. `AttributeError: 'GuideDog' object has no attribute
-  'name'`, and it shows up later, in whichever method first uses the attribute.
-- Passing `self` to it, as `super().__init__(self, name, age)`.
-  `TypeError: Animal.__init__() takes 3 positional arguments but 4 were given`. Python
-  passed `self` already, so it was counted twice. This is the "one more argument than
-  you typed" rule from unit 11 again.
-- Forgetting the brackets after `super`, as `super.__init__(name, age)`. `TypeError:
-  descriptor '__init__' requires a 'super' object but received a 'str'`. The message is
-  hard to read. The useful part is the word `super`, which points at the line to check.
-- Defining the child above the parent. `NameError: name 'Animal' is not defined`.
-- Misspelling the name of a method they meant to override. There is no error at all, and
-  the parent's version runs.
-
-**Do not let inheritance replace thinking about data.** If they build `Car(Engine)`,
-ask them to read it out loud as "a car is an engine". They will usually fix it
-themselves.
-
-**The final exercise is the end of the course.** Treat 12.12 the same way the lesson for
-unit 10 treats its last exercise. They work from an empty file, and you only answer
-questions. A class is part of the brief this time, but if their idea fits better without
-inheritance, that is a good choice and worth praising. The signs of success are the
-same as before. They get something running early, read their errors, and can explain
-every part.
-
-**Leave them with somewhere to go.** The end of the unit 12 exercises has a "Where to go
-next" section for the student. Read it with them. Recommend the official tutorial at
-docs.python.org/3/tutorial, and offer to look at whatever they write next.
+Also prefer plain, standalone classes by default. Only introduce a parent class when you genuinely have two or more classes that share behaviour and satisfy the "is a" test, and keep inheritance hierarchies shallow (one parent and a handful of children is much easier to follow than a five-level chain).

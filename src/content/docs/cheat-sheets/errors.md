@@ -1,12 +1,10 @@
 ---
 title: Errors, and what to do about them
 ---
-Read the error from the bottom up, out loud. The last line says what went wrong.
-Above it is the line of code. Above that is a line that starts with `File`, which
-gives the file name and the line number, so it says where. If there are several
-`File` lines, read the one nearest the bottom first.
 
-Here is a runtime error (one that happens while the program is running).
+When Python prints an error message, read it from the bottom up, out loud. The last line names the error type and explains what went wrong. Right above it is the line of code that failed, and above that is a `File` line giving the filename and line number. If there are several `File` lines, start with the one closest to the bottom.
+
+Here is an example of a runtime error, meaning an exception that happened while the program was running.
 
 ```
 Traceback (most recent call last):
@@ -16,16 +14,11 @@ Traceback (most recent call last):
 TypeError: unsupported operand type(s) for +: 'int' and 'str'
 ```
 
-The last line is the error. The line of code is above it, and the `File` line with
-`line 5` is above that. The `~` and `^` marks only underline the part of the line that
-failed. The word `Traceback` at the top you can ignore for now.
-
----
+The bottom line tells you it is a `TypeError` caused by adding an `int` and a `str`. Directly above that is the failing line of code, with `~` and `^` markers highlighting the exact expression that failed, and above that is `File "example.py", line 5`. You can ignore the `Traceback (most recent call last):` header at the top.
 
 ## SyntaxError
 
-The file is not valid Python, so nothing in it runs. Not even the lines above the
-mistake.
+A `SyntaxError` means the file is not valid Python, so none of it runs, not even the lines above the mistake.
 
 ```
   File "example.py", line 3
@@ -34,26 +27,16 @@ mistake.
 SyntaxError: expected ':'
 ```
 
-For a SyntaxError the code line and a `^` mark come right above the last line, and
-the `File` line is above those. The `^` (the caret) points at the spot where Python
-got confused. That is often not where you would guess, so read what the message says.
+In a `SyntaxError`, Python shows the offending line with a `^` caret underneath it pointing to where it stopped understanding your code. That spot is sometimes a line after the real typo (for instance, if you forgot to close a parenthesis on the line before), so read the message carefully and look just before the caret too.
 
-Look for a missing colon, a missing bracket or quote, or a typo in a keyword.
+The most frequent causes are:
 
-Common causes.
+- A missing `:` at the end of an `if`, `elif`, `else`, `for`, `while`, `def`, or `class` line.
+- An opening bracket, parenthesis, or quote that was never closed.
+- A curly quote such as `“` or `”` copied from a chat app or word processor instead of a straight `"`. Python reports this as `invalid character '“' (U+201C)`.
+- Writing `print "hello"` without parentheses, which is outdated Python 2 syntax that still appears in old tutorials.
 
-- Missing `:` at the end of an `if`, `for`, `while` or `def` line
-- A bracket or quote that was never closed
-- A curly quote such as `“` or `”` (the real characters, U+201C and U+201D) instead of
-  a plain `"`. They come from chat apps and word processors, and they look almost the
-  same as the plain one. The message says `invalid character '“' (U+201C)`
-- `print "hello"` without brackets. That is Python 2 syntax. Python 2 is a very old
-  version of Python, and you will see it in old tutorials
-
-Nothing ran, which means the mistake could be anywhere in the file and you will only
-see one at a time. Fix, run, look again.
-
----
+Because Python stops at the first syntax error it finds, fix one, run the file again, and see if any others remain.
 
 ## IndentationError
 
@@ -62,16 +45,9 @@ IndentationError: expected an indented block after 'if' statement on line 2
 IndentationError: unexpected indent
 ```
 
-The spacing at the start of a line is wrong.
+Python uses indentation to define code blocks, so this error means the spacing at the start of a line does not match the structure of your code. `expected an indented block` means the line after a colon needs to be indented, while `unexpected indent` means a line was indented when it should not have been.
 
-- `expected an indented block` means the line after a `:` is not indented
-- `unexpected indent` means a line is indented when it should not be
-
-Fix it by making the indentation match the structure. Four spaces per level, and if
-you see a `TabError` instead, the file has a mix of tabs and spaces, which usually
-means it was edited in two different editors.
-
----
+Use four spaces for each level of indentation. If you see a `TabError` instead, your file mixes tabs and spaces, which usually happens when a file is edited in two different editors with different settings.
 
 ## NameError
 
@@ -79,16 +55,12 @@ means it was edited in two different editors.
 NameError: name 'totle' is not defined
 ```
 
-You used a name that does not exist, at least not with that spelling.
+A `NameError` means you used a variable or function name that Python does not recognise at that point in the program. Work through these four checks in order:
 
-Check these in order.
-
-1. Is it a typo? Compare the definition and the use, character by character.
-2. Is the capitalisation right? `Print` and `print` are different names.
-3. Was it ever assigned? Using a variable before creating it is a `NameError`.
-4. Is it inside a function that cannot see it? Variables inside a function are local.
-
----
+1. Check for a typo by comparing the definition and the use letter by letter.
+2. Check capitalisation, since `Print` and `print` are completely different names in Python.
+3. Check whether the variable was assigned before the line that reads it.
+4. Check scope, because a variable created inside a function is local and cannot be accessed outside it.
 
 ## UnboundLocalError
 
@@ -96,13 +68,9 @@ Check these in order.
 UnboundLocalError: cannot access local variable 'x' where it is not associated with a value
 ```
 
-Inside a function you used a variable before giving it a value. This also happens when
-you assign to a name inside a function, because then Python treats that name as local
-for the whole function, even on the lines above the assignment.
+This happens inside a function when you try to read a local variable before giving it a value. It can also surprise you if you assign to a name later in the same function, because any assignment inside a function makes Python treat that name as local for the entire function, even on lines above the assignment.
 
-Give the variable a value before the line that reads it, or pass it in as a parameter.
-
----
+To fix it, initialise the variable before reading it, or pass the value into the function as a parameter.
 
 ## TypeError
 
@@ -115,28 +83,21 @@ TypeError: greet() takes 1 positional argument but 2 were given
 TypeError: greet() missing 1 required positional argument: 'name'
 ```
 
-The right operation, the wrong kind of value.
+A `TypeError` means the operation itself is valid Python, but you gave it the wrong type of value.
 
-- `"5" + 5`: you cannot add text to a number. Convert it with `int()` or `str()`
-- `len(5)`: `len` needs something with a length
-- `something[0]` where `something` is `None`: that usually means a function forgot
-  its `return`
-- `for n in 5:`: a loop needs something it can walk through, like a list or a
-  string. Did you mean `range(5)`?
-- `takes 1 positional argument but 2 were given` (or `missing 1 required`): the number
-  of values you passed does not match the number of parameters. Count the values in
-  the call and the names in the `def` line
+- `"5" + 5` fails because you cannot add a string and an integer. Convert one side with `int()` or `str()`.
+- `len(5)` fails because `len()` only works on objects that have a length, like strings, lists, or dictionaries.
+- `something[0]` where `something` is `None` usually means a function forgot its `return` statement and returned `None` instead of a list or string.
+- `for n in 5:` fails because an integer is not iterable. If you want to loop five times, you probably meant `range(5)`.
+- `takes 1 positional argument but 2 were given` or `missing 1 required positional argument` means the number of arguments in your function call does not match the number of parameters in the `def` line.
 
-The first thing to do with a `TypeError` is print the types.
+Whenever you hit a `TypeError`, start by printing the types of the values involved:
 
 ```python
 print(type(a), type(b))
 ```
 
-Almost every time, one of them is a string when you expected a number. `input()`
-gives text, and so does everything read from a file.
-
----
+More often than not, one of them is a string when you expected a number, because both `input()` and reading from files always return strings.
 
 ## ValueError
 
@@ -146,21 +107,16 @@ ValueError: could not convert string to float: '1,5'
 ValueError: list.remove(x): x not in list
 ```
 
-The right kind of value, but the content is wrong. `int("hello")` is a `ValueError`
-because `hello` is not a number.
+A `ValueError` means the value has the right type, such as a string, but its content is invalid for what you asked Python to do. For example, `int("hello")` fails because `"hello"` is a string, yet it does not contain digits that can become an integer.
 
-Common causes.
+Common situations that raise a `ValueError` include:
 
-- The user typed something that is not a number
-- `int("1.75")`: `int` will not silently drop the decimal, use `float`
-- An empty string, usually from a blank line in a file
-- `items.remove(x)` or `items.index(x)` where `x` is not in the list. (Plain `x in items`
-  does not fail. It just gives `False`)
+- A user typing text when your program expected a number.
+- Calling `int("1.75")`, because `int()` will not silently drop a decimal point (use `float()` instead).
+- Converting an empty string, often caused by a blank line at the end of a file.
+- Calling `items.remove(x)` or `items.index(x)` when `x` is not in the list. Checking `x in items` first avoids the exception.
 
-This is the one to handle with `try` and `except`, which unit 05 teaches, because bad
-input from a user is expected rather than a bug.
-
----
+When bad input comes from a user rather than a bug in your code, handle `ValueError` with `try` and `except`, as covered in Unit 05.
 
 ## KeyError
 
@@ -168,14 +124,7 @@ input from a user is expected rather than a bug.
 KeyError: 'colour'
 ```
 
-A dictionary key that is not there. The message names the key, which makes this one
-of the easier errors to fix.
-
-Check the spelling, and check whether the key was ever added. If a missing key is a
-normal situation rather than a mistake, use `.get()` with a default instead of
-square brackets.
-
----
+A `KeyError` means you tried to look up a key that does not exist in a dictionary. Because the message prints the exact missing key, check its spelling and make sure it was actually added to the dictionary. If a key might legitimately be missing, use `scores.get("colour", default_value)` instead of square brackets.
 
 ## IndexError
 
@@ -183,19 +132,9 @@ square brackets.
 IndexError: list index out of range
 ```
 
-You asked for a position the list does not have.
+An `IndexError` means you asked for an index that does not exist in a list, string, or tuple. Because indices start at `0`, the last valid index is `len(items) - 1` (or `-1`), so `items[len(items)]` is always one step past the end.
 
-Positions start at zero, so the last valid position is `len(items) - 1`, and the last
-item is `items[-1]`. An attempt to read `items[len(items)]` is one too far.
-
-It can also happen in a `for i in range(len(items))` loop if the loop removes items
-as it goes, because the list gets shorter while `i` keeps growing.
-
-A plain `for item in items` loop that removes items does not give an error. It
-quietly skips some of the items, because the positions shift underneath it. Either way,
-do not change a list while looping over it.
-
----
+This error also appears if you remove items from a list inside a `for i in range(len(items)):` loop, because the list shrinks while `i` keeps counting up. Note that removing items inside a plain `for item in items:` loop does not raise an `IndexError`, which is actually worse because it silently skips items as positions shift. Never add or remove items from a list while iterating over it.
 
 ## AttributeError
 
@@ -204,84 +143,58 @@ AttributeError: 'str' object has no attribute 'append'
 AttributeError: 'NoneType' object has no attribute 'lower'
 ```
 
-You asked a value to do something it cannot do.
+An `AttributeError` means you asked a value for a method or attribute it does not have. The first example happens when you call a list method on a string, while the second almost always means a variable holds `None` because a function forgot to return a value.
 
-The first example means you called a list method on a string. The second usually
-means a variable is `None`, often because a function forgot to return something.
-
-Print the value and its type, and check the method name is spelt right. For an object
-of your own class, see the next section.
-
----
+Print both the value and its type, and double-check the spelling of the method name. If the error involves an instance of your own class, see the next section.
 
 ## Errors with classes
 
-These come up from unit 11 onwards. Almost all of them are a missing `self`, a missing
-`self.`, or missing brackets.
+These errors come up from Unit 11 onwards, and almost all of them trace back to a missing `self`, a missing `self.` prefix, or missing parentheses.
 
 ```
 TypeError: Dog.bark() takes 0 positional arguments but 1 was given
 ```
 
-You forgot `self` in the `def` line of a method. A call like `rex.bark()` passes the
-object in as the first argument by itself, so every method needs `self` as its first
-parameter, even when it uses nothing else. Write `def bark(self):`.
+You left `self` out of the method's `def` line. Calling `rex.bark()` automatically passes `rex` as the first argument, so every method needs `self` as its first parameter even if it takes no other arguments. Write `def bark(self):`.
 
 ```
 TypeError: Dog.__init__() missing 1 required positional argument: 'name'
 ```
 
-You created an object without the values its `__init__` asks for. If the class has
-`def __init__(self, name):`, then `Dog()` is missing the name. Count the parameters after
-`self`, and pass that many, like `Dog("Rex")`.
+You instantiated the class without passing all the arguments `__init__` requires. Count the parameters after `self` in `__init__` and pass that many values when creating the instance, such as `Dog("Rex")`.
 
 ```
 TypeError: Dog() takes no arguments
 ```
 
-Python cannot find an `__init__` in the class, usually because the name is misspelt.
-Check for two underscores on each side, and for `__int__` instead of `__init__`.
+Python did not find an `__init__` method on the class, usually because the name was misspelt. Make sure there are two underscores on each side and that you did not accidentally write `__int__`.
 
 ```
 AttributeError: 'Dog' object has no attribute 'nmae'
 AttributeError: 'Dog' object has no attribute 'name'
 ```
 
-The object has no attribute with that name. If it is a typo, like `nmae`, compare it with
-the `self.name = ...` line in `__init__`. If the spelling is right, check that
-`__init__` really says `self.name = name` and not just `name = name`. Without `self.`,
-the value goes into a local variable that is gone when `__init__` ends. The object never
-gets the attribute, and the error only shows up later, in the method that tries to use
-it.
+The instance does not have an attribute with that name. If it is a typo like `nmae`, compare it with the `self.name = ...` line in `__init__`. If the spelling looks fine, check that `__init__` actually assigns `self.name = name` rather than `name = name`. Without `self.`, the value is stored in a local variable that disappears as soon as `__init__` finishes, so the error only surfaces later when another method tries to read `self.name`.
 
 ```
 NameError: name 'name' is not defined. Did you mean: 'self.name'?
 ```
 
-Inside a method you wrote `name` where you meant the attribute `self.name`. Inside the
-class, attributes are always reached through `self.`. Python often guesses this one for
-you, so read the end of the message.
+Inside a method you wrote `name` instead of `self.name`. Attributes belonging to an instance always need the `self.` prefix inside the class. Python often suggests the fix at the end of the message.
 
 ```
 TypeError: Dog.bark() missing 1 required positional argument: 'self'
 ```
 
-You used the class where you meant an object, usually because of missing brackets in
-`rex = Dog`. That makes `rex` another name for the class itself, not a new object. Write
-`rex = Dog("Rex")`.
+You called a method on the class itself instead of an instance, usually because you wrote `rex = Dog` without parentheses. That makes `rex` another name for the class rather than a new object. Write `rex = Dog("Rex")` instead.
 
-Here is one more, which is not an error at all.
+There is also one common surprise that is not an error at all:
 
 ```
 <bound method Dog.bark of <__main__.Dog object at 0xe33d5ee08d70>>
 ```
 
-You printed a method without calling it, as in `print(rex.bark)`. Without `()` the method
-does not run, and you see the method itself instead of its result. Write
-`print(rex.bark())`. If you see only `<__main__.Dog object at 0x...>`, you printed an
-object whose class has no `__str__` method. The number at the end changes on every run.
-
----
+If you see output like this, you printed a method without calling it, such as `print(rex.bark)`. Without parentheses the method does not run, so Python prints a description of the method itself. Write `print(rex.bark())`. Similarly, seeing `<__main__.Dog object at 0x...>` means you printed an instance whose class does not define a `__str__` method.
 
 ## ModuleNotFoundError
 
@@ -289,11 +202,7 @@ object whose class has no `__str__` method. The number at the end changes on eve
 ModuleNotFoundError: No module named 'randon'
 ```
 
-Python could not find the module you asked to `import`. Check the spelling first. If
-the name is your own file, check that the file is in the same folder as the program,
-that its name ends in `.py`, and that you wrote the name without the `.py`.
-
----
+Python could not locate the module you tried to import. Check the spelling first. If you are importing your own file, make sure it is in the same folder as the program you are running, that its filename ends in `.py`, and that you wrote the `import` statement without `.py`.
 
 ## FileNotFoundError
 
@@ -301,13 +210,7 @@ that its name ends in `.py`, and that you wrote the name without the `.py`.
 FileNotFoundError: [Errno 2] No such file or directory: 'data.txt'
 ```
 
-The file is not where the program is looking. This is almost never a code problem.
-
-The message gives the exact path that was tried. Either the file is somewhere else,
-or the program is running from a different folder than you think. Check where the
-file actually is, and either move it or give the full path.
-
----
+This is almost never a bug in your Python logic. It simply means the file is not in the folder where Python is looking. Read the exact path shown in the error message, verify where the file actually lives on your machine, and either move the file into your working directory or pass the full path to `open()`.
 
 ## ZeroDivisionError
 
@@ -315,12 +218,7 @@ file actually is, and either move it or give the full path.
 ZeroDivisionError: division by zero
 ```
 
-Something divided by zero. This is often a value you did not expect to be zero, so
-print the divisor right before the division rather than assuming.
-
-Very common in an average calculation where the count turns out to be zero.
-
----
+Your code tried to divide by zero, usually because a variable turned out to be `0` unexpectedly. Print the divisor right before the division to see why it is zero. This happens very frequently when calculating an average over an empty list where the count is `0`.
 
 ## JSONDecodeError
 
@@ -328,12 +226,7 @@ Very common in an average calculation where the count turns out to be zero.
 json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
 ```
 
-You tried to load something that is not valid JSON. In practice this is almost always
-an empty file, usually because a program was interrupted before it wrote anything.
-
-`JSONDecodeError` is a kind of `ValueError`, so `except ValueError` catches it too.
-
----
+Python tried to parse data that is not valid JSON. In practice this is almost always an empty file, often left behind if a program stopped before finishing a write. Because `JSONDecodeError` is a subclass of `ValueError`, catching `ValueError` catches it too.
 
 ## EOFError
 
@@ -341,11 +234,7 @@ an empty file, usually because a program was interrupted before it wrote anythin
 EOFError: EOF when reading a line
 ```
 
-`input()` was called, but there was nothing to read. This happens when a program that
-asks questions is run somewhere that cannot take typing, or when the input has ended.
-Run the program with the Run button in your editor, where you can type an answer.
-
----
+Your program called `input()`, but there was no input stream available to read from. This usually happens if you run an interactive script in an environment that does not accept keyboard input, or if input was redirected from a file that ran out of lines. Run the program in a normal terminal or using your editor's Run button where you can type responses.
 
 ## KeyboardInterrupt
 
@@ -353,11 +242,7 @@ Run the program with the Run button in your editor, where you can type an answer
 KeyboardInterrupt
 ```
 
-This is not a mistake in your code. It is what you see after you stop a running
-program with the Stop button or with `Ctrl` and `C`. If your program never stopped on
-its own, look for a `while` loop whose condition never becomes false.
-
----
+This is not a bug in your code. It simply means you manually stopped a running program using your editor's Stop button or `Ctrl+C`. If you had to stop it because the program seemed frozen, look for a `while` loop whose condition never becomes `False`.
 
 ## RecursionError
 
@@ -365,44 +250,35 @@ its own, look for a `while` loop whose condition never becomes false.
 RecursionError: maximum recursion depth exceeded
 ```
 
-A function called itself too many times, usually because there is no case that stops
-it. You will only meet this if you try the optional exercise 7.19. Check that the
-stopping condition can be reached.
+A function called itself too many times without reaching a stopping condition. You will only run into this if you try the optional exercise 7.19. Check that your base case is reachable and that each recursive call moves closer to it.
 
----
+## A step-by-step way to debug
 
-## The general method
+1. Read the last line of the traceback out loud to get the error type and message.
+2. Read the line of code above it, then the `File ... line N` line above that to find where it happened. If there are multiple `File` lines, start with the one closest to the bottom.
+3. Open your file to that line and read the code carefully.
+4. Put the error message into your own words so you are sure what Python is telling you.
+5. Form a hypothesis and test it by printing a value, checking a type, or changing one thing at a time.
+6. If the failing line looks completely fine, inspect the lines above it. A mistake earlier in the program often only shows up several lines later.
 
-1. Read the last line out loud. That is the error type and the message.
-2. Read the line of code above it, then the `File ... line N` line above that. The
-   `File` line says where. With several `File` lines, start with the one nearest the
-   bottom.
-3. Go to that line in your file and read it out loud.
-4. Say what the message means in plain words.
-5. Form a guess, then test it. Print the value. Check the type. Change one thing.
-6. If the line looks fine, look at the lines above it. Errors often come from
-   earlier code, and the failing line is just where it finally showed up.
-
-And two things that are always worth trying.
+Two quick print calls solve a huge percentage of beginner bugs:
 
 ```python
-print(repr(value))     # see exactly what is there, including hidden spaces
-print(type(value))     # check it is the kind of thing you think it is
+print(repr(value))     # shows the exact value, including quotes and hidden spaces
+print(type(value))     # confirms the value's actual type
 ```
-
----
 
 ## When you are stuck
 
-Three ways to print, which find most problems.
+Strategic `print()` calls can quickly show you what your program is actually doing instead of what you assume it is doing.
 
 ```python
-print("value is", repr(value), "and its type is", type(value))   # look at one value
-print("A: before the loop")                                      # which line did run?
+print("value is", repr(value), "and its type is", type(value))   # inspect a value
+print("A: before the loop")                                      # check which lines ran
 print("B: inside the loop, i is", i)
 ```
 
-For a long loop, print only a few passes, so the screen stays readable.
+If a loop runs hundreds or thousands of times, print only a handful of iterations so the output stays readable.
 
 ```python
 for i in range(1000):
@@ -410,17 +286,8 @@ for i in range(1000):
         print("i is", i)
 ```
 
-Cut it down. If a big program is broken and you cannot see why, copy it into a new
-file. Delete lines that have nothing to do with the problem, one at a time, and run
-it after each one. Stop when deleting one more line makes the problem go away. What
-is left is the real problem, and it is often only three or four lines. Finding it
-there is faster than staring at forty lines.
+When a larger program is broken and you cannot spot why, isolate the problem. Copy the code into a temporary file, delete lines that seem unrelated to the bug one at a time, and run it after each removal. Stop when deleting one more line makes the bug disappear. Whatever remains is the core of the problem, and spotting a mistake in four lines is much easier than hunting through forty.
 
-Do not run the program again without changing anything. It will do the same thing
-again. Change one thing first, and say what you expect to be different.
+Avoid running the exact same code over and over without changing anything, because it will keep doing the exact same thing. Change one thing at a time and predict what should happen before you click Run.
 
-Know when to stop. If you have been stuck on the same thing for about ten minutes
-and have no new idea to try, take a break or look for help. Search for the exact last
-line of the error, in quotes, plus the word `python`. Read the answer, then close it
-and type the fix yourself. If you are close to deciding that you are bad at this,
-that is a good moment to stop for the day. The problem will look smaller tomorrow.
+Finally, know when to step away. If you have been staring at the same bug for ten minutes with no fresh idea to try, take a short break or search online for the exact last line of the error message in quotes along with the word `python`. Once you understand the answer, close the tab and type the fix yourself. If frustration is starting to convince you that you are bad at programming, stop for the day. Almost every problem looks much smaller after a good night's sleep.

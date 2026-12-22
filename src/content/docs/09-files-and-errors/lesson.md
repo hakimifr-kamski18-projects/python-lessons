@@ -1,49 +1,19 @@
 ---
-title: Unit 09 — Files and errors
+title: Unit 09 - Files and errors
 sidebar:
-  hidden: true
-pagefind: false
-head:
-  - tag: meta
-    attrs:
-      name: robots
-      content: noindex
-prev: false
-next: false
----
-**Files for this unit.** [`errors.py`](/code/09-files-and-errors/errors.py), [`file_read.py`](/code/09-files-and-errors/file_read.py), [`file_write.py`](/code/09-files-and-errors/file_write.py), [`save_data.py`](/code/09-files-and-errors/save_data.py), [`validation.py`](/code/09-files-and-errors/validation.py)
-
-These live in `public/code/09-files-and-errors/` in the repository, and the links above
-open them as plain text. Every snippet the student needs is already inline in the
-exercises, so the files are for the session itself, when you are both at the
-keyboard.
-
-**Goal for the session.** Their programs can save data between runs, and they can
-handle the errors that come with files, such as a missing file or a bad line in it.
-
-**Time.** Two sessions. Either half is a full session on its own.
-
-**Prerequisites.** Unit 08. Dictionaries, `.items()`, the counting pattern. Also
-`try` and `except` from unit 05, which this unit builds on.
-
-
+  label: Lesson
+  order: 1
 ---
 
-## 0. Warm-up
+Example files for this unit: [`file_read.py`](/code/09-files-and-errors/file_read.py), [`file_write.py`](/code/09-files-and-errors/file_write.py), [`errors.py`](/code/09-files-and-errors/errors.py), [`validation.py`](/code/09-files-and-errors/validation.py), and [`save_data.py`](/code/09-files-and-errors/save_data.py), along with the sample data files [`sample.txt`](/code/09-files-and-errors/sample.txt) and [`scores.txt`](/code/09-files-and-errors/scores.txt). You can open them for reference, though every code snippet you need is also right here on this page.
 
-Have them write a word counting program from scratch, using the dictionary counting
-pattern. That is the unit 08 retrieval check and it needs to be solid, because it comes
-back today with a file as the input instead of a typed sentence.
+Prerequisites: Unit 08 (dictionaries, `.items()`, and the counting pattern) and Unit 05 (`try` and `except`).
 
-Then run it and have them enter some text. Now ask the question. "Run it again and type
-the same thing. Then close the terminal and open a new one. Where did the data go?" It
-is gone. That is today's motivation.
+Every program you have written so far loses all of its data the moment it finishes running. If you close the terminal and start again, everything you typed is gone. Reading and writing files lets your programs save data on disk between runs, and combining files with the exception handling you learned in Unit 05 keeps your programs from crashing when a file is missing or malformed.
 
 ## 1. Reading a file
 
-Before opening anything, look at [`sample.txt`](/code/09-files-and-errors/sample.txt) so they know what is in it.
-
-### The `with` form, which is the one to use
+Take a quick look at [`sample.txt`](/code/09-files-and-errors/sample.txt) and [`file_read.py`](/code/09-files-and-errors/file_read.py). The standard way to open and read a file in Python is with a `with` statement.
 
 ```python
 with open("sample.txt", "r") as file:
@@ -52,17 +22,13 @@ with open("sample.txt", "r") as file:
 print(contents)
 ```
 
-Explain the pieces.
+Here is what each piece does:
 
-- `open("sample.txt", "r")` opens the file for reading. The `"r"` is the mode and it
-  is the default, so it can be left off, though writing it is clearer.
-- `as file` gives the open file a name to use inside the block.
-- The indented block is where you use the file.
-- When the block ends, the file closes automatically.
+- `open("sample.txt", "r")` opens the file for reading. `"r"` is the mode and is also the default, so `open("sample.txt")` means the same thing, though writing `"r"` explicitly can make your intent clearer.
+- `as file` binds the open file object to the variable `file` inside the indented block.
+- When execution leaves the `with` block, Python automatically closes the file, even if an error happens halfway through.
 
-The `with` keyword is there to make sure the file gets closed even if something goes
-wrong partway through. Teach it as the only form, and mention the alternative only so
-they recognise it if they see it.
+You might occasionally see older code written without `with`:
 
 ```python
 file = open("sample.txt")
@@ -70,61 +36,50 @@ contents = file.read()
 file.close()
 ```
 
-That works and it is easy to forget the `close()`. The `with` version cannot be
-forgotten.
+That works, but it is easy to forget `file.close()` or skip it when an exception occurs. Always prefer `with`.
 
 ### The file path problem
 
-The most common failure at this point is not the code. It is the file being somewhere
-else.
+The most frequent error when starting out with files is not a bug in your code at all; it is the file not sitting where Python expects it.
 
 ```
 FileNotFoundError: [Errno 2] No such file or directory: 'sample.txt'
 ```
 
-The message names the file it was looking for. The fix is either to move the file, or to
-give a full path, or to make sure the terminal is in the right folder.
+Python looks for `"sample.txt"` in your current working directory (the folder your terminal is currently in). When you see `FileNotFoundError`, check the exact filename in the error message, verify which folder your terminal is in, and either move the file there, switch folders, or pass the full path.
 
-Have them hit this on purpose. Rename the file and run the code, then read the error and
-fix it. This is one of the errors where the message is completely clear and the mistake
-is still extremely common.
+### Three ways to read a file
 
-### Reading in three different ways
+Python gives you three common ways to read text from an open file:
 
 ```python
-# everything at once, as one big string
+# Everything at once, as a single string
 with open("sample.txt") as file:
     contents = file.read()
 print(contents)
 ```
 
 ```python
-# a list of lines
+# All lines at once, as a list of strings
 with open("sample.txt") as file:
     lines = file.readlines()
 print(lines)
 ```
 
 ```python
-# line by line, in a loop
+# One line at a time, in a loop
 with open("sample.txt") as file:
     for line in file:
         print(line)
 ```
 
-The third is the right one for almost everything, and it is what they should reach for.
-It handles large files without loading everything into memory at once, and it is the
-most readable.
+Iterating line by line with `for line in file:` is the best default for almost everything. It is readable and handles huge files without loading the whole thing into memory at once.
 
 ### The newline problem
 
-Run the loop version and look carefully at the output. There is a blank line between
-each line of text. Have them notice it and work out why before you explain.
+If you run that `for line in file:` snippet, you will notice a blank line printed between every line of text. Each line read from a file still includes the trailing newline character `"\n"` at the end, and `print()` adds a second newline of its own.
 
-Each line from a file includes the newline character at the end. So `line` holds
-`"hello\n"`, and `print` adds another newline, giving the blank line.
-
-Two fixes.
+There are two common ways to fix that:
 
 ```python
 for line in file:
@@ -136,19 +91,11 @@ for line in file:
     print(line, end="")
 ```
 
-The `end=""` stops `print` adding its own newline, so the one that came with the line is
-the only one. Both work. `.strip()` is more common, and it also cleans up trailing
-spaces, which `end=""` does not.
+Using `line.strip()` removes whitespace and newlines from both ends of the line, which is usually what you want when parsing data. If your file has meaningful leading indentation that you want to preserve, use `line.rstrip("\n")` instead to remove only the trailing newline.
 
-This is worth real time, because it is the cause of a lot of confusing output.
+### Reading structured lines into a dictionary
 
-Also note that `.strip()` removes leading whitespace (spaces, tabs and blank lines) too.
-If the file has indented content, `.rstrip("\n")` is more careful. Not needed here, and
-worth a mention.
-
-### Reading into a dictionary
-
-The shape that connects to unit 08. A file of `name,score` lines.
+Suppose you have [`scores.txt`](/code/09-files-and-errors/scores.txt), where each line has the form `name,score`. You can parse it straight into a dictionary:
 
 ```python
 scores = {}
@@ -164,16 +111,11 @@ with open("scores.txt") as file:
 print(scores)
 ```
 
-Read it in order. Strip the newline. Skip empty lines, which are common at the end of a
-file. Split on the comma. Unpack the two pieces into two variables. Convert the score,
-because everything from a file is text, exactly like `input()`.
+Notice the steps in order: strip the newline, skip any blank lines (which are common at the end of text files), split on the comma, unpack into `name` and `score`, and convert `score` with `int()`. Just like `input()`, everything read from a text file comes in as a string, so numeric conversions are up to you.
 
-That last point is worth emphasising. File contents have the same problem as user input.
-Everything is a string. The `int()` conversions are not optional.
+## 2. Writing and appending to files
 
-## 2. Writing files
-
-Open [`file_write.py`](/code/09-files-and-errors/file_write.py).
+Open [`file_write.py`](/code/09-files-and-errors/file_write.py) to follow along. To write to a file, open it with mode `"w"`.
 
 ```python
 with open("output.txt", "w") as file:
@@ -181,49 +123,38 @@ with open("output.txt", "w") as file:
     file.write("Second line\n")
 ```
 
-Three things.
+Keep three things in mind when writing files:
 
-**`"w"` means write, and it wipes the file.** If the file already exists, opening it in
-write mode empties it immediately. Have them run the program twice and see that the file
-has two lines, not four. This surprises people.
-
-**`write()` does not add a newline.** Unlike `print`, which adds one automatically,
-`write()` writes exactly what you give it. So `"\n"` has to be written out, or
-everything ends up on one line.
-
-**You cannot write whitespace-free numbers.** `file.write(42)` is a `TypeError`.
-Everything written to a file has to be a string.
+1. Opening a file in `"w"` mode immediately wipes its existing contents if the file already exists (and creates the file if it does not). Running the code above twice still leaves only two lines in `output.txt`, not four.
+2. Unlike `print()`, `file.write()` does not add a newline automatically, so you must include `"\n"` yourself whenever you want a line break.
+3. `file.write()` only accepts strings. Calling `file.write(42)` raises a `TypeError`; convert numbers with `str(42)` or an f-string first.
 
 ```python
 with open("output.txt", "w") as file:
     file.write(str(42) + "\n")
 ```
 
-### Appending
+### Appending with `"a"`
+
+If you want to add new lines to the end of a file without erasing what is already there, open it in append mode `"a"`.
 
 ```python
 with open("log.txt", "a") as file:
     file.write("Something happened\n")
 ```
 
-`"a"` means append. It adds to the end instead of wiping. Have them run this program
-three times and see the file grow, then change it to `"w"` and see it stop growing.
+Running this three times adds three lines to `log.txt`. In short, `"w"` replaces the file and `"a"` adds to the end of it.
 
-That comparison is the whole lesson. `"w"` replaces, `"a"` adds.
-
-A common mistake to show. Using `"w"` inside a loop, which wipes the file on every pass
-and leaves only the last line. Have them write a loop that writes 1 to 5 and use `"w"`
-inside the loop rather than opening the file once outside it. Then look at the file.
+A classic bug when writing files is putting `open(..., "w")` inside a loop:
 
 ```python
-# WRONG. Opens and wipes the file on every pass.
+# Wrong: opens and wipes the file on every iteration
 for i in range(1, 6):
     with open("numbers.txt", "w") as file:
         file.write(f"{i}\n")
 ```
 
-That leaves a file containing only `5`. The fix is to open the file once, outside the
-loop.
+Because `"w"` empties the file every time it opens, `numbers.txt` ends up holding only `5`. Open the file once outside the loop instead:
 
 ```python
 with open("numbers.txt", "w") as file:
@@ -231,27 +162,17 @@ with open("numbers.txt", "w") as file:
         file.write(f"{i}\n")
 ```
 
-This is a good one to have them actually do, because the mistake is easy to make and the
-symptom is confusing.
-
-### A summary of the modes
+### Summary of file modes
 
 ```
-"r"   read          the file must exist
-"w"   write         wipes the file, or creates it
-"a"   append        adds to the end, or creates it
+"r"   read     opens an existing file for reading (raises FileNotFoundError if missing)
+"w"   write    creates the file or wipes it if it already exists
+"a"   append   creates the file or adds to the end if it already exists
 ```
 
-There are others, and these three are all they need.
+## 3. Handling file errors
 
-## 3. Errors, and handling them
-
-Open [`errors.py`](/code/09-files-and-errors/errors.py).
-
-This section is a recap. In unit 05 they learned `try` and `except`, how to catch one
-specific type or several types in a tuple, `as error`, `else` and `finally`, `raise`, and
-the validation loop. Do not teach any of that again. Ask them to
-write the basic shape from memory, with no notes, and fix only what they get wrong.
+Open [`errors.py`](/code/09-files-and-errors/errors.py). You already learned `try`, `except`, `else`, `finally`, and `raise` in Unit 05:
 
 ```python
 try:
@@ -260,10 +181,7 @@ except ValueError:
     print("That was not a number")
 ```
 
-What is new today is the errors that come with files, and the validation loop wrapped in
-a function now that they have functions from unit 07.
-
-### `FileNotFoundError`
+With files, `try` and `except` become essential, because files live outside your program. A file might be missing, moved, or hand-edited into a broken format.
 
 ```python
 try:
@@ -273,24 +191,7 @@ except FileNotFoundError:
     print("There is no file called missing.txt")
 ```
 
-This is the error they will meet most often with files. Have them run the `open` line
-without the `try` first and read the message. It names the file exactly, which is what
-makes it easy to fix.
-
-### Checking first, or trying, with files
-
-In unit 05 they compared checking first with `isdigit()` against trying with `int()`.
-Both were fine for a simple check, and `try` was the usual Python way. With files, `try`
-is the only sensible choice, because nothing they know can look at a file name and say
-whether the file is there. So trying to open it and catching `FileNotFoundError` is the
-normal shape. The same goes for
-what is inside the file. A line that should hold a number has to be converted inside a
-`try`, because the file may have been edited by hand.
-
-### Catching several types when reading data
-
-Open [`scores.txt`](/code/09-files-and-errors/scores.txt) first, so they can see the
-`name,score` lines.
+Trying to open the file and catching `FileNotFoundError` is the standard Python approach. Reading structured data from a file can also fail in more than one way, so you can attach separate `except` blocks for each expected failure. Here is an example reading [`scores.txt`](/code/09-files-and-errors/scores.txt):
 
 ```python
 total = 0
@@ -307,25 +208,13 @@ else:
     print(f"Total: {total}")
 ```
 
-Reading data can fail in two separate ways, so there are two `except` blocks with two
-different messages. The file can be missing, or a line can be wrong. Both a line with no
-comma and a score that is not a number give a `ValueError`. Have them break the file on
-purpose, once by renaming it and once by adding a line like `Ada,lots`, and see which
-message appears. If one message is enough, the tuple form from unit 05 works too,
-`except (FileNotFoundError, ValueError):`.
+Both a missing comma (failing to unpack into two variables) and a non-numeric score (failing `int(score)`) raise `ValueError`, while a missing file raises `FileNotFoundError`. If one shared message is enough, you can catch both in a single clause using a tuple: `except (FileNotFoundError, ValueError):`.
 
-The `else` block is the useful part with files. The code that uses the data goes there,
-so it only runs when the reading worked, and a mistake in it is not hidden by the
-`except` blocks above.
+Notice how `print(f"Total: {total}")` sits inside the `else` block so that it only runs when reading succeeded, without expanding the `try` block. Just as in Unit 05, keep your `try` blocks as small as possible and catch only the specific exception types you expect; wrapping your whole program in a bare `except:` will hide real bugs. You also rarely need `finally` for file cleanup because the `with` statement closes the file automatically.
 
-`finally` is mostly used for cleanup, and the `with` statement (one complete instruction)
-already closes the file, so with files they will rarely need it. Mention it, do not
-drill it.
+### Validation loops inside functions
 
-### The validation loop, in a function
-
-Open [`validation.py`](/code/09-files-and-errors/validation.py). This is the unit 05
-validation loop, wrapped in a function from unit 07.
+Open [`validation.py`](/code/09-files-and-errors/validation.py). Now that you know functions from Unit 07, you can turn the Unit 05 validation loop into a clean reusable helper:
 
 ```python
 def get_number(prompt):
@@ -340,20 +229,11 @@ age = get_number("Your age: ")
 print(f"Next year you will be {age + 1}")
 ```
 
-Ask them to compare it with their unit 05 version. The `break` has gone, because the
-`return` does its job. Valid input returns immediately, which ends the function and so
-ends the loop. Invalid input prints a message and the loop goes round again.
+Notice that `return int(text)` replaces `break`. As soon as the user types a valid integer, `return` exits both the loop and the function immediately; if `int(text)` raises `ValueError`, the `except` block prints the message and the loop asks again.
 
-The `return` inside a loop inside a `try` is worth tracing carefully once. Then have them
-reuse the function for several different questions, which is the payoff of having it as
-a function.
+## 4. Saving structured data with JSON
 
-## 4. Saving structured data
-
-Open [`save_data.py`](/code/09-files-and-errors/save_data.py). This is the section that makes files actually useful.
-
-Saving a dictionary to a file by hand is fiddly, because everything has to be text and
-you have to read it back. Python has a format for this.
+Open [`save_data.py`](/code/09-files-and-errors/save_data.py). Converting dictionaries and lists to text and parsing them back by hand gets tedious fast. Python's built-in `json` module handles that for you.
 
 ```python
 import json
@@ -367,23 +247,12 @@ with open("scores.json") as file:
     loaded = json.load(file)
 
 print(loaded)                # {'Ada': 88, 'Grace': 95}
-print(type(loaded))          # dict
+print(type(loaded))          # <class 'dict'>
 ```
 
-Two functions. `json.dump` writes a structure to a file. `json.load` reads one back.
+`json.dump(data, file)` writes a Python list, dictionary, string, number, boolean, or `None` to an open file in JSON format, and `json.load(file)` reads it back with all of those types intact. Unlike plain text files, integers come back as integers rather than strings, and the saved file is still human-readable if you open it in a text editor.
 
-Have them open `scores.json` in a text editor and look at it. It is readable, which is
-the point.
-
-```json
-{"Ada": 88, "Grace": 95}
-```
-
-The round trip is worth showing clearly. Write a dictionary, read it back, and print
-both. The fact that the types survive, that numbers come back as numbers and not
-strings, is a really nice thing that the manual version does not give you.
-
-And with a list of dictionaries, which is the shape from unit 08.
+For nested structures like a list of dictionaries, passing `indent=2` formats the file nicely across multiple lines instead of cramming everything onto one line:
 
 ```python
 students = [
@@ -395,17 +264,11 @@ with open("students.json", "w") as file:
     json.dump(students, file, indent=2)
 ```
 
-The `indent=2` makes it readable rather than one long line. Have them try with and
-without.
-
-A warning worth giving. `json.load` on a file that is empty or contains something that
-is not valid JSON gives a `JSONDecodeError`, which is another error to catch. That error
-type is a subclass of `ValueError`, so `except ValueError` catches it too. That is a
-slightly surprising detail and it is worth knowing.
+One detail to know: if `json.load()` tries to read an empty or corrupted file, it raises `json.JSONDecodeError`. Because `JSONDecodeError` is a subclass of `ValueError`, an `except ValueError:` block catches it too.
 
 ## 5. Putting it together
 
-Build a persistent to-do list together.
+Here is a persistent to-do list that brings together lists, loops, functions, JSON files, and exception handling.
 
 ```python
 import json
@@ -462,80 +325,8 @@ while True:
         break
 ```
 
-Note the `enumerate(todos, start=1)`, which is a shortcut for keeping a count while
-looping. It is the answer to "how do I print numbered items" and it is worth introducing
-here even though it is technically unit 10 material. If you would rather not, use a
-counter.
+Notice `enumerate(todos, start=1)`, which yields `(number, item)` pairs starting from `1` so you do not have to maintain a separate counter variable by hand.
 
-```python
-number = 1
-for todo in todos:
-    print(f"{number}. {todo}")
-    number += 1
-```
+`load_todos()` handles both the normal first run (when `todos.json` does not exist yet) and a corrupted save file without crashing, while `save_todos()` saves after every change so nothing is lost when you quit. Run the program, add a couple of items, quit, and run it again to see your items waiting for you.
 
-Either way, the important bits of this program are the two functions at the top.
-`load_todos` handles the file not existing yet, which is the normal first run, and
-handles a damaged file without crashing. `save_todos` is called every time something
-changes, so nothing is lost if the program closes.
-
-Have them run it, add two items, quit, and run it again. The items are still there. That
-is the moment this unit is for.
-
-Then extend it.
-
-- Mark items as done, which needs a list of dictionaries rather than strings.
-- Add a "clear all" option.
-- Store the date each item was added.
-
----
-
-## Teaching notes for this unit
-
-**Hit `FileNotFoundError` on purpose.** It is the most common problem beginners have
-with files, and it is almost never a code problem. Naming it directly, and showing that
-the error message tells you the exact filename, saves a lot of confused afternoons.
-
-**The newline problem needs to be discovered, not announced.** Run the read loop, let
-them see the blank lines, and ask why. The answer, that the file gives you the newline
-as part of the line, is much more memorable when they have had to account for the
-evidence.
-
-**The `"w"` wipes the file behaviour is really surprising.** Show it by running a
-program twice and showing the file did not grow. Then change to `"a"` and show that it
-does.
-
-**The `"w"` inside a loop is the classic bug of this unit.** Have them write it, look at
-the file, and find the fix themselves.
-
-**`try` and `except` are a recap here, not new material.** They learned them in unit
-05. If the recap shows they have forgotten the shape, spend five minutes on unit 05's
-exercises rather than reteaching it from scratch. Keep the new time for the file
-errors.
-
-**Watch for the giant `try` again.** Files make it tempting to wrap the whole program in
-one `try`. If a student does that, remind them of the unit 05 rule. Put as little as
-possible inside the `try`, and catch only the types you expect. A bare `except:` around
-file code hides typos just as well as it did in unit 05.
-
-**`json` is the payoff for the whole unit.** Saving a dictionary across runs is the
-thing that makes a program feel real, and it is also the thing that means they no longer
-need to retype test data every time they run something. Expect them to start using it in
-every exercise from now on, which is exactly right.
-
-**The to-do list is the best exercise in the course so far.** It uses every single unit,
-it persists, and it is a program they might really use. Give it the time it needs.
-
-**Exercise 9.9, the `return` inside `try`.** This is their unit 05 validation loop
-turned into a function. Trace it carefully with them, and point out that `return`
-replaces `break`.
-
-**Exercise 9.10, the two versions.** This is the unit 05 checking-first-or-trying
-comparison again. Do not push either way.
-
-**Exercise 9.18, returning strings from the calculator.** Do not push this, but if a
-student spots it, that is a very good sign.
-
-**Preview of next unit.** They have everything they need to write a real program. Next
-session is about the standard library, which is where they find out that most of the
-work has already been done by somebody else.
+If you want to push it further, try storing each item as a dictionary so you can mark items as done, adding a "clear all" option, or recording the date each item was added. In Unit 10, you will explore Python's standard library and learn how to organize your own code across modules.

@@ -1,11 +1,15 @@
 ---
-title: Unit 06 solutions
+title: Unit 06 Solutions
 sidebar:
   label: Solutions
+  order: 3
 ---
+
 ## Warm-ups
 
 ### 6.1 Predict the output
+
+Part A:
 
 ```python
 numbers = [10, 20, 30, 40, 50]
@@ -21,52 +25,64 @@ numbers = [10, 20, 30, 40, 50]
 | `20 in numbers` | `True` |
 | `sum(numbers)` | `150` |
 
-`numbers[1:3]` gives positions 1 and 2, so 20 and 30. End position excluded, same as
-string slicing. If you got `[20, 30, 40]`, remember that the end position is not
-included.
+`numbers[1:3]` includes index `1` (`20`) and index `2` (`30`), stopping before index `3`.
+
+Part B:
+
+```python
+letters = ["a", "b", "c", "d", "e", "f"]
+```
+
+| Expression | Result | Why |
+| --- | --- | --- |
+| `letters[1:4]` | `['b', 'c', 'd']` | Indices `1`, `2`, `3` (`4` is excluded). |
+| `letters[:3]` | `['a', 'b', 'c']` | Starts at `0`, stops before `3`. |
+| `letters[3:]` | `['d', 'e', 'f']` | Starts at `3`, runs to the end. |
+| `letters[-3:]` | `['d', 'e', 'f']` | Starts three from the end, runs to the end. |
+| `letters[:-2]` | `['a', 'b', 'c', 'd']` | Starts at `0`, stops before `-2` (`'e'`). |
+| `letters[-4:-1]` | `['c', 'd', 'e']` | Starts at `-4` (`'c'`), moves right, stops before `-1` (`'f'`). |
+| `letters[::2]` | `['a', 'c', 'e']` | Whole list, stepping by `2`. |
+| `letters[4:1:-1]` | `['e', 'd', 'c']` | Starts at `4`, steps backwards to `3` and `2`, stops before `1`. |
+| `letters[4:0:-1]` | `['e', 'd', 'c', 'b']` | Stops before `0`, so `'a'` is excluded. |
+| `letters[4::-1]` | `['e', 'd', 'c', 'b', 'a']` | Omitting `stop` with a negative step includes index `0`. |
+| `letters[1:4:-1]` | `[]` | Walking backwards from `1` can never reach `4`. |
+| `letters[::-1]` | `['f', 'e', 'd', 'c', 'b', 'a']` | Omitted bounds flip for `-1`: end down through index `0`. |
+| `letters[::-2]` | `['f', 'd', 'b']` | Every second item starting from the last element. |
 
 ### 6.2 Predict the mutation
 
 ```python
 a = [1, 2, 3]
 a.append(4)
-print(a) # [1, 2, 3, 4]
+print(a)        # [1, 2, 3, 4]
 ```
 
 ```python
 a = [1, 2, 3]
 b = a
 b.append(4)
-print(a) # [1, 2, 3, 4] <- surprising!
+print(a)        # [1, 2, 3, 4]
 ```
 
 ```python
 a = [1, 2, 3]
 b = a[:]
 b.append(4)
-print(a) # [1, 2, 3] <- unchanged
+print(a)        # [1, 2, 3]
 ```
 
-The middle one is the important one. `b = a` does not make a copy. It gives the same list a
-second name. Changing it through one name is visible through the other, because there is
-only one list.
+In the second snippet, `b = a` does not create a copy; both `a` and `b` refer to the exact same list, so modifying the list through `b` changes what `a` sees. In the third snippet, `a[:]` creates a brand-new list with the same elements, leaving `a` independent of `b`.
 
-In the third, `a[:]` makes a really new list with the same contents, so `b` and `a` are
-independent afterwards.
-
-Remember this rule: assigning a list does not copy it.
-
-This is different from numbers:
+Numbers behave differently because integers are immutable:
 
 ```python
 a = 5
 b = a
 b = 6
-print(a) # 5, unchanged
+print(a)        # 5
 ```
 
-Lists can be changed in place and numbers cannot. So `b = 6` just gives `b` a new
-value, and `a` stays 5.
+Assigning `b = 6` points `b` to a new integer without changing `a`. Lists are mutable, so `b.append(4)` modifies the shared list in place instead of creating a new one.
 
 ### 6.3 Spot the bug
 
@@ -77,67 +93,44 @@ names = names.append("Grace")
 print(len(names))
 ```
 
-The program fails on the third line with `AttributeError: 'NoneType' object has no
-attribute 'append'`. After the first `append()`, `names` became `None` (the value that
-means "nothing here"). `append()` gives back `None` and does its work by changing the
-list, so assigning the result back throws the list away. Then the next `append()` is
-asked of `None`, which cannot do it.
+This crashes on the third line with `AttributeError: 'NoneType' object has no attribute 'append'`. Because `append()` modifies the list in place and returns `None`, the line `names = names.append("Ada")` overwrites `names` with `None`. Calling `.append()` on `None` then fails.
 
-The fix.
+Remove the reassignments so `append()` simply mutates `names`:
 
 ```python
 names = []
 names.append("Ada")
 names.append("Grace")
-print(len(names)) # 2
+print(len(names))   # 2
 ```
 
-This is the exact opposite of unit 02, where `name = name.upper()`
-was the correct thing to write. Both are correct in their own place, and the way to tell
-is to check whether the method gives something back or changes the thing. If you are
-unsure, `print()` the result and see.
+This is the opposite of Unit 02, where `name = name.upper()` was necessary because strings are immutable and `upper()` returns a new string. Whenever you are unsure whether a method modifies an object in place or returns a new value, check by printing its return value.
 
-### 6.4 Finding the error
+### 6.4 Identify the error
 
 ```python
-names[2] # IndexError: list index out of range
-names.index("Alan") # ValueError, something about x not being in list
-names.remove("Alan") # ValueError, something about x not being in list
+names[2]               # IndexError: list index out of range
+names.index("Alan")    # ValueError: 'Alan' is not in list
+names.remove("Alan")   # ValueError: list.remove(x): x not in list
 ```
 
-(The exact wording of the `ValueError` messages changes between Python versions, so do
-not expect a character for character match. What matters is the error type and the
-meaning.)
+Exact `ValueError` wording can vary slightly across Python versions, so focus on the exception type and cause. `IndexError` means the requested index does not exist in the list, whereas `ValueError` means the call was valid but the requested value could not be found (just like `int("hello")` in Unit 02).
 
-These are two different error types, and the difference is the point.
-
-`IndexError` means the position does not exist. `ValueError` means the value is not in
-the list, even though the call itself was perfectly valid.
-
-This mirrors `int("hello")` from unit 02, which is also a `ValueError`, because the kind
-of thing was right and the content was wrong.
-
-The second and third lines both raise before `print()` gets a chance to run. Notice this,
-because `print(names.remove("Alan"))` looks like it should print something.
+Notice that in the second and third snippets, the exception is raised before `print()` even runs.
 
 ### 6.5 Sort or reverse
 
 ```python
 numbers = [5, 2, 9, 1, 7]
 numbers.reverse()
-print(numbers) # [7, 1, 9, 2, 5]
+print(numbers)      # [7, 1, 9, 2, 5]
 ```
 
-It is not sorted. `reverse()` flips the order and does nothing else.
+The list is not sorted. Here is how the three operations differ:
 
-- `reverse()` reverses the current order.
-- `sort(reverse=True)` sorts, then reverses, giving descending order.
-
-To see the difference, take a shuffled list, run both
-operations and compare the outputs. On `[5, 2, 9, 1, 7]`, `reverse()` gives `[7, 1, 9, 2,
-5]` and `sort(reverse=True)` gives `[9, 7, 5, 2, 1]`. Very different.
-
----
+- `numbers.reverse()` flips the existing order in place and returns `None`.
+- `numbers.sort(reverse=True)` sorts the list in descending order (`[9, 7, 5, 2, 1]`) in place and returns `None`.
+- `numbers[::-1]` returns a **new** list with the existing order reversed, leaving `numbers` untouched.
 
 ## Core
 
@@ -166,16 +159,7 @@ for item in sorted(shopping):
     print(f" - {item}")
 ```
 
-Two details to check.
-
-The `if item:` guard skips empty input, so pressing Enter by accident does not add a
-blank item. An empty string counts as `False` in an `if` (people say it is "falsy"), so
-the guard only lets real text through.
-
-And `sorted(shopping)` rather than `shopping.sort()`, because sorting the original would
-change the order the user entered them in, and the exercise prints both orders. Ask
-yourself which one you want and why. If you only needed the sorted
-version, `shopping.sort()` would be fine and would save a copy.
+The `if item:` check skips blank entries if the user accidentally presses Enter, because an empty string is falsy in Python. Using `sorted(shopping)` instead of `shopping.sort()` keeps the original entry order intact while displaying the alphabetical order.
 
 ### 6.7 Grades
 
@@ -192,97 +176,51 @@ if scores:
     print(f"Lowest: {min(scores):.1f}")
     print(f"Average: {sum(scores) / len(scores):.1f}")
 else:
-    print("No scores entered")
+    print("No scores entered.")
 ```
 
-The `if scores:` guard is the important part. Without it, a count of 0 gives a
-`ZeroDivisionError` on the average line, exactly like exercise 4.8.
+Checking `if scores:` guards against a `ZeroDivisionError` (and a `ValueError` from `max()` / `min()`) when the user enters `0`. An empty list evaluates to `False`, so `if scores:` is a clean shorthand for `if len(scores) > 0:`.
 
-`if scores:` works because an empty list counts as `False` in an `if` (it is "falsy"),
-just like an empty string. Both ways of writing the guard work, and this one is shorter
-than `if len(scores) > 0`.
-
-### 6.8 Remove the duplicates
+### 6.8 Remove duplicates
 
 ```python
 items = ["apple", "banana", "apple", "cherry", "banana", "apple"]
 
 unique = []
-
 for item in items:
     if item not in unique:
         unique.append(item)
 
-print(unique) # ['apple', 'banana', 'cherry']
+print(unique)       # ['apple', 'banana', 'cherry']
 ```
 
-The `not in` check against the growing list is the whole technique. Note that this is
-slow for large lists, since every item has to be checked against
-everything already collected. There is a much faster way using a dictionary, which is
-unit 08 material.
+Checking `if item not in unique:` ensures only the first occurrence of each element is kept, preserving the original order. For very large lists, scanning `unique` on every iteration gets slow; in Unit 08 you will see how dictionaries (and later sets) handle membership lookups much faster.
 
-The order is preserved because items are processed in order and only the first
-occurrence of each is kept. If you used `sorted()` you would lose the original order,
-which is why the exercise asked not to.
-
-### 6.9 Reverse without reverse
+### 6.9 Reverse without `reverse()` or slicing
 
 ```python
 items = ["a", "b", "c", "d", "e"]
 
 reversed_items = []
-
 for i in range(len(items) - 1, -1, -1):
     reversed_items.append(items[i])
 
-print(reversed_items) # ['e', 'd', 'c', 'b', 'a']
+print(reversed_items)   # ['e', 'd', 'c', 'b', 'a']
 ```
 
-The interesting part is `range(len(items) - 1, -1, -1)`.
+In `range(len(items) - 1, -1, -1)`:
 
-```
-len(items) - 1 start at the last valid position, 4
--1 stop before -1, so the last value is 0
--1 step backwards
-```
+- `len(items) - 1` starts at the last valid index (`4`).
+- `-1` is the exclusive stop value, so the loop stops after index `0`.
+- The final `-1` is the step, moving backwards by `1` each iteration.
 
-The two negative numbers do different jobs. The middle
-one is the stop value and the last one is the step. Print the
-range with `list()` before writing the loop to see what it gives.
+A common mistake is writing `range(len(items), 0, -1)`, which starts out of range (`IndexError`) and stops before reaching index `0`. In everyday Python, `items[::-1]` does the exact same job in a single expression.
 
-A common wrong answer is `range(len(items), 0, -1)`. It starts one position too far to
-the right, so the first `items[i]` is an `IndexError`. It also stops one too early, so
-it would never reach position 0. If you made this mistake, debugging it taught you more
-than getting it right the first time.
-
-Once it works, look at `items[::-1]`. Leaving the start and stop empty and using a step
-of `-1` gives a reversed copy, and this slicing version is what people usually write.
-
-### 6.10 Biggest, the hard way
+### 6.10 Largest value without `max()`
 
 ```python
 numbers = [4, 7, 2, 9, 4]
 
-biggest = numbers[0]
-
-for number in numbers:
-    if number > biggest:
-        biggest = number
-
-print(biggest) # 9
-```
-
-The starting value matters. Starting at `0` works
-for lists with positive numbers and fails for lists of all negative numbers, because 0
-is bigger than all of them and never gets replaced.
-
-Starting at `numbers[0]` fixes it, because the first element is a real value from
-the list and the comparisons after it will do the right thing.
-
-There is one special case. If the list is empty, `numbers[0]` is an `IndexError`. So the
-fully correct version is this.
-
-```python
 if numbers:
     biggest = numbers[0]
     for number in numbers:
@@ -290,11 +228,10 @@ if numbers:
             biggest = number
     print(biggest)
 else:
-    print("The list is empty")
+    print("The list is empty.")
 ```
 
-Test with `[-3, -7, -2]` on both versions. Seeing the `0` version print `0`
-for that list shows why the start value matters.
+If you started with `biggest = 0` and passed `[-3, -7, -2]`, none of the elements would be greater than `0`, so the loop would wrongly report `0` as the largest number. Initializing `biggest` to `numbers[0]` avoids that bug because the starting candidate is guaranteed to be a real value from the list. Wrapping it in `if numbers:` protects `numbers[0]` from raising an `IndexError` on an empty list.
 
 ### 6.11 Word lengths
 
@@ -308,19 +245,15 @@ for word in words:
 
 print(f"Lengths: {lengths}")
 
-longest = words[0]
-for word in words:
-    if len(word) > len(longest):
-        longest = word
-
-print(f"Longest word: {longest}")
+if words:
+    longest = words[0]
+    for word in words:
+        if len(word) > len(longest):
+            longest = word
+    print(f"Longest word: {longest}")
 ```
 
-This is the same "biggest so far" pattern as 6.10, comparing lengths instead of values.
-It is one pattern, not two.
-
-Note the `words[0]` initialisation for the same reason as 6.10. It makes ties work out
-in favour of whichever tied word comes first, which is fine.
+Finding the longest word is the exact same pattern as Exercise 6.10, except you compare `len(word)` instead of the values themselves. Using strict `>` means ties keep whichever word appeared first.
 
 ### 6.12 Filter and transform
 
@@ -332,16 +265,10 @@ for number in numbers:
     if number < 0:
         result.append(number ** 2)
 
-print(result) # [49, 16, 9]
+print(result)       # [49, 16, 9]
 ```
 
-Filter and transform in one loop. The square of a negative number is positive,
-so the output is all positive even though the input was all negative. If you expected
-negative numbers, remember that a square is never negative.
-
-If you ever write a negative number directly, use brackets: `(-7) ** 2` is `49`, but
-`-7 ** 2` is `-49`, because `**` has higher precedence than the minus sign. Here
-`number ** 2` is safe because `number` is a variable that holds the whole value.
+This combines filtering (`if number < 0:`) and transforming (`number ** 2`) inside a single loop. Squaring a negative number produces a positive result. (As a small syntax note, if you ever square a literal negative number directly, write `(-7) ** 2`; without parentheses, `-7 ** 2` evaluates as `-(7 ** 2)` = `-49`. With a variable like `number ** 2`, Python squares the whole value stored in `number`.)
 
 ### 6.13 Insert and delete
 
@@ -359,35 +286,21 @@ print(names)
 print(len(names))
 ```
 
-If you called `remove()` with a name that is not in the list, you got a `ValueError`.
-Hitting that error taught you how `remove()` behaves.
-
-Ask yourself what `names.remove("Ada")` does if there are two Adas in
-the list. It removes only the first one. This is a common
-source of bugs, and it is easy to check.
+Keep in mind that `remove()` deletes only the **first** matching occurrence if a value appears more than once in the list, and raises a `ValueError` if the value is not found at all.
 
 ### 6.14 Sort by length
 
 ```python
 words = ["apple", "banana", "cherry", "fig", "kiwi"]
 
-print(sorted(words)) # alphabetical
-print(sorted(words, key=len)) # shortest first
-print(sorted(words, key=len, reverse=True)) # longest first
+print(sorted(words))                         # alphabetical
+print(sorted(words, key=len))                # shortest first
+print(sorted(words, key=len, reverse=True))  # longest first
 ```
 
-`key=len` means "when deciding the order, use the length of each item rather than the
-item itself". Python calls `len()` on each word, sorts by those numbers, and gives you
-back the words.
+Passing `key=len` tells `sorted()` to call `len()` on each element and compare those lengths rather than comparing the strings alphabetically. The second line prints `['fig', 'kiwi', 'apple', 'banana', 'cherry']`.
 
-In your own words, it is a way of telling `sorted()` what to compare.
-
-The output of the second line is `['fig', 'kiwi', 'apple', 'banana', 'cherry']`. When
-two items tie, Python keeps their original order. Here `banana` and `cherry` both have
-length 6, and `banana` stays first. This is called a stable sort (a sort that keeps
-the original order of equal items).
-
----
+Notice that `"banana"` and `"cherry"` both have length `6`, and `"banana"` stays ahead of `"cherry"` because it came first in the original list. Python's sort is **stable**, meaning tied items keep their relative original order.
 
 ## Stretch
 
@@ -413,25 +326,9 @@ for pair in pairs:
     print(f"{pair[1]:<10} {pair[0]:>5.1f}")
 ```
 
-The trick is to store the score first in each pair, so that the normal sort puts them
-in score order. Python sorts lists of lists by comparing the first item of each, then
-the second if the first ties.
+Putting `scores[i]` first in each `[score, name]` pair makes `pairs.sort(reverse=True)` sort by score rather than alphabetically by name, because Python compares inner lists element by element from index `0`. In the f-string, `:<10` left-aligns the name in a 10-character column and `:>5.1f` right-aligns the score in a 5-character column with one decimal place.
 
-That is why the pair is `[score, name]` and not `[name, score]`. If you build it the
-other way round, it sorts alphabetically by name. That is a common first attempt.
-
-On the formatting, `{pair[1]:<10}` left-aligns the name in a width of 10, and
-`{pair[0]:>5.1f}` right-aligns the score in a width of 5 with one decimal. The `<` and
-`>` are the alignment markers. Without them, numbers align right and text aligns left by
-default, which often looks fine anyway. The exact spacing does not matter for the
-exercise.
-
-The awkwardness here is the point. Two parallel lists are a poor design,
-and keeping them in step by hand easily goes wrong. It would be easy to append a
-name without appending the matching score, and then the data is wrong. Unit 08 gives a
-much better answer.
-
-### 6.16 Second biggest
+### 6.16 Second largest
 
 ```python
 numbers = [5, 5, 3]
@@ -447,18 +344,10 @@ for number in numbers:
         if second is None or number > second:
             second = number
 
-print(second) # 3
+print(second)       # 3
 ```
 
-Here `second` starts as `None`, which means "nothing here yet" (see the glossary). The
-check `second is None` is how the code asks "have I found a second value yet?"
-
-The logic is that when you find a new biggest, the old biggest becomes the second
-biggest. The `elif number < biggest` is what excludes duplicates, which is why `[5, 5,
-3]` gives 3 rather than 5.
-
-This never sorts and never uses `max()`, so it follows the rules of the exercise.
-Trace `[5, 5, 3]` by hand and write down `biggest` and `second` after each step.
+Starting `second` at `None` lets the code distinguish between "no second distinct value found yet" and any actual number. Whenever a new `biggest` is found, the previous `biggest` becomes `second`. The `elif number < biggest:` branch ignores duplicates of the largest value, which is why `[5, 5, 3]` produces `3` instead of `5`.
 
 ### 6.17 Merge two sorted lists
 
@@ -486,31 +375,17 @@ while j < len(b):
     merged.append(b[j])
     j += 1
 
-print(merged)
+print(merged)       # [1, 2, 3, 4, 7, 8, 10, 11]
 ```
 
-Output is `[1, 2, 3, 4, 7, 8, 10, 11]`.
+Because both inputs are already sorted, the smallest remaining item overall must be either `a[i]` or `b[j]`. Once one list runs out, the two cleanup loops copy whatever remains in the other list in order.
 
-Because both lists are already sorted, the smallest remaining item in
-each list is always at its current index. So comparing `a[i]` with `b[j]` tells you
-which one is the next smallest overall.
+### 6.18 Run-length encoding
 
-The two loops at the end are the part people forget. When one list runs out, the other
-still has items, and they are already in order, so they can just be appended.
-
-This is the merge step of merge sort, one of the standard sorting
-algorithms. It is also used to sort very large amounts of data.
-
-Trace it with the small lists by hand, writing out `i` and `j` at each step.
-After four or five steps, the pattern becomes clear.
-
-### 6.18 Run length encoding
-
-Encoding.
+Encoding:
 
 ```python
 text = "aaabbc"
-
 encoded = ""
 
 if text:
@@ -527,20 +402,15 @@ if text:
 
     encoded += current + str(count)
 
-print(encoded) # a3b2c1
+print(encoded)      # a3b2c1
 ```
 
-The awkward part is writing out the last run after the loop. The last run never gets
-written inside the loop, because there is no next character to trigger the `else`. That
-"and then handle the last one" shape is very common in string and list processing.
+Because a run is only written out when a *different* character arrives, the final run has to be appended after the loop ends. The `if text:` guard prevents an `IndexError` on an empty string.
 
-The `if text:` guard handles the empty string, which would otherwise crash on `text[0]`.
-
-Decoding.
+Decoding:
 
 ```python
 encoded = "a3b2c1"
-
 decoded = ""
 
 for i in range(0, len(encoded), 2):
@@ -548,15 +418,24 @@ for i in range(0, len(encoded), 2):
     count = int(encoded[i + 1])
     decoded += character * count
 
-print(decoded) # aaabbc
+print(decoded)      # aaabbc
 ```
 
-`range(0, len(encoded), 2)` gives 0, 2, 4, taking every other position. Then `i + 1` is
-the character just after, which holds the count.
+`range(0, len(encoded), 2)` steps through indices `0`, `2`, `4`, reading each character at `i` and its single-digit count at `i + 1`, then using string repetition (`character * count`). Note that this simple decoder assumes single-digit counts; supporting multi-digit counts like `"a12b3"` is a good extra challenge.
 
-Note that this only works if counts are single digits. `a12` would break it, since the
-`1` and the `2` would be read as separate characters. Handling multi-digit counts needs
-a bit more care, and you can try it as an extra challenge.
+### 6.19 Slice expressions
 
-Also note `character * count`, which is string repetition
-from unit 01, and it is exactly the tool for this.
+```python
+data = [10, 20, 30, 40, 50, 60, 70, 80]
+
+print(data[2:6])       # [30, 40, 50, 60]
+print(data[1:-1])      # [20, 30, 40, 50, 60, 70]
+print(data[:-4:-1])    # [80, 70, 60]   (or data[-1:-4:-1] or data[7:4:-1])
+print(data[::-3])      # [80, 50, 20]
+print(data[3::-1])     # [40, 30, 20, 10]
+```
+
+Look closely at #3 and #5:
+
+- For #3, `data[-1:-4:-1]` (or `data[:-4:-1]`) starts at the last element (`80`, index `-1`), steps backwards through `-2` (`70`) and `-3` (`60`), and stops before `-4` (`50`).
+- For #5, `data[3::-1]` starts at index `3` (`40`) and omits `stop` so that index `0` (`10`) is included. Writing `data[3:0:-1]` would stop before index `0` and leave `10` out.

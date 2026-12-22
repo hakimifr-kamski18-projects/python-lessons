@@ -1,15 +1,12 @@
 # Python from Zero
 
-A beginner course in Python, for people who have never written a line of code.
+A self-paced beginner course in Python for people who have never written code before.
 
-It is an [Astro](https://astro.build) and [Starlight](https://starlight.astro.build)
-site. The student-facing pages are published. The teacher-facing pages are built too,
-but hidden from the navigation and from search, so the only way to reach them is to
-type the URL.
+It is built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build). Every unit has three pages for the learner: a Lesson that explains the concepts, an Exercises page to practice them, and a Solutions page that walks through the answers and explains why they work.
 
-## Running it
+## Running locally
 
-Uses [bun](https://bun.sh), pinned to the version in the deploy workflow.
+The project uses [bun](https://bun.sh), pinned to the version in the deploy workflow.
 
 ```sh
 bun install
@@ -18,180 +15,49 @@ bun run dev        # http://localhost:4321
 
 ```sh
 bun run build      # writes the static site to dist/
-bun run preview    # serves dist/ so you can check the real output
+bun run preview    # serves dist/ so you can inspect the production build
 ```
 
-Bun runs Astro itself, so Node is not needed. If `bun` is not found, it is installed at
-`~/.bun/bin`, which `.bashrc` adds to `PATH`. The raw release archive only contains the
-`bun` binary, so `bunx` has to be symlinked to it by hand.
+Bun runs Astro directly, so Node is not required.
 
-Deployment is automatic. `.github/workflows/deploy.yml` builds and publishes to GitHub
-Pages on every push to `main`, using `bun install --frozen-lockfile` so CI fails loudly
-if `bun.lock` and `package.json` ever disagree. `configure-pages` works out the site URL
-and base path, so there is nothing to fill in for the repository name. Enable it once
-under **Settings → Pages → Source → GitHub Actions**.
+Deployment happens automatically via `.github/workflows/deploy.yml`, which builds and publishes to GitHub Pages on every push to `main` using `bun install --frozen-lockfile`. `configure-pages` sets the site URL and base path automatically. To enable it for a repository, turn on **Settings -> Pages -> Source -> GitHub Actions**.
 
-## Two audiences
+## Project layout
 
-The `exercises.md` and `solutions.md` files are the student's. Exercises are meant to
-be worked through, and the solutions are written to be read afterwards, explaining why
-each answer is right rather than just what it is. Nothing on those pages addresses you
-in the third person.
-
-The `lesson.md` files and everything in `instructor/` are yours. They contain pacing
-advice, the mistakes to watch for, and notes on how to react to a wrong answer. They
-are published at URLs nobody will stumble onto, and they are excluded from the search
-index, from the previous/next links, and from search engines.
-
-**Bookmark `/teacher/`.** It is one page listing every teacher page, built from the
-content collection so it cannot go stale. Nothing links to it, so it is only reachable
-by typing the address. The pages it lists are also directly reachable:
-
-```
-/teacher/                            the index of everything below
-/00-setup/lesson/                    the lesson for unit 00
-/01-values-and-variables/lesson/     and so on for each unit
-/instructor/teaching-guide/          how to teach this
-/instructor/common-mistakes/         the classics, and what to ask instead of fixing them
-/instructor/debugging-with-beginners/  how to teach error reading
-```
-
-The one thing still worth holding back is the "Goal for the session" paragraph at the
-top of each lesson. Ask your student what they think the point of a session is before
-telling them.
-
-## Where everything lives
-
-```
+```text
 python-course/
   astro.config.mjs                    site title, sidebar, deploy paths
   src/content/docs/
-    index.mdx                         the home page
-    00-setup/                         one folder per unit, in teaching order
-      lesson.md                       for you          (hidden URL)
-      exercises.md                    for the student
-      solutions.md                    for the student
+    index.mdx                         home page
+    00-setup/                         one folder per unit, in learning order
+      lesson.md                       concepts and examples
+      exercises.md                    practice problems
+      solutions.md                    worked answers and explanations
     ...
-    12-inheritance/                   the last unit
-    cheat-sheets/                     printable references, for the student
-    instructor/                       how to teach this, for you (hidden URLs)
-  public/code/00-setup/*.py           the runnable example files, one folder per unit
+    12-inheritance/                   final unit
+    cheat-sheets/                     quick reference, glossary, error guide
+  public/code/00-setup/*.py           runnable Python example files, one folder per unit
   .github/workflows/deploy.yml        builds and deploys to GitHub Pages
 ```
 
-The sidebar is generated by reading the unit folders, so a new unit appears without
-editing the config. Its display name comes from the title in that unit's `lesson.md`,
-with a short override in `astro.config.mjs` for the ones that would wrap.
+The sidebar is generated automatically from the unit folders in `src/content/docs/`. Each unit's display name comes from `SHORT_NAMES` in `astro.config.mjs` (falling back to the `title` in `lesson.md`), and each unit's three pages are ordered via `sidebar.order` (`1` for Lesson, `2` for Exercises, `3` for Solutions).
 
-Every page needs `title` in its frontmatter, and that title is rendered as the page
-heading, so the markdown itself should not start with a `#` heading.
+Every markdown page needs a `title` in its frontmatter. Starlight renders that title as the page heading, so the body should not start with a top-level `#` heading.
 
 ## The units
 
-| Unit | Title | What it lands | Prereq |
+| Unit | Title | What you learn | Prereq |
 | --- | --- | --- | --- |
-| 00 | Setup | They can run a .py file and see output | none |
-| 01 | Values and variables | Storing things, printing them, doing maths | 00 |
-| 02 | Text and input | Asking the user something and using the answer | 01 |
-| 03 | Decisions | Code that chooses between paths | 02 |
-| 04 | Repetition | Loops, the accumulator pattern, break and continue | 03 |
-| 05 | Exceptions | Reading an exception, try/except, the validation loop, raise | 04 |
-| 06 | Lists | Holding many values, iterating, sorting | 05 |
-| 07 | Functions | Naming a block of work and reusing it | 06 |
-| 08 | Dicts and tuples | Grouping related data, counting things | 07 |
-| 09 | Files and errors | Saving to disk, the errors that come with files | 08 |
-| 10 | Modules and beyond | Using the standard library and their own modules | 09 |
-| 11 | Classes | Their own types, with attributes and methods | 10 |
-| 12 | Inheritance | Child classes, overriding, super(), where to go next | 11 |
-
-Each unit is roughly one to two sessions of 60 to 90 minutes. Do not treat the unit
-boundaries as day boundaries. A unit is done when they can do the core exercises without
-help, not when you have finished talking.
-
-## How to run a session
-
-The shape that works, in order.
-
-1. **Warm-up (5 to 10 minutes).** Open one of last session's exercises and have
-   them explain what it does line by line, out loud. Not what it is supposed to
-   do. What each line actually does.
-2. **Motivate the unit (2 minutes).** Show the finished thing. A loop that prints
-   a countdown, a function that converts temperatures. Something small that runs.
-   They should want the output before they know how to make it.
-3. **Teach one concept, then have them type it.** Never teach three concepts and
-   then hand over the keyboard. Explain one thing, then they type it themselves
-   and run it. Their typing, not yours, not copy paste.
-4. **Break it on purpose.** Ask them to predict what happens if you remove the
-   colon, or pass a string to `range()`. Predicting the error before seeing it is
-   the single highest value activity in this whole curriculum.
-5. **Exercises.** Warm-ups first, together. Core exercises on their own while you
-   watch and stay quiet unless they ask. Stretch only if the core went fast.
-6. **Close the loop (5 minutes).** Ask them to say, in their own words, what they
-   learned, and to name one thing that still feels fuzzy. Write the fuzzy thing
-   down and open the next session with it.
-
-## Things that matter more than coverage
-
-**Typing beats reading.** Copy-pasting code teaches almost nothing. Hands on the
-keyboard is where syntax becomes memory. This slows early sessions down a lot and you
-should let it.
-
-**Errors are content.** Students who read tracebacks calmly will keep going alone after
-the course ends. Students who fear them will stop. Spend real time on
-`src/content/docs/instructor/debugging-with-beginners.md`, and reward correct
-error-reading out loud when it happens.
-
-**Being stuck is normal and boring, not dramatic.** Normalise it. "Everyone spends most
-of their time confused, that is what programming is" is a true sentence that removes a
-lot of anxiety.
-
-**Never leave a stretch exercise unexplained.** If they solve it, that is great. If they
-do not, walk through it at the start of the next session anyway. An unexplained hard
-problem teaches them that some code is magic.
-
-**Do not chase completeness.** Classes are taught in units 11 and 12, because they are
-the next thing a student meets in other people's code. This curriculum still deliberately
-leaves out comprehensions, decorators, generators, async and everything else that makes
-Python feel intimidating. A student who is comfortable with functions, lists,
-dictionaries and simple classes can learn the rest on their own, and will, if the
-thirteen units did not scare them off.
-
-## What to read before your first session
-
-1. `src/content/docs/instructor/teaching-guide.md` — the philosophy behind the session
-   shape above.
-2. `src/content/docs/instructor/common-mistakes.md` — so you recognise the classics on
-   sight.
-3. `src/content/docs/instructor/debugging-with-beginners.md` — how to teach error
-   reading.
-4. `src/content/docs/00-setup/lesson.md` — environment setup, and it has the most
-   dependencies on what laptop they turned up with.
-
-## A note about the tone of the lesson files
-
-The lesson files are written so you can read them straight off the screen to your
-student if you want, or paraphrase. They explain the why before the syntax whenever the
-why is short. Where they say "ask them" or "wait", that is an actual instruction to you,
-not decoration.
-
-## If your student is not a native English speaker
-
-This course was written for one, so the vocabulary work is already done. What that means
-in practice.
-
-Technical words are kept, because your student will need them to read documentation in
-English later. But each one is glossed in brackets in a few plain words the first time
-it appears, so `accumulator` arrives as "accumulator (a variable you add to on every
-pass)". The glosses use the same wording everywhere in the course, on purpose, so the
-student builds one map from one English word to one idea.
-
-Words that are hard but not technical have been replaced with the everyday word. The
-lessons say "glue together" and never "concatenate", "go through the items" rather than
-"iterate", "on purpose" rather than "deliberately". The exceptions are noted in the
-glossary, and Python's own error messages are one of them, since a `TypeError` really
-does say "concatenate" and the student needs to recognise it.
-
-`src/content/docs/cheat-sheets/glossary.md` is the source of truth for the glosses. Read
-it yourself before the first session, and add to it as you go. There is more on teaching
-across a language barrier at the end of the teaching guide, including the one rule that
-matters most, which is to use one word for one idea and never a synonym.
+| 00 | Setup | Running a `.py` file, using the console, and reading errors | none |
+| 01 | Values and variables | Storing values, basic arithmetic, types, and f-strings | 00 |
+| 02 | Text and input | Strings, indexing, slicing, string methods, and `input()` | 01 |
+| 03 | Making decisions | Comparisons, boolean logic, and `if` / `elif` / `else` | 02 |
+| 04 | Repetition | `for` and `while` loops, iteration, accumulators, `break` and `continue` | 03 |
+| 05 | Exceptions | Reading exceptions, `try` / `except`, validation loops, and `raise` | 04 |
+| 06 | Lists | Ordered collections, slicing, mutability, list methods, and iteration | 05 |
+| 07 | Functions | Defining reusable functions, parameters, return values, and scope | 06 |
+| 08 | Dictionaries and tuples | Key-value lookup, counting patterns, tuples, and unpacking | 07 |
+| 09 | Files and errors | Reading and writing files safely, handling file errors | 08 |
+| 10 | Modules | Using the standard library, JSON, and splitting code across files | 09 |
+| 11 | Classes | Defining your own types with attributes and methods | 10 |
+| 12 | Inheritance | Child classes, overriding methods, `super()`, and where to go next | 11 |

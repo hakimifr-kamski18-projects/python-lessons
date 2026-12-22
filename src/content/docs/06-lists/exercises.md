@@ -1,60 +1,23 @@
 ---
-title: Unit 06 exercises
+title: Unit 06 Exercises
 sidebar:
   label: Exercises
----
-Trace and predict before running. When something surprises you, print the list after
-every step until you find where your idea of how it works went wrong.
-
+  order: 2
 ---
 
-## Before you start
-
-Four things that the exercises use.
-
-**Slicing a list.** A slice (a piece cut out) of a list is also a list. The start
-position is included and the end position is not.
-
-```python
-names = ["Ada", "Grace", "Alan", "Edsger"]
-print(names[1:3])   # ['Grace', 'Alan']
-print(names[:])     # a copy of the whole list
-```
-
-**Changing an item by position.** Lists are mutable (can be changed), so you can put a
-new value in a position. A string cannot do this.
-
-```python
-names[0] = "Katherine"
-print(names)        # ['Katherine', 'Grace', 'Alan', 'Edsger']
-```
-
-**Two ways to put a list in reverse order.** `items.reverse()` flips the current order
-and does nothing else, so it does not sort. `items.sort(reverse=True)` sorts the list
-from biggest to smallest. Both change the list itself. `items.pop(0)` removes the item
-at position 0 and gives it back.
-
-**A list inside a list.** The items of a list can be lists. Use two pairs of square
-brackets to reach inside. When you sort a list of lists, Python compares the first items
-first, and looks at the second items only if the first ones are equal.
-
-```python
-pairs = [[95, "Grace"], [88, "Ada"]]
-print(pairs[0])      # [95, 'Grace']
-print(pairs[0][1])   # Grace
-```
-
----
+Trace and predict the output of each snippet before running it. Whenever a list behaves differently from what you expected, print it after each step to see where your mental model diverged. Refer back to the [Unit 06 Lesson](/06-lists/lesson/) whenever you need a refresher.
 
 ## Warm-ups
 
 ### 6.1 Predict the output
 
+Part A — Indexing and built-in operations:
+
 ```python
 numbers = [10, 20, 30, 40, 50]
 ```
 
-Write down what each gives.
+Predict what each expression evaluates to:
 
 - `numbers[0]`
 - `numbers[-1]`
@@ -64,9 +27,31 @@ Write down what each gives.
 - `20 in numbers`
 - `sum(numbers)`
 
+Part B — Slicing, negative indices, and negative steps:
+
+```python
+letters = ["a", "b", "c", "d", "e", "f"]
+```
+
+Predict what each slice produces before running it:
+
+- `letters[1:4]`
+- `letters[:3]`
+- `letters[3:]`
+- `letters[-3:]`
+- `letters[:-2]`
+- `letters[-4:-1]`
+- `letters[::2]`
+- `letters[4:1:-1]`
+- `letters[4:0:-1]`
+- `letters[4::-1]`
+- `letters[1:4:-1]`
+- `letters[::-1]`
+- `letters[::-2]`
+
 ### 6.2 Predict the mutation
 
-Predict what each of these prints, then check.
+Predict what each of these three snippets prints, then run them to verify.
 
 ```python
 a = [1, 2, 3]
@@ -88,7 +73,7 @@ b.append(4)
 print(a)
 ```
 
-The three together are the point of this exercise. Write down the difference in one sentence.
+In one sentence, explain why the second and third snippets behave differently.
 
 ### 6.3 Spot the bug
 
@@ -99,11 +84,11 @@ names = names.append("Grace")
 print(len(names))
 ```
 
-This program fails with an error. Find out why it fails and fix it.
+This program crashes with an error. Explain why it fails and fix it.
 
-### 6.4 Finding the error
+### 6.4 Identify the error
 
-Each of these fails. Write down which error type it gives and why.
+Each of these snippets raises an exception. Predict which exception type each one raises and why.
 
 ```python
 names = ["Ada", "Grace"]
@@ -128,176 +113,152 @@ numbers.reverse()
 print(numbers)
 ```
 
-What does this print? Is it sorted? Explain the difference between `reverse()` and
-`sort(reverse=True)`.
-
----
+What does this print, and is the resulting list sorted? Explain the difference between `reverse()`, `sort(reverse=True)`, and `numbers[::-1]`.
 
 ## Core
 
 ### 6.6 Shopping list
 
-Ask the user to enter shopping items one at a time until they type `done`. Then print
-the list, the number of items, and the items in alphabetical order. (`sorted()` puts
-capital letters before small letters, so use small letters only when you test.)
+Ask the user to enter shopping items one at a time until they type `done`. Then print the list in the order entered, the total number of items, and the items in alphabetical order. Use lowercase words when testing, because `sorted()` orders uppercase letters before lowercase ones.
 
-You will need `while True` with `break` from unit 04.
+You will need a `while True` loop with `break` from Unit 04.
 
 ### 6.7 Grades
 
-Ask how many students there are, then ask for each student's score. Store them in a
-list. Then print the highest, the lowest, and the average.
+Ask how many students there are, then ask for each student's score and store all the scores in a list. Print the highest score, the lowest score, and the average.
 
-You may use `max()` and `min()` this time. Then, as a second version, work out the highest
-without using `max()`, with a loop. Exercise 6.10 asks for the second one properly.
+Use `max()` and `min()` for this version. (Exercise 6.10 asks you to find the highest value manually with a loop.)
 
-### 6.8 Remove the duplicates
+### 6.8 Remove duplicates
 
-Given a list with repeated items, build a new list containing each item only once.
+Given a list with repeated items, build a new list containing each unique item in the order it first appeared:
 
 ```python
 items = ["apple", "banana", "apple", "cherry", "banana", "apple"]
 ```
 
-The answer should be `["apple", "banana", "cherry"]`.
+Your result should be `["apple", "banana", "cherry"]`.
 
-Do it with a loop. For each item, check whether it is already in your new list before
-appending it. The order should be the order of first appearance, so do not just use
-`sorted()`.
+Use a loop that checks whether each item is already in your new list before appending it. Do not use `sorted()`, since that would lose the original order.
 
-### 6.9 Reverse without reverse
+### 6.9 Reverse without `reverse()` or slicing
 
-Take a list and produce a reversed copy, without using `reverse()`, `reversed()` or slicing.
-Use a loop that goes backwards through the positions.
+Take a list and build a reversed copy without using `reverse()`, `reversed()`, or slicing (`[::-1]`). Instead, iterate backwards through the indices using `range()` with a negative step (from Unit 04).
 
-Hint: `range()` with a negative step, from unit 04.
+### 6.10 Largest value without `max()`
 
-### 6.10 Biggest, the hard way
+Find the largest number in a list using a loop, without calling `max()`.
 
-Write the biggest-of-a-list logic with a loop, without `max()`. Then answer this question.
-If you started the "biggest so far" variable at `0`, what happens when the whole list is
-negative?
-
-Make your program work for a list of nothing but negative numbers.
+After you get it working, think about this edge case: if you initialized your `biggest` variable to `0`, what would happen if every number in the list were negative (such as `[-3, -7, -2]`)? Make sure your solution handles lists of negative numbers properly.
 
 ### 6.11 Word lengths
 
-Ask for a sentence. Build a list of the lengths of each word, then print the sentence,
-the list of lengths, and the longest word.
+Ask the user for a sentence. Build a list containing the length of each word, then print the list of lengths and the longest word.
 
-Example for `the quick brown fox`.
+Example for `the quick brown fox`:
 
-```
+```text
 Lengths: [3, 5, 5, 3]
 Longest word: quick
 ```
 
-If there is a tie, printing either of the tied words is fine.
+If two words tie for longest, printing either one is fine.
 
 ### 6.12 Filter and transform
 
-Start with this list.
+Start with this list:
 
 ```python
 numbers = [4, -7, 2, 9, -4, 1, 8, -3]
 ```
 
-Build a new list containing the squares of only the negative numbers.
-
-The answer should be `[49, 16, 9]`.
+Build a new list containing the squares of only the negative numbers. Your result should be `[49, 16, 9]`.
 
 ### 6.13 Insert and delete
 
-Start with a list of five names. Then, in order.
+Start with a list of five names, then perform these steps in order:
 
-- Add a name to the end
-- Add a name at the front
-- Remove a name by value
-- Remove the last name and print which one it was (`pop()` gives it back)
-- Print the final list and its length
+- Add a name to the end.
+- Insert a name at the front.
+- Remove a name by value.
+- Remove the last name with `pop()` and print which name was removed.
+- Print the final list and its length.
 
 ### 6.14 Sort by length
 
-Take a list of words that is already in alphabetical order and print them sorted by
-length, shortest first. Use `sorted()` with the `key` argument.
-
-You have not been taught this, so here is the shape.
+Take a list of words that is already in alphabetical order and print them sorted by length, shortest first, using `sorted()` with its `key` argument:
 
 ```python
 sorted(words, key=len)
 ```
 
-Work out what that does from the result, then explain it in your own words.
-
----
+Run it, observe the output, and explain in your own words what `key=len` is telling `sorted()` to do.
 
 ## Stretch
 
 ### 6.15 Report card
 
-Ask for student names and scores, storing the names in one list and the scores in
-another, so that `names[i]` and `scores[i]` belong to the same person. Then print a
-report, one line per student, sorted by score from highest to lowest.
+Ask for student names and scores, storing the names in one list and the scores in another so that `names[i]` and `scores[i]` belong to the same student. Then print a report with one line per student, sorted by score from highest to lowest.
 
-Example. The exact spacing does not matter.
+Example (exact spacing does not matter):
 
-```
+```text
 Grace 95.0
 Ada 88.0
 Alan 72.0
 ```
 
-The sorting is the hard part, because sorting one list leaves the other one behind.
-Think about how to keep them together. One way is to build a list of lists, where each
-inner list holds a score and a name.
+Sorting one list on its own would break the alignment with the other list. One way to keep each name attached to its score is to build a list of `[score, name]` pairs, since Python sorts lists of lists by comparing the first element of each inner list first.
 
-Notice how awkward this is. Two parallel lists (two lists whose positions belong
-together) are hard to keep in step, and unit 08 shows a better way.
+Notice how awkward it is to keep two parallel lists synchronized by index. Unit 08 introduces dictionaries, which provide a much cleaner solution.
 
-### 6.16 Second biggest
+### 6.16 Second largest
 
-Find the second largest value in a list, without sorting it and without `max()`.
+Find the second largest value in a list without sorting it and without using `max()`.
 
-Careful with duplicates. In `[5, 5, 3]` the second largest is `3`, not `5`.
+Watch out for duplicates: in `[5, 5, 3]`, the second largest value is `3`, not `5`.
 
 ### 6.17 Merge two sorted lists
 
-Given two lists that are already sorted, build a single sorted list containing all their
-items, going through each list only once (the loop that copies the leftover items at the end is
-allowed), without using `sort()` or `sorted()`.
+Given two lists that are already sorted, build a single sorted list containing all their elements without using `sort()` or `sorted()`. Walk through each list once (using a separate loop at the end to copy any leftover elements is expected):
 
 ```python
 a = [1, 4, 7, 10]
 b = [2, 3, 8, 11]
 ```
 
-The answer is `[1, 2, 3, 4, 7, 8, 10, 11]`.
+The result should be `[1, 2, 3, 4, 7, 8, 10, 11]`.
 
-The idea is to keep an index into each list, compare the two current items, take the
-smaller one, and move that index forward. This is the merge step of merge sort, one of
-the standard ways to sort.
+Keep an index into each list, compare the two current items, append the smaller one, and advance that index. This is the merge step of merge sort, one of the classic sorting algorithms.
 
-### 6.18 Run length encoding
+### 6.18 Run-length encoding
 
-Given a string, compress it by replacing runs of the same character with the character
-and a count.
+Given a string, compress it by replacing each consecutive run of the same character with the character followed by its count:
 
-```
-"aaabbc" becomes "a3b2c1"
+```text
+"aaabbc" -> "a3b2c1"
 ```
 
-Then, for the harder half, do the reverse. Given `"a3b2c1"`, produce `"aaabbc"`.
+Then write the reverse operation: given `"a3b2c1"`, reconstruct `"aaabbc"`. For decoding, you need to process two characters at a time, which you can do with `range(0, len(text), 2)`.
 
-The second direction needs you to take two characters at a time, which you can do with a
-loop and an index, or with `range(0, len(text), 2)` from unit 04.
+### 6.19 Slice expressions
 
----
+Given `data = [10, 20, 30, 40, 50, 60, 70, 80]`, write a single slice expression for each of the following without modifying `data`:
+
+1. The middle four items (`[30, 40, 50, 60]`).
+2. Everything except the first and last items (`[20, 30, 40, 50, 60, 70]`).
+3. The last three items in reverse order (`[80, 70, 60]`).
+4. Every third item starting from the end (`[80, 50, 20]`).
+5. The first half of the list reversed (`[40, 30, 20, 10]`).
 
 ## Check yourself
 
-Try to do these without notes.
+Try to do these without looking at your notes:
 
-- Make a list, add to it, remove from it, and get items out by position.
-- Loop over a list and build a new list from it.
-- Explain why `b = a` does not copy a list, and how to copy one properly.
-- Explain why `names = names.append("Ada")` breaks.
+- Create a list, add and remove elements, and access items by positive and negative index.
+- Slice a list with `start`, `stop`, and `step`, including negative indices and reversing with `[::-1]`.
+- Iterate over a list to filter or transform it into a new list.
+- Explain why `b = a` does not copy a list and how to make a real copy.
+- Explain why `names = names.append("Ada")` causes an error.
+
+When you are ready to check your work, head to the [Unit 06 Solutions](/06-lists/solutions/).

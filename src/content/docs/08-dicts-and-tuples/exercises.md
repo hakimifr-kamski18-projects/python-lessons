@@ -1,58 +1,11 @@
 ---
-title: Unit 08 exercises
+title: Unit 08 Exercises
 sidebar:
   label: Exercises
----
-Remember the question for every one of these. Would a list, a dictionary (a collection
-you look things up in by name), or a tuple (like a list that cannot be changed) be the
-right shape for this data?
-
+  order: 2
 ---
 
-## Before you start
-
-Four ideas that the exercises use. Try each small example yourself.
-
-Looping over pairs. When a list holds pairs, you can give each half its own variable in
-the `for` line. Python splits (unpacks) each pair for you.
-
-```python
-pairs = [("Ada", 88), ("Grace", 95)]
-for name, score in pairs:
-    print(name, score)
-```
-
-A dictionary has the same loop through `.items()`, which gives you one pair per key.
-Looping over a dictionary directly gives only the keys. `sorted(some_dict)` gives the
-keys in order.
-
-Grouping. Sometimes each value is a list, for example all the words that start with the
-same letter. The first time you see a key, you must put an empty list under it. After
-that you can use `.append()`.
-
-```python
-groups = {}
-for word in ["apple", "avocado", "banana"]:
-    first = word[0]
-    if first not in groups:
-        groups[first] = []
-    groups[first].append(word)
-print(groups)   # {'a': ['apple', 'avocado'], 'b': ['banana']}
-```
-
-Sorting pairs. Python compares two lists item by item. It looks at the first items. It
-looks at the second items only when the first items are equal. So `[88, "Ada"]` comes
-before `[95, "Grace"]`, because 88 is less than 95.
-
-```python
-pairs = [[95, "Grace"], [88, "Ada"], [72, "Alan"]]
-pairs.sort()
-print(pairs)   # [[72, 'Alan'], [88, 'Ada'], [95, 'Grace']]
-```
-
-Choosing the shape. Use a list for many things of the same kind, where you add and remove
-items. Use a dictionary when you look things up by a name. Use a tuple for a small fixed
-group that belongs together, such as `(3, 4)` or a name with a score.
+Predict the output of each snippet before you run it, and check back with the [Lesson](/08-dicts-and-tuples/lesson/) whenever you need a refresher. For every coding exercise, pause first to decide whether a list, a dictionary, or a tuple is the right structure for the data.
 
 ---
 
@@ -64,7 +17,7 @@ group that belongs together, such as `(3, 4)` or a name with a score.
 person = {"name": "Ada", "age": 36, "city": "London"}
 ```
 
-Write down what each gives.
+Write down what each expression evaluates to:
 
 - `person["name"]`
 - `len(person)`
@@ -95,7 +48,7 @@ What does this print, and what does `pairs[0]` look like on its own?
 
 ### 8.4 Find the bug
 
-This is meant to add up all the scores in a dictionary. It crashes.
+This code is supposed to add up all the scores in the dictionary, but it crashes.
 
 ```python
 scores = {"Ada": 88, "Grace": 95}
@@ -107,7 +60,7 @@ for score in scores:
 print(total)
 ```
 
-Explain what went wrong, then fix it two different ways.
+Explain what went wrong, then fix it in two different ways.
 
 ### 8.5 Find the bug, part two
 
@@ -117,24 +70,21 @@ student = student["age"] = 36
 print(student)
 ```
 
+Explain why this fails and write the corrected version.
+
 ---
 
 ## Core
 
 ### 8.6 Phone book
 
-Store a few names and phone numbers in a dictionary. Ask the user for a name and print
-the number, or a message saying it is not there.
+Store a few names and phone numbers in a dictionary. Ask the user for a name and print the corresponding number, or a message saying no entry was found.
 
-Then wrap the lookup in a `while True` loop so they can look up several numbers until
-they type `quit`.
+Then wrap the lookup in a `while True` loop so the user can look up multiple numbers until they type `quit`.
 
 ### 8.7 Word count
 
-Ask for a sentence. Count how many times each word appears. Print the results one per
-line.
-
-So `the cat and the dog` gives this.
+Ask the user for a sentence, count how many times each word appears, and print the results one per line. For example, `the cat and the dog` should produce:
 
 ```
 the 2
@@ -147,57 +97,47 @@ Lowercase the input first so that `The` and `the` count as the same word.
 
 ### 8.8 Two lists into a dictionary
 
-Given these two lists, build a dictionary that pairs them up.
+Given these two lists, build a dictionary that pairs each name with its score.
 
 ```python
 names = ["Ada", "Grace", "Alan"]
 scores = [88, 95, 72]
 ```
 
-The answer should be `{"Ada": 88, "Grace": 95, "Alan": 72}`.
+The result should be `{"Ada": 88, "Grace": 95, "Alan": 72}`. You can use an index loop (`for i in range(len(names)):`) from Unit 06 to step through both lists together.
 
-You will need the loop with an index from unit 06, `for i in range(len(names))`.
-
-Then look back at exercise 6.15, where you kept two parallel lists in step. What should
-you have used instead?
+Then look back at exercise 6.15, where you kept two parallel lists in step. What data structure should you have used instead?
 
 ### 8.9 Inventory
 
-Start with this dictionary.
+Start with this dictionary:
 
 ```python
 inventory = {"apples": 5, "bananas": 3, "cherries": 12}
 ```
 
-Then do these things, printing the inventory after each step.
+Perform each of the following steps, printing the dictionary after each change:
 
-- Add 4 to the apples
-- Sell all the bananas, so remove the key entirely
-- Add a new item, `"dates"` with 7
-- Print the total number of items across all the fruit, not the number of kinds
-
-For that last one, you need a loop over `.values()` (in a dictionary, the value is what
-you get back when you look up a key) and an accumulator from unit 04.
+- Add `4` to the apples.
+- Sell all the bananas by removing the `"bananas"` key completely.
+- Add a new entry `"dates"` with a quantity of `7`.
+- Print the total number of pieces of fruit across the whole inventory (not the number of fruit types), using a loop over `.values()` and an accumulator from Unit 04.
 
 ### 8.10 Letter frequency
 
-Ask for some text. Count how many times each letter appears, ignoring uppercase and
-ignoring spaces.
+Ask the user for some text and count how many times each letter appears, ignoring case and ignoring spaces. For example, `hello` has `h: 1`, `e: 1`, `l: 2`, `o: 1`.
 
-So `hello` gives `h 1, e 1, l 2, o 1`.
-
-Then print the letters in alphabetical order.
+Print the letters and their counts in alphabetical order.
 
 ### 8.11 Votes
 
-You are counting votes in an election. Ask for names one at a time until the user types
-`done`. Print how many votes each candidate got, and who won.
+Write an election vote counter that asks for candidate names one at a time until the user types `done`. Print how many votes each candidate received and announce the winner.
 
-Ties are possible, so decide what happens then and make it do that.
+Ties are possible, so decide how your program should handle a tie and implement that behavior.
 
 ### 8.12 Grade book
 
-Store student marks for several subjects, in this shape.
+Store student marks across several subjects using nested dictionaries:
 
 ```python
 grades = {
@@ -206,19 +146,13 @@ grades = {
 }
 ```
 
-Let the user add a new subject mark for a student that already exists, and add a whole
-new student. Then print every student and their average across subjects.
-
-The average needs a loop inside a loop, or a loop over `.values()`.
+Let the user add a new subject score for an existing student or add a brand-new student, and then print every student along with their average score across subjects.
 
 ### 8.13 Sort by value
 
-Take a dictionary of names and scores and print it sorted by score, highest first.
+Take a dictionary of names and scores and print the entries sorted by score from highest to lowest.
 
-Build a list of `[score, name]` pairs, call `.sort(reverse=True)` on it, then print each
-pair. `reverse=True` is covered in unit 06.
-
-Then answer this. Why does putting the score first make the sort work?
+Build a list of `[score, name]` pairs, sort it with `.sort(reverse=True)` (from Unit 06), and print each pair. Then explain why putting the score first makes the sort work as intended.
 
 ---
 
@@ -226,14 +160,13 @@ Then answer this. Why does putting the score first make the sort work?
 
 ### 8.14 Group by first letter
 
-Given a list of words, build a dictionary that groups them by their first letter. When
-a letter is not a key yet, start it with an empty list `[]`, then use `.append()`.
+Given a list of words, build a dictionary that groups them by their first letter. Whenever a letter is not yet in the dictionary, initialize it with an empty list `[]` before calling `.append()`.
 
 ```python
 words = ["apple", "banana", "avocado", "cherry", "blueberry"]
 ```
 
-Result.
+Expected dictionary:
 
 ```python
 {"a": ["apple", "avocado"], "b": ["banana", "blueberry"], "c": ["cherry"]}
@@ -243,42 +176,33 @@ Then print each group on its own line, sorted alphabetically.
 
 ### 8.15 The most common word
 
-Take a long piece of text. Find the word that appears most often. Ignore uppercase, and
-ignore punctuation such as `. , ! ?` at the ends of words. Hint: `word.strip(".,!?;:")`
-removes those characters from both ends of `word`. Skip a word that becomes empty after
-that.
+Take a longer piece of text and find the word that appears most often. Ignore case and strip punctuation from the ends of words using `word.strip(".,!?;:")`, skipping any word that becomes empty after stripping.
 
-Then answer these. What is the second most common? What happens if two words tie?
+Once it works, answer two follow-up questions: what is the second most common word, and what happens if two words tie for the highest count?
 
 ### 8.16 Invert a dictionary
 
-Given a dictionary, produce a new one where the keys and values are swapped.
+Given a dictionary, build a new dictionary where the keys and values are swapped.
 
 ```python
 original = {"a": 1, "b": 2, "c": 3}
 ```
 
-Should give `{1: "a", 2: "b", 3: "c"}`.
+This should produce `{1: "a", 2: "b", 3: "c"}`.
 
-Then think about this. What happens if two keys have the same value? Try it and explain
-the result.
+Now think about what happens if two keys in `original` share the same value. Test it and explain the result.
 
 ### 8.17 Combined word count
 
-Ask for two pieces of text. Count the words in both, combined into a single dictionary.
-So a word that appears 3 times in the first and 2 times in the second should show 5.
-Ignore uppercase, and ignore punctuation at the ends of words, as in 8.15.
+Ask the user for two pieces of text and combine their word counts into a single dictionary, so a word appearing 3 times in the first text and 2 times in the second has a combined count of 5. Ignore case and trailing punctuation just as in exercise 8.15.
 
 Then print only the words that appear in both texts.
 
 ### 8.18 Word length histogram
 
-Ask for a sentence. Build a dictionary where the keys are word lengths and the values
-are how many words have that length.
+Ask for a sentence and build a dictionary where the keys are word lengths and the values are how many words have that length. For example, `the quick brown fox` gives `{3: 2, 5: 2}`.
 
-So `the quick brown fox` gives `{3: 2, 5: 2}`.
-
-Then print it as a simple bar chart, one `*` per word.
+Print the result as a simple bar chart with one `*` per word:
 
 ```
 3: **
@@ -287,7 +211,7 @@ Then print it as a simple bar chart, one `*` per word.
 
 ### 8.19 Tuples as keys
 
-A dictionary key does not have to be a string. It can be a tuple.
+Dictionary keys do not have to be strings; they can also be tuples.
 
 ```python
 distances = {
@@ -296,23 +220,18 @@ distances = {
 }
 ```
 
-Build a small version of this, and write a function that takes two city names and
-returns the distance, in either order. Store each key with its two cities in
-alphabetical order, as above. If the pair is not in the dictionary, return `"unknown"`.
+Build a small distance table like this, storing each pair of cities in alphabetical order. Write a function that takes two city names in either order and returns the distance between them, or `"unknown"` if the pair is not in the dictionary. Both `distance("London", "Paris")` and `distance("Paris", "London")` should return `344`.
 
-So looking up both `("London", "Paris")` and `("Paris", "London")` should work.
-
-Put the two cities in a fixed order (for example alphabetical) before the lookup, so both
-orders give the same key. This is called normalising.
+Hint: put the two city names into a fixed order (such as alphabetical) before looking them up so that both argument orders produce the same key. That technique is called normalizing.
 
 ---
 
 ## Check yourself
 
-Try to do these without notes.
+Try to do these without looking back at your notes.
 
-- Make a dictionary, add to it, remove from it, and get values out by key.
-- Loop over the keys, the values, and the pairs.
+- Create a dictionary, add and update entries, delete an entry, and look up values by key.
+- Loop over a dictionary's keys, its values, and its key-value pairs.
 - Explain the difference between `d["key"]` and `d.get("key")`.
-- Count how many times each thing appears in a list.
-- Say when you would use a list rather than a dictionary.
+- Count how many times each item appears in a list using a dictionary.
+- Explain when a list, a dictionary, or a tuple is the best fit.

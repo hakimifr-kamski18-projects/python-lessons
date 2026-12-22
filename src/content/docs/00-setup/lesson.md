@@ -1,130 +1,58 @@
 ---
 title: Unit 00 — Getting Python to say something
 sidebar:
-  hidden: true
-pagefind: false
-head:
-  - tag: meta
-    attrs:
-      name: robots
-      content: noindex
-prev: false
-next: false
----
-**Files for this unit.** [`broken.py`](/code/00-setup/broken.py), [`hello.py`](/code/00-setup/hello.py)
-
-These live in `public/code/00-setup/` in the repository, and the links above
-open them as plain text. Every snippet the student needs is already inline in the
-exercises, so the files are for the session itself, when you are both at the
-keyboard.
-
-**Goal for the session.** They run a file they wrote themselves, see output, and read
-their first error message calmly.
-
-**Time.** 45 to 60 minutes. Most of it is the error reading at the end, and that is the
-part that matters.
-
-**Prerequisites.** A working editor with Python in it. This is set up outside the course,
-by you, before the session. Nothing in this unit explains how to install anything.
-
+  label: Lesson
+  order: 1
 ---
 
-## Before you start
+**Example files for this unit:** [`hello.py`](/code/00-setup/hello.py), [`broken.py`](/code/00-setup/broken.py)
 
-Assume the editor and Python already work. That is your job rather than the course's, and
-by the time the student sits down it should be done.
+**Prerequisites:** A code editor with Python already installed and working.
 
-Check three things before you begin, and fix them quietly rather than making a lesson out
-of them.
+Before you write any real programs, you need two things to feel completely routine. First, you need to be able to type code into a file, run it, and see its output. Second, you need to be able to read an error message without panicking. This unit covers both.
 
-1. **The Run button works.** Open any `.py` file and click it. If nothing happens, or the
-   button is not there, stop and fix that first. Everything in the next twelve units
-   depends on this one button, and a student who cannot run their own code has no course.
-2. **The console is somewhere they can find it.** You will point at it once in section 4.
-   In VS Code it is the command palette, "Python: Start REPL", or Shift and Enter on a
-   selected line. Show them where it is, do not describe it.
-3. **Run uses the file's own folder.** Unit 09 reads data files that sit next to the
-   scripts, and it is the one unit where a wrong working directory gives a
-   `FileNotFoundError`. In VS Code, `python.terminal.executeInFileDir` is the setting.
+## 1. Checking your editor
 
-A couple of things worth knowing if a machine gives trouble, since they come up.
+This course assumes you already have a code editor (such as VS Code) with Python set up. Before you start the exercises, check three quick things in your editor so they do not trip you up later.
 
-- **Windows.** The install has a checkbox for adding Python to `PATH`. If it is missed,
-  the editor cannot find Python at all, and the fix is a reinstall with the box ticked.
-- **`python` versus `python3`.** On Windows the command is `python`, on macOS and Linux
-  it is usually `python3`. You will not need either in this course, but you will see both
-  in error messages and in anything the student finds online.
-- **No local install possible.** A Chromebook or a tablet can use an online editor, but
-  the Run button is the whole foundation here, so a borrowed laptop is much better.
+1. **The Run button works.** Open any `.py` file and click Run. If nothing happens or you cannot find the button, sort that out before going any further, since every unit in the course relies on it.
+2. **You can open the Python console.** Sometimes called the REPL or shell, this is a small interactive prompt built into your editor. In VS Code, open the command palette (`Ctrl+Shift+P` on Windows/Linux or `Cmd+Shift+P` on macOS) and run `Python: Start REPL`.
+3. **Running a file uses the file's own folder.** Later in the course (especially in Unit 09 when you read data files), your code will look for files sitting right next to your script. In VS Code, enabling the `python.terminal.executeInFileDir` setting makes sure this works automatically.
 
----
+If you run into trouble on Windows, the most common issue is that the "Add Python to PATH" checkbox was left unchecked during installation, which prevents the editor from finding Python. Reinstalling Python with that box ticked usually fixes it. You may also notice that Windows uses the command `python` while macOS and Linux usually use `python3`. You will not need to type either command during this course because your editor's Run button handles it for you, though you will see those names in error messages and online examples.
 
-## 1. What is a program, in one minute
+## 2. What a program actually is
 
-Ask them what they think a program is, and let them answer before you say anything.
+A program is a list of instructions that the computer follows from top to bottom. The computer has no judgement and no common sense. It carries out your exact instructions in order, and it gets confused in the exact same ways an overly literal person would.
 
-Then give them this, and stop.
+That simple idea will save you a lot of frustration. When your code goes wrong, the computer has not broken or decided to ignore you. It did exactly what your instructions told it to do. Your job when debugging is simply to figure out which instruction said something different from what you meant.
 
-A program is a list of instructions that the computer follows from top to bottom. The
-computer has no judgement and no common sense. It does exactly the instructions, in
-order, and gets confused in exactly the ways a very literal person would.
+## 3. Your first program
 
-The reason that matters today is this. When code goes wrong, the computer did what it
-was told. The job is not to convince it, or to try again, or to apologise. The job is to
-find which instruction says something other than what you meant.
-
-That single framing will carry them through every error in the next twelve units.
-
-## 2. The first program
-
-Have them make a folder called `python-work` somewhere sensible, like their home
-directory or Documents. Everything from the course goes in there. Then create a new file
-called `hello.py` inside it and type this, by hand, no pasting.
+Create a folder called `python-work` somewhere easy to find, such as your home folder or Documents, and keep all of your course files there. Inside that folder, create a new file named `hello.py` (the `.py` extension tells your editor it is a Python file) and type this line by hand:
 
 ```python
 print("Hello, world!")
 ```
 
-Now they click **Run**.
+Save the file and click the **Run** button.
 
-That is the whole of running a program, and it is worth saying out loud that this is the
-part people worry about. There is no command to type, and no folder to keep track of.
-The editor knows which file they are looking at and runs that one.
+If `Hello, world!` appears in your editor's output or terminal panel at the bottom of the window, you have already cleared the biggest hurdle of getting started. Notice two important things about what just happened:
 
-If they see `Hello, world!` then the session has already succeeded. Nothing else today
-matters as much as this.
+- **Where output goes.** The panel where `Hello, world!` appeared is where every piece of program output and every error message in this course will show up.
+- **Every run starts fresh.** Click Run a second time and Python executes the entire file again from top to bottom, remembering nothing from the previous run.
 
-Two things to point out while it is on screen.
+Try changing the message inside the quotes and running the file again. Then add a second `print()` line underneath and predict what will appear before you click Run.
 
-- The output appears somewhere specific, usually a panel at the bottom. Ask them to point
-  at it. That panel is where every error message in this course will also appear.
-- Running again runs the whole file again, from the top, with nothing remembered from
-  last time. This is the single most important fact about how programs work, and they
-  will rely on it constantly.
+You can also open [`hello.py`](/code/00-setup/hello.py) to see a few small experiments worth trying one at a time, such as deleting a closing parenthesis, deleting a closing quote, removing both parentheses (`print "hello"`), or capitalising the `P` (`Print("hello")`). Each one triggers a different error message, which brings us to how to read them.
 
-### Things to try immediately
+## 4. The console vs. a Python file
 
-Have them change the message and run it again. Then ask them to add a second `print`
-line and predict what the output will look like before running. The prediction matters
-more than the result.
+Your editor gives you two places to run Python code, and they serve different purposes.
 
-Then the punctuation experiments, one at a time, predicting first.
+The **console** (or REPL) shows a `>>>` prompt where you can type a single line of Python, press Enter, and see the result right away. It works nicely as a quick scratchpad or calculator:
 
-- What happens if you remove the closing bracket?
-- What happens if you remove the closing quote?
-- What happens if you remove both brackets entirely, as in `print "hello"`?
-- What happens if you write `Print` with a capital P?
-
-Each one is an error, and each error is the lesson. See section 6.
-
-## 3. The console, and why files are different
-
-Show them the console now, and let them play with it for two minutes. Really, as a
-calculator. Let them do some arithmetic they actually need.
-
-It shows `>>>` where they type, and it answers immediately.
-
-```
+```text
 >>> 2 + 3
 5
 >>> "hello" + " world"
@@ -133,127 +61,58 @@ It shows `>>>` where they type, and it answers immediately.
 42
 ```
 
-The distinction to leave them with, in one sentence. The console is for trying something
-small and getting an answer now, and a file is for anything worth keeping. The console
-forgets everything when it closes, which is exactly why finished work goes in a file.
+A **`.py` file** is where you write programs you want to keep and run again. The console forgets everything the moment you close it, whereas a file stays saved on your machine.
 
-Two things to point out.
+Keep two differences in mind when moving between them:
 
-- There is no `>>>` in a file, ever. If they copy a line that starts with `>>>` into a
-  file, it will be a `SyntaxError`. This happens constantly, so say it now.
-- In the console, the answer appears without being asked for. In a file, nothing appears
-  unless you `print` it. This is the first thing that will confuse them in unit 01, so
-  plant it now.
+- **Never put `>>>` in a file.** The `>>>` prompt is just the console telling you it is ready for input. You never type it yourself, and if you copy a line that includes `>>>` into a `.py` file, Python will stop with a `SyntaxError`.
+- **Files need `print()` to show output.** In the console, typing `2 + 3` immediately displays `5`. In a `.py` file, Python calculates `2 + 3` silently and displays nothing unless you wrap it in `print(2 + 3)`.
 
-## 4. Comments
+## 5. Comments
 
-A comment is a note for humans. Python ignores it completely.
+A **comment** is a note written for human readers. Anything on a line after a `#` symbol is completely ignored by Python.
 
 ```python
 # This is a comment. Python will not run this line.
 print("But this line runs.")
 ```
 
-In VS Code you can comment or uncomment a line with Ctrl and forward slash. On a Mac it
-is Cmd and forward slash.
+In VS Code, you can quickly toggle a comment on the current line with `Ctrl+/` (or `Cmd+/` on macOS).
 
-Why comments exist, in one sentence. Code says what happens, comments say why it
-happens, and the why is the part that is invisible six months later.
-
-Two warnings, because beginners overdo this in both directions.
+Good comments explain *why* something is written a certain way, not *what* the code obviously does. Writing `# this prints hello` above `print("hello")` only adds clutter because anyone reading the code can already see that. Save comments for decisions or context that would not be obvious when you come back to the file months later:
 
 ```python
-# this prints hello
-print("hello")
-```
-
-That comment is noise. The code already said it. Do not write comments that repeat the
-code.
-
-```python
-print("hello")
-```
-
-And this needs no comment either. The rule of thumb to give them. Comment when the
-reason is not clear from reading it, for example when a number is odd on purpose for a
-real reason.
-
-```python
-# Prices are in cents to avoid rounding errors with decimals
+# Store prices in cents to avoid rounding issues with decimals
 price = 1999
 ```
 
-## 5. Reading an error, the first time
+## 6. Reading your first error message
 
-Do not skip this step. It is the actual lesson of unit 00.
+Every programmer sees error messages all day long. An error message is not a sign that you broke anything; it is Python telling you where it got stuck and why.
 
-Open [`broken.py`](/code/00-setup/broken.py), which contains a mistake on purpose. Have them run it. It will
-fail. Then walk through the ritual from
-`src/content/docs/instructor/debugging-with-beginners.md`.
+Open [`broken.py`](/code/00-setup/broken.py), save a copy in your `python-work` folder, and run it. It fails on purpose with output that looks like this:
 
-1. Read the last line out loud. It names the error type and says what is wrong.
-2. Read the line above it. It gives the file name and the line number.
-3. Look at the caret `^` if there is one. It points at the exact column.
-4. Go to that line in the code and read it aloud.
-5. Form a guess.
-6. Test the guess by fixing it and running again.
+```text
+  File "broken.py", line 10
+    print("Line two)
+          ^
+SyntaxError: unterminated string literal (detected at line 10)
+```
 
-The specific wording to install. The bottom of the message tells you what, the middle
-tells you where, and the top you can ignore for now.
+Read Python error messages from the bottom up:
 
-Then point out something surprising about `broken.py`. The first line of it, the one
-that prints "Line one", never runs. Not one instruction in the file runs, even though
-the mistake is on the second line. A `SyntaxError` means Python read the whole file,
-could not understand it, and refused to start. Compare that to a `NameError` later,
-where the program starts and gets some of the way through. The error type tells you
-which situation you are in, which is a large part of why reading the type first is worth
-doing.
+1. **Start with the last line.** It names the error type (`SyntaxError`) and describes what went wrong (`unterminated string literal`, meaning a piece of text in quotes never had a closing quote).
+2. **Look at the `File` line above it.** It gives you the file name and the exact line number where Python noticed the problem.
+3. **Check the code snippet and the caret (`^`).** Python prints the offending line and places a `^` mark to point at the spot it is complaining about. The exact caret placement can vary slightly between Python versions, so treat the last line as your main clue.
+4. **Go to that line in your file, form a hypothesis, fix it, and run the file again.**
 
-Then run the four punctuation experiments from section 2 with this ritual. They should
-read each error out loud before fixing it. By the fourth one it will already feel
-routine, and that is the whole point.
+### Syntax errors vs. runtime errors
 
-## 6. Closing
+Look closely at what happened when you ran `broken.py`. Line 9 (`print("Line one")`) is completely valid Python, yet `"Line one"` never appeared in the output.
 
-Ask them to do two things before they finish.
+That happens because of the difference between two broad categories of errors:
 
-1. From a blank file, write a program that prints three lines. No looking at the
-   old file.
-2. Say out loud, in their own words, the difference between the console and a `.py`
-   file.
+- A **syntax error** (`SyntaxError`) means Python could not understand the structure of your file at all, so it refused to start running the program. Not even the valid lines above the mistake run.
+- A **runtime error** (such as a `NameError` when you misspell `print` as `Print`) happens *while* the program is already running. Python understands the syntax, starts executing from the top, and only stops when it reaches the broken line, printing a **traceback** showing where it failed.
 
-Then ask what still feels fuzzy and write it down.
-
----
-
-## Teaching notes for this unit
-
-**Everything here rests on the Run button.** If it is broken, fix it before teaching
-anything, even if that takes the whole session. Say so out loud rather than making the
-student feel behind.
-
-**Do not let them learn the habit of fighting the environment.** The reason this unit
-uses the Run button rather than a command is that a beginner typing `python3 file.py`
-gets a folder error sooner or later, and the error looks nothing like the mistake they
-made. The editor removes that entire category of problem.
-
-**Resist teaching `print` properly today.** They will meet the full version in unit 01
-with f-strings and multiple arguments (values you pass in when calling). Today
-`print("something")` is enough, and adding more now just crowds out the running and the
-error reading.
-
-**The four punctuation errors are the core content.** If you only have twenty minutes,
-run `hello.py`, do the four experiments, and read `broken.py`. That is the whole unit.
-
-**Watch for the `>>>` copy.** It is very common. They type into the console, it works,
-then they copy the whole thing including the prompts into a file and it explodes with a
-`SyntaxError`. Now you know why.
-
-**Console versus file, said once and repeated.** Nothing appears in a file unless you
-`print` it, and a program starts from the top every time. Those two facts explain most of
-the confusion in unit 01.
-
-**Option 3 (triple-quoted strings) is a preview, not a lesson.** Do not spend time on it now.
-
-**Preview of next unit.** They can run a file. Next session they make it store things and
-do arithmetic, and they meet the difference between showing an answer and keeping it.
+Reading the error type at the bottom right away tells you which situation you are in, which makes tracking down bugs much faster.

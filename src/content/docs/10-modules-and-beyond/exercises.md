@@ -2,51 +2,10 @@
 title: Unit 10 exercises
 sidebar:
   label: Exercises
+  order: 2
 ---
-These are lighter than the last few units on purpose. The last exercise asks you to write
-something of your own, with everything from units 00 to 10, before the course moves on
-to classes.
 
-## Before you start
-
-A **module** (a file of code you can import and use) gives you tools you did not write.
-There are three ways to import one. All three work, and they differ only in how you
-write the name afterwards.
-
-```python
-import math                # use it as math.sqrt(25)
-from math import sqrt      # use it as sqrt(25)
-import math as m           # use it as m.sqrt(25)
-```
-
-The numbers from `random` are not truly random. They come from a formula that starts at
-some number, called the seed. `random.seed(5)` sets the starting number by hand. The
-same seed always gives the same numbers. Without it, Python picks a different start
-every time. Other `random` tools you will meet are `random.choice(items)` (one item),
-`random.sample(items, n)` (n different items), `random.shuffle(items)` (mixes a list in
-place) and `random.uniform(a, b)` (a decimal number between a and b).
-
-To get the date and time, use `datetime`.
-
-```python
-import datetime
-now = datetime.datetime.now()
-print(now.year, now.strftime("%A"))   # the year, and the day of the week
-```
-
-Your own files are modules too. If `tools.py` holds a function `greet()`, then another
-file in the same folder can write `import tools` and call `tools.greet()`. When you
-import a file, Python runs every line of it that is not inside a function. To stop test
-code at the bottom of a module from running on import, put it under this check.
-
-```python
-if __name__ == "__main__":
-    print("This only runs when you run this file directly")
-```
-
-When you run a file directly, Python sets the variable `__name__` to `"__main__"`. When
-the file is imported, `__name__` is the module's name instead. This check is called the
-main guard.
+These exercises are lighter than the last few units on purpose. The final exercise asks you to build something of your own using everything from Units 00 to 10 before the course moves on to classes.
 
 ---
 
@@ -61,25 +20,24 @@ random.seed(1)
 print(random.randint(1, 100))
 ```
 
-Run it twice. Does it give the same answer both times? Then remove the `seed` line and
-run it twice again.
+Run it twice and see whether it prints the same answer both times. Then remove the `random.seed(1)` line and run it twice again.
 
-What is `random.seed` for, and why would you ever want random numbers that repeat?
+Explain what `random.seed()` does and why you would ever want random numbers that repeat.
 
 ### 10.2 Import styles
 
-Rewrite this using a different import style, both other ways.
+Rewrite this snippet using the other two import styles:
 
 ```python
 import math
 print(math.sqrt(25))
 ```
 
-Then say which of the three you prefer and why.
+Which of the three styles do you prefer, and why?
 
 ### 10.3 The star import
 
-Why is this a bad idea?
+Why is this considered bad practice?
 
 ```python
 from math import *
@@ -93,23 +51,15 @@ Give two concrete problems it can cause.
 
 ### 10.4 Dice roller
 
-Ask how many dice to roll and how many sides each one has. Roll them, print each result,
-and print the total and the average.
+Ask how many dice to roll and how many sides each die has. Roll them, print each result, and print the total and the average.
 
-Then roll a six-sided die 1000 times and print how many times each number came up. The
-counts should be roughly equal. This shows that `random` is doing what it claims.
-
-You already have the counting pattern from unit 08 for the second half.
+Then roll a six-sided die 1,000 times and print how many times each face came up, using the dictionary counting pattern from Unit 08. The counts should be roughly equal without being identical.
 
 ### 10.5 Random password generator
 
-Ask how long the password should be, and generate one from letters, digits and a few
-punctuation characters.
+Ask how long the password should be, then generate one made of letters, digits, and a few punctuation characters.
 
-Use `random.choice` on a string of allowed characters, building the password up one
-character at a time.
-
-`string` is a module, so you import it. It holds ready-made text to choose from.
+Use `random.choice()` on a string of allowed characters, building the password one character at a time. The standard library's `string` module gives you ready-made character sets:
 
 ```python
 import string
@@ -118,32 +68,25 @@ print(string.digits)         # 0 to 9
 print(string.punctuation)    # punctuation marks such as ! # $ % & ?
 ```
 
-Do not use this for a real password. Explain why not.
+You should not use `random` to generate a real password. Explain why not.
 
 ### 10.6 Coin flip statistics
 
-Flip a coin 1000 times and count the heads and tails. Print the counts and the
-percentages.
+Flip a coin 1,000 times and count the heads and tails. Print both the counts and the percentages.
 
-Then run it a few times and look at how much the percentage moves around. Then try
-100000 flips and see that it gets closer to 50 percent.
+Run the program a few times and notice how much the percentages wander around 50%. Then increase the count to 100,000 flips and see how much closer they stay to 50%.
 
 ### 10.7 Pick a random name
 
-Ask for a list of names, one per line, until the user types `done`. Then pick one at random
-and print it.
+Ask for a list of names, one per line, until the user types `done`. Pick one name at random and print it.
 
-Then add an option to pick three different names, using `random.sample`.
+Then add a second output that picks three different names without repeating anyone, using `random.sample()`. Make sure your program handles the case where fewer than three names were entered.
 
 ### 10.8 Dates
 
-Ask for a birth date in the form `YYYY-MM-DD`. Work out how many days ago that was, and
-how old the person is in years. A rough answer for the years is fine, for example the
-number of days divided by 365.
+Ask the user for a birth date in the format `YYYY-MM-DD`. Work out how many days ago that was, roughly how old the person is in years (dividing the days by 365 is fine), and what day of the week they were born on.
 
-`datetime` will work out the date for you. In this code, `text` is what the user typed.
-`strptime` turns text into a date, and `"%Y-%m-%d"` describes the shape of that text
-(year, month, day).
+`datetime.datetime.strptime()` parses a string into a `datetime` object according to a format string:
 
 ```python
 import datetime
@@ -151,32 +94,21 @@ birth = datetime.datetime.strptime(text, "%Y-%m-%d")
 now = datetime.datetime.now()
 ```
 
-Then subtract the two dates (`now - birth`) and see what you get. You will get a
-`timedelta` object (the gap between two dates), which has a `.days` attribute. Work it
-out from there.
+Subtracting the two dates (`now - birth`) returns a `timedelta` object whose `.days` attribute holds the number of days between them.
 
 ### 10.9 Your own module
 
-Take the validation functions from unit 09 (`get_number`, `get_text`) and put them in a
-file called `input_helpers.py`.
+Take the input validation functions from Unit 09 (`get_number` and `get_text`) and put them in a file called `input_helpers.py`.
 
-Then write a second file, in the same folder, that imports them and uses them. Call the
-functions as `input_helpers.get_number(...)`.
+Write a second file in the same folder that imports `input_helpers` and calls `input_helpers.get_number(...)` and `input_helpers.get_text(...)`.
 
-Then add the main guard (the `if __name__ == "__main__":` check from "Before you start")
-to `input_helpers.py`, with a test line under it. The test line must not run when the
-file is imported.
+Add a main guard (`if __name__ == "__main__":`) to `input_helpers.py` with a test line underneath it, and verify that the test line runs when you execute `input_helpers.py` directly but does not run when the second file imports it.
 
 ### 10.10 A geometry helper module
 
-Write a module called `shapes.py` with functions for the area of a rectangle, a circle,
-and a triangle. Use `math.pi` for the circle.
+Create a module called `shapes.py` containing functions for the area of a rectangle, a circle (using `math.pi`), and a triangle.
 
-Then write a program in a different file that imports it and asks the user which shape
-they want.
-
-This is the same structure as 10.9, with functions that calculate something. It is the
-shape of a small real project.
+Then write a separate program in the same folder that imports `shapes`, asks the user which shape they want, gathers the measurements, and prints the area.
 
 ---
 
@@ -184,61 +116,41 @@ shape of a small real project.
 
 ### 10.11 Reaction timer
 
-Show the user a message, wait a random number of seconds, tell them to press Enter, and
-measure how long they take.
+Show the user a prompt, wait a random number of seconds, tell them to press Enter, and measure how long they took.
 
 ```python
 import time
-time.sleep(2) # wait 2 seconds
-time.time() # the current time as a number of seconds
+time.sleep(2)   # pause for 2 seconds
+time.time()     # current time in seconds
 ```
 
-The difference between two `time.time()` calls is the elapsed time.
+The difference between two `time.time()` calls gives the elapsed time. (You can also look into `time.perf_counter()`, which is even better for timing short intervals.)
 
 ### 10.12 Number guessing with a limit
 
-Rewrite the guessing game so that the user gets seven guesses, and if they run out, the
-secret is revealed.
+Rewrite the number guessing game so the player gets seven guesses for a secret number between 1 and 100, and if they run out, the secret is revealed.
 
-Then work out the best strategy. With a range of 1 to 100 and seven guesses, what is the
-guaranteed way to win? Once you have worked it out, write a version where the computer
-plays that strategy against itself, with the same seven guesses, and watch it.
+Then figure out the guaranteed winning strategy. With a range of 1 to 100 and seven guesses, how can you guarantee finding the number every time? Write a function where the computer plays that strategy against itself and prints each guess.
 
-The strategy is called binary search (cutting the range in half each time). Try it
-yourself before you read the solution.
+This strategy is called **binary search** (cutting the remaining range in half on every guess). Try working it out yourself before checking the solution.
 
 ### 10.13 Rock paper scissors tournament
 
-Write a program where the computer plays 1000 rounds of rock paper scissors, with two
-players that both pick random moves. Count how many rounds the first player won, how
-many the second player won, and how many were draws.
+Write a program where the computer simulates 1,000 rounds of rock paper scissors between two players that both pick moves at random. Count how many rounds player one wins, how many player two wins, and how many end in a draw.
 
-Then make the first player a random player, and the second player a strategy that
-always picks rock. Before you run it, write down your prediction for how often the
-random player wins, loses and draws. Then run it and see.
+Next, simulate 1,000 rounds where player one picks at random and player two always picks `"rock"`. Before running it, write down your prediction for how often the random player wins, loses, and draws. Then run the simulation and compare.
 
-Most people guess that the random player wins about two thirds of the time, on the
-grounds that it can pick two moves that both beat rock. Work out why that is wrong, and
-explain what the actual answer is and why.
+Many people guess that the random player wins about two-thirds of the time. Explain why that guess is wrong and why the actual result comes out the way it does.
 
 ### 10.14 Shuffle and sort
 
-Ask for a list of names, shuffle it, then sort it, and print it both times.
+Ask for a list of names (or start with a fixed list), shuffle it with `random.shuffle()`, print it, then print it sorted alphabetically, sorted by length, and sorted by length in reverse using the `key` argument from Exercise 6.16.
 
-Then print it sorted by length, and then by length reversed. Use the `key` argument
-from exercise 6.14.
-
-Then answer this. Why does `random.shuffle()` change the list but `sorted()` does not?
+Explain why `random.shuffle()` modifies the list in place while `sorted()` leaves the original list unchanged.
 
 ### 10.15 Split your to-do list
 
-Take the basic to-do list from exercise 9.15 (save, load, add and remove, with items
-stored as plain text) and split it into two files. One file holds the functions, with a
-main guard. The other file is the program that uses them. If you added extra features
-such as marking items as done, the functions that show and change the list must handle
-those too.
-
-This exercise is about structure rather than new features.
+Take the basic to-do list from Exercise 9.15 (save, load, add, and remove, with items stored as plain text) and split it into two files. Put the helper functions in a library module with a main guard, and put the main menu loop in a separate file that imports and uses those functions. If you added extra features such as marking items as done, keep them working across the split.
 
 ---
 
@@ -246,28 +158,27 @@ This exercise is about structure rather than new features.
 
 ### 10.16 Write something you want
 
-No prompt. No starter code. No requirements. From an empty file, write a program.
+No prompt, no starter code, and no list of requirements. Open an empty file and write a small program that you personally find useful or fun. It could be a tool to track something, a silly generator, a quiz, a game, or a calculator for a hobby you care about.
 
-Something small, and something you personally want. A tool to track something, a silly
-generator, a quiz, a game, a calculator for something specific to you. It does not
-matter what it is.
+Keep these habits in mind as you work:
 
-Some advice, which is the same advice for every project from now on.
-
-- Start with the smallest version that does anything at all.
-- Get that running before adding anything.
-- When something breaks, read the error before changing anything.
-- Add one thing at a time.
-- Save often.
-
-If you get stuck, ask a smaller question. Not "how do I write this program", but "how do
-I get this one value onto the screen".
-
-Show what you made to someone, or keep it and come back to it later.
+- Start with the smallest version that does anything at all, and get it running before adding features.
+- Add one piece at a time and save often.
+- When something breaks, read the error message carefully before changing your code.
+- If you get stuck, shrink the question from "how do I write this whole program" to "how do I get this one piece working".
 
 ---
 
+## Check yourself
+
+Try to do these without looking at your notes:
+
+- Import a standard library module and explain why `import math` is usually better than `from math import *`.
+- Explain what `random.seed()` does and the difference between `random.choice()` and `random.sample()`.
+- Split a small program into a helper module and a main file in the same folder.
+- Explain what `if __name__ == "__main__":` checks and why modules use it.
+- Describe what `pip` and a virtual environment are for.
+
 ## What comes next
 
-The course continues with classes in unit 11 and inheritance in unit 12. The
-notes on where to go next are at the end of unit 12.
+The course continues with classes in Unit 11 and inheritance in Unit 12.

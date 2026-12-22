@@ -2,63 +2,49 @@
 title: Unit 12 solutions
 sidebar:
   label: Solutions
+  order: 3
 ---
+
 ## Warm-ups
 
 ### 12.1 Predict which method runs
 
-```
+```text
 Nina sails stops
 Comet flies lands
 Van moves stops
 ```
 
-Here is where each method came from.
+Where each method came from:
 
-- `boat.move()` comes from `Boat`, which overrides it. `boat.stop()` comes from
-  `Vehicle`, because `Boat` has no `stop`, so Python looks in the parent.
-- `plane.move()` and `plane.stop()` both come from `Plane`, which overrides both.
-- `van` is a plain `Vehicle`, so both methods come from `Vehicle`. A parent class never
-  uses its children's methods for its own objects.
-- `name` is set by `Vehicle.__init__` in all three cases. None of the children has an
-  `__init__`, so they all use the parent's.
+- `Vehicle.__init__` runs for all three objects because neither `Boat` nor `Plane` defines its own `__init__`.
+- `boat.move()` comes from `Boat` (overridden), while `boat.stop()` comes from `Vehicle` (inherited).
+- `plane.move()` and `plane.stop()` both come from `Plane` (both overridden).
+- `van.move()` and `van.stop()` both come from `Vehicle`; a parent instance never looks down into child classes.
 
-The rule behind every answer is "look in the object's own class first, then the
-parent".
+Every lookup follows the same rule: check the object's own class first, then walk up to the parent.
 
 ### 12.2 Predict which method runs, part two
 
-```
+```text
 Hello, I am R2
 Ahoy, I am Hook
 Hello, I am Jeeves. Pleased to meet you.
 ```
 
-The second line is the interesting one. `PirateRobot` has no `introduce`, so Python runs
-the one in `Robot`. Inside it, `self.greeting()` is called. `self` is Hook, which is a
-`PirateRobot`, so Python looks in `PirateRobot` first and finds `"Ahoy"`. The method was
-written in the parent, but it used the child's `greeting`.
+For `PirateRobot("Hook").introduce()`, Python does not find `introduce` on `PirateRobot`, so it runs `Robot.introduce`. Inside `Robot.introduce`, Python evaluates `self.greeting()`. Because `self` is Hook (a `PirateRobot`), Python checks `PirateRobot` first and runs `PirateRobot.greeting`, returning `"Ahoy"`. Which override runs depends on the type of `self`, not on which class contained the calling method.
 
-If you said `Hello, I am Hook`, this is the idea to look at again. The method that runs
-depends on the object that `self` is, not on the class where the calling code was
-written.
+For `PoliteRobot("Jeeves").introduce()`, `super().introduce()` runs `Robot.introduce` to get `"Hello, I am Jeeves"`, and `PoliteRobot` appends `". Pleased to meet you."`.
 
-The third line uses `super().introduce()`. That runs the parent's `introduce`, which
-gives `Hello, I am Jeeves`, and then the child adds its own sentence on the end.
+### 12.3 The forgotten `super().__init__`
 
-### 12.3 The forgotten super().__init__
-
-```
+```text
 AttributeError: 'Student' object has no attribute 'name'
 ```
 
-The error points at the line in `greet`, inside `Person`. But `greet` is fine. The real
-mistake is in `Student.__init__`.
+The traceback points at `return f"Hi, I am {self.name}"` inside `Person.greet()`, even though `Person.greet()` is completely fine. The actual bug is in `Student.__init__`, which overrode `Person.__init__` without calling `super().__init__(name)`, so `self.name` was never set.
 
-Writing an `__init__` in `Student` overrides the one in `Person`. So when
-`Student("Ada", "Hill School")` runs, only the child's `__init__` runs. It sets
-`self.school`, and nothing ever sets `self.name`. The problem only shows up later, when
-`greet` tries to read it.
+Fixed version:
 
 ```python
 class Person:
@@ -80,12 +66,9 @@ print(ada.school)   # Hill School
 print(ada.greet())  # Hi, I am Ada
 ```
 
-When a child object is missing an attribute that the parent sets, look for a missing
-`super().__init__` first. It is the most common bug with inheritance.
+### 12.4 `isinstance`, true or false
 
-### 12.4 isinstance, true or false
-
-```
+```text
 True
 True
 False
@@ -95,14 +78,10 @@ True
 False
 ```
 
-- `isinstance(rex, Animal)` is `True`, because a `Dog` is an `Animal`. The check
-  includes the parent.
-- `isinstance(tom, Dog)` is `False`. Cats and dogs share a parent, but a cat is not a
-  dog.
-- `isinstance(thing, Cat)` is `False`. It only works upwards. A plain `Animal` is not any
-  particular child.
-- The last two lines work with the built-in types. `"5"` is text, not an `int`, which is
-  the `input()` problem from unit 02 in a new form.
+- `isinstance(rex, Animal)` is `True` because `Dog` is a subclass of `Animal`.
+- `isinstance(tom, Dog)` is `False` because `Cat` and `Dog` are sibling subclasses, not parent and child.
+- `isinstance(thing, Cat)` is `False` because a plain `Animal` is not a `Cat` (the check only walks upwards from child to parent).
+- `isinstance("5", int)` is `False` because `"5"` is a `str`, not an `int`.
 
 ---
 
@@ -163,7 +142,9 @@ for shape in shapes:
 print(f"Total area: {total:.2f}")
 ```
 
-```
+Output:
+
+```text
 Circle with area 3.14
 Square with area 9.00
 Circle with area 19.63
@@ -171,16 +152,7 @@ Rectangle with area 10.00
 Total area: 41.78
 ```
 
-Each child passes its own name to `super().__init__`, so `Circle(2)` only needs the
-radius. The name is a fixed part of being a circle, so the user does not have to type
-it.
-
-`describe` is written once, in `Shape`. It calls `self.area()`, and each child's own
-`area` runs. That is the same idea as 12.2.
-
-Adding `Rectangle` changed nothing outside the new class, and the loop and `describe`
-stayed exactly the same. This is the main reason to use inheritance, because the code
-that uses the shapes does not grow when a new kind of shape arrives.
+`Shape.describe()` calls `self.area()`, so every subclass gets formatted output automatically. Adding `Rectangle` required zero edits to `Shape` or to the loop that totals and prints the shapes.
 
 ### 12.6 Employee and Manager
 
@@ -221,23 +193,18 @@ for person in staff:
 print(f"Total: {total}")
 ```
 
-```
+Output:
+
+```text
 Ada earns 30000 a year
 Grace earns 45000 a year
 Alan earns 28000 a year
 Total: 103000
 ```
 
-`describe()` still shows the bonus for Grace because it calls `self.yearly_pay()`, and
-for Grace, `self` is a `Manager`. Python finds the manager's `yearly_pay` first. You
-changed one method, and every method that uses it got the new answer.
+`describe()` includes the bonus for Grace because it calls `self.yearly_pay()`, and since `self` is a `Manager`, Python dispatches to `Manager.yearly_pay()`. Using `super().yearly_pay() + self.bonus` rather than `self.salary + self.bonus` means that if `Employee.yearly_pay()` ever changes (for instance, to include overtime or a cost-of-living adjustment), `Manager` inherits that change automatically.
 
-`super().yearly_pay()` gets the parent's answer, which is the salary, and adds the
-bonus. Writing `self.salary + self.bonus` gives the same number today. The `super()`
-version keeps working if the rule for normal pay ever changes, for example to add
-overtime, because the manager builds on the employee's rule rather than copying it.
-
-### 12.7 Vehicle, Car and Bike
+### 12.7 Vehicle, Car, and Bike
 
 ```python
 class Vehicle:
@@ -283,7 +250,9 @@ for vehicle in vehicles:
 print(f"Wheels in total: {wheels}")
 ```
 
-```
+Output:
+
+```text
 Fiesta has 4 wheels and goes vroom, with 5 seats
 Raleigh has 2 wheels and goes ring ring
 Mini has 4 wheels and goes vroom, with 4 seats
@@ -291,16 +260,7 @@ Cart has 3 wheels and goes ...
 Wheels in total: 13
 ```
 
-The child's `__init__` does not have to take the same parameters as the parent's. `Car`
-takes a name and seats, and fills in the wheels itself, because every car has 4. The
-parent still gets both of the values it needs.
-
-`Car.describe` adds to the parent's version with `super().describe()`. Notice that the
-parent's `describe` still calls `self.noise()`, which gives `"vroom"` for a car. So the
-car adds to one parent method and overrides another, and the two work together.
-
-`Bike.__init__` only exists to fill in the 2. Without it, you would have to write
-`Bike("Raleigh", 2)` every time.
+Notice how `Car.__init__` and `Bike.__init__` do not need the same parameter list as `Vehicle.__init__`. Each child supplies the fixed wheel count to `super().__init__()` so callers do not have to pass `4` for every car or `2` for every bike.
 
 ### 12.8 Only the managers
 
@@ -347,43 +307,29 @@ for person in staff:
 print(f"{everyone} employees")
 ```
 
-```
+Output:
+
+```text
 Manager: Grace
 Manager: Linus
 2 managers, 12000 in bonuses
 4 employees
 ```
 
-The managers are counted as employees, because a `Manager` is an `Employee`. That is
-the "is a" sentence, in code.
+Managers are included in the `Employee` count because `Manager` is a subclass of `Employee`. Without the `isinstance(person, Manager)` guard, reading `person.bonus` on Ada would crash with `AttributeError: 'Employee' object has no attribute 'bonus'`, because plain `Employee` instances never set `self.bonus`.
 
-Without the `isinstance` check, `person.bonus` would crash on Ada with
-`AttributeError: 'Employee' object has no attribute 'bonus'`. Only managers have a
-bonus, because only `Manager.__init__` sets it. The check makes sure you only ask for it
-on objects that have it.
+### 12.9 "Is a" or "has a"?
 
-`isinstance` is the right tool here, because the question really is "which of these are
-managers?". When you want each kind of object to behave differently, an overridden
-method is usually better, as in 12.6.
+1. **A `Square` is a `Shape`.** Inheritance fits.
+2. **A `Car` has an `Engine`.** Use composition (an attribute), because a car is not a kind of engine.
+3. **A `Student` is a `Person`.** Inheritance can fit *if* your program has other subclasses of `Person` (such as `Teacher`) that share code. If students are the only people in the program, a standalone `Student` class is simpler.
+4. **A `Library` has `Book`s.** Use composition (a list attribute holding `Book` objects).
+5. **A `Penguin` is a `Bird`.** Inheritance fits, with one classic caveat: if `Bird` defines a `fly()` method, inheriting it onto `Penguin` breaks the assumption that every child can do everything its parent promises.
+6. **A `Playlist` has `Song`s.** Use composition (a list attribute).
+7. **A `SavingsAccount` is a `BankAccount`.** Inheritance fits (as in Exercise 12.10).
+8. **A `Bike` has `Wheel`s.** Use composition (an attribute, often just an integer count as in Exercise 12.7).
 
-### 12.9 Is a, or has a?
-
-1. A square is a shape, so a child class fits.
-2. A car has an engine, so use an attribute. A car is not a kind of engine.
-3. A student is a person. A child class can fit, but only if the program has other kinds
-   of person that share code with students, such as teachers. If students are the only
-   people in the program, one plain `Student` class is simpler.
-4. A library has books, so use an attribute that holds a list of `Book` objects.
-5. A penguin is a bird, so a child class fits. If the parent has a `fly()` method, the
-   penguin is a warning, because a penguin cannot fly. Inheritance only works when the
-   child can really do everything the parent can.
-6. A playlist has songs, so use an attribute that holds a list of `Song` objects.
-7. A savings account is a bank account, so a child class fits. It is exercise 12.10.
-8. A bike has wheels, so use an attribute. It is usually just a number, as in 12.7.
-
-Four of the eight are "has a", and that is typical. In real programs, holding other
-objects as attributes is much more common than inheritance. If you are unsure, use an
-attribute. It is easier to change later.
+Notice that half of these are "has a" relationships. In real software, composition is used far more often than inheritance, and when you are unsure, starting with composition is much easier to adjust later.
 
 ---
 
@@ -462,7 +408,9 @@ for account in accounts:
         print("  this one earns interest")
 ```
 
-```
+Output:
+
+```text
 Interest: 50
 Ada has 1050
 Savings: Not enough money, the balance is 1050
@@ -474,24 +422,7 @@ Grace has -70
 Alan has 10
 ```
 
-The two children use inheritance in two different ways.
-
-- `SavingsAccount` adds something new, `add_interest`, and keeps every other method as it
-  is. Its `withdraw` is the parent's, so it still refuses to go below zero.
-- `CheckingAccount` changes something that exists. It overrides `withdraw` with a
-  different rule. It keeps `deposit` and `__str__` from the parent.
-
-Grace starts with 50 and takes out 120, which leaves her at -70. That is inside the limit
-of 100. Taking out another 100 would leave her at -170, so it is refused, and the balance
-stays at -70.
-
-`rate=5` in `SavingsAccount("Ada", 1000, rate=5)` is a keyword argument (passing a value
-by naming the parameter) from unit 07. It makes the call easier to read, because a bare
-`5` would not say what it means.
-
-`CheckingAccount.withdraw` repeats the check for a negative amount from the parent. That
-is a small copy, and it is fine. Getting rid of it would make the code harder to follow,
-and the rule is one line.
+Each subclass uses inheritance in a distinct way: `SavingsAccount` adds a brand-new method (`add_interest()`) while inheriting `deposit()`, `withdraw()`, and `__str__()` unchanged, whereas `CheckingAccount` overrides `withdraw()` with its overdraft rule while keeping `deposit()` and `__str__()`.
 
 ### 12.11 A small zoo
 
@@ -573,7 +504,9 @@ print(f"Penguins: {zoo.count(Penguin)}")
 print(f"Animals: {zoo.count(Animal)}")
 ```
 
-```
+Output:
+
+```text
 Leo says Roar and eats meat
 Polly says Hello! and eats seeds
 Pingu says ... and eats fish
@@ -589,20 +522,9 @@ Penguins: 2
 Animals: 4
 ```
 
-This program uses both ways of putting classes together. The animals use inheritance,
-because a lion is an animal. The zoo holds animals in a list attribute, because a zoo
-has animals. Knowing which one to use is the main skill of this unit.
+This program brings inheritance and composition together cleanly: `Lion`, `Parrot`, and `Penguin` inherit from `Animal` ("is a"), while `Zoo` holds a list of `Animal` instances ("has a").
 
-`Penguin` does not override `speak`, so a penguin says `...`, from the parent. A child
-only overrides what is different.
-
-`zoo.count(Penguin)` passes the class itself as an argument, without brackets. That is
-the same idea as passing `len` to `sorted` in exercise 6.14. A class is a value like any
-other, and `isinstance` needs the class, not an object. `zoo.count(Animal)` gives 4,
-because every animal in the zoo is an `Animal`.
-
-`feeding_time` does not check what kind each animal is. It calls `food()`, and each
-object answers for itself.
+Passing `Penguin` (without parentheses) to `zoo.count(Penguin)` passes the class object itself as an argument, just like passing `len` to `sorted()` in Exercise 6.16. `zoo.count(Animal)` returns `4` because every `Lion`, `Parrot`, and `Penguin` is also an `Animal`.
 
 ---
 
@@ -610,9 +532,4 @@ object answers for itself.
 
 ### 12.12 Build something of your own
 
-There is no solution to 12.12, on purpose. Whatever you wrote is the answer.
-
-If you want to check it, these are the questions worth asking. Did you get something
-running early and build on it? Can you say what each class holds and what each method
-does? Did you read your errors before changing anything? Do you know what you would add
-next? If the answer to those is yes, it worked, whatever the program does.
+There is no single solution to Exercise 12.12. If you got a small version running early, can explain what every class holds and what every method does, read your tracebacks when something broke, and know what feature you would add next, you succeeded.

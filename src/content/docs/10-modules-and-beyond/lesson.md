@@ -1,51 +1,21 @@
 ---
 title: Unit 10 — Modules and what comes next
 sidebar:
-  hidden: true
-pagefind: false
-head:
-  - tag: meta
-    attrs:
-      name: robots
-      content: noindex
-prev: false
-next: false
----
-**Files for this unit.** [`main_guard.py`](/code/10-modules-and-beyond/main_guard.py), [`modules_demo.py`](/code/10-modules-and-beyond/modules_demo.py), [`my_tools.py`](/code/10-modules-and-beyond/my_tools.py), [`use_my_tools.py`](/code/10-modules-and-beyond/use_my_tools.py)
-
-These live in `public/code/10-modules-and-beyond/` in the repository, and the links above
-open them as plain text. Every snippet the student needs is already inline in the
-exercises, so the files are for the session itself, when you are both at the
-keyboard.
-
-**Goal for the session.** They can find and use code other people wrote, and they can
-split their own code across files.
-
-**Time.** One to two sessions. This unit is lighter than the last few on purpose. It
-pulls units 00 to 09 together before classes arrive in unit 11.
-
-**Prerequisites.** Units 00 to 09, all of them. Units 11 (classes) and 12 (inheritance)
-come after this one.
-
-
+  label: Lesson
+  order: 1
 ---
 
-## 0. Warm-up
+**Example files for this unit:** [`main_guard.py`](/code/10-modules-and-beyond/main_guard.py), [`modules_demo.py`](/code/10-modules-and-beyond/modules_demo.py), [`my_tools.py`](/code/10-modules-and-beyond/my_tools.py), [`use_my_tools.py`](/code/10-modules-and-beyond/use_my_tools.py)
 
-Have them write a program that saves and loads a dictionary (a collection you look
-things up in by name) with `json`, with no notes. That is the unit 09 retrieval check
-and it should be quick.
+**Prerequisites:** Units 00 to 09. This unit is lighter than the last few on purpose, bringing together everything you have learned so far before classes arrive in Unit 11.
 
-Then ask them the closing question from last session. "What do you do when you need
-something Python does not seem to have?" That is today.
+Up to now, almost every line of code in your programs has been something you wrote yourself. As your programs grow, you will quickly run into problems that thousands of programmers have already solved, like generating random numbers, working with dates, or calculating statistics. You will also start writing programs large enough that keeping everything in a single file becomes messy.
 
-## 1. Modules
+Python solves both problems with **modules**.
 
-They have already used `import random` (pull a module in so you can use it) in unit 04
-and `import json` in unit 09. Now they get the full story.
+## 1. Importing modules
 
-A module (a file of code you can import) is a file full of code that somebody else
-wrote, which you can use.
+You have already used `import random` in Unit 04 and `import json` in Unit 09. A **module** is simply a Python file containing functions, variables, or other definitions that you can bring into your own program and reuse.
 
 ```python
 import random
@@ -54,75 +24,73 @@ print(random.randint(1, 6))
 print(random.choice(["rock", "paper", "scissors"]))
 ```
 
-The `import` statement makes the module available, and then you reach into it with a
-dot. `random.randint` means the `randint` thing that lives inside `random`.
+The `import` statement loads the module and makes it available by name. You then reach into the module with a dot, so `random.randint` means the `randint` function that lives inside `random`.
 
 ### The three ways to import
 
+Python gives you three ways to write an `import` statement. They all load the same code and differ only in how you refer to the names afterwards.
+
 ```python
-# 1. import the module, use it with a dot
+# 1. Import the module and use it with a dot
 import random
 print(random.randint(1, 6))
 ```
 
 ```python
-# 2. import names directly
+# 2. Import specific names directly
 from random import randint
 print(randint(1, 6))
 ```
 
 ```python
-# 3. import names with a nickname
+# 3. Import the module under a shorter alias
 import random as rnd
 print(rnd.randint(1, 6))
 ```
 
-The first is the one to use by default. The dot is a feature, not annoying, because it
-tells you where the name came from. Six months later, `random.randint` is clear and
-`randint` could be anything.
+The first style is the best default. Keeping the module name in front of the dot makes your code easier to read later because `random.randint` immediately tells you where the function came from, whereas a bare `randint` forces you to scroll to the top of the file to check.
 
-The third form is common for a few modules with long names, and you will see `import
-numpy as np` all over the internet. Not needed here.
+The third style uses an **alias** (a shorter local name for the module). You will see this often with popular third-party libraries that have longer names, such as `import numpy as np`.
 
-The second form is the one to be careful about.
+The second style is convenient when you only need one or two well-known names, but watch out for a variation of it called a **star import**:
 
 ```python
 from math import *
 
-sqrt(16)      # where did sqrt come from?
+sqrt(16)
 ```
 
-That star import pulls in every name from the module without telling you what they are.
-It makes code hard to read and it can overwrite your own variables silently. Tell them
-never to use it, and to recognise it when they see it in tutorials.
+A star import pulls every public name from the module directly into your file without listing them. That hides where names come from and can silently overwrite your own variables or functions if they happen to share a name with something in the module. Avoid star imports in your own code, and recognise them when you see them in older tutorials.
 
-### `import` needs the module to exist
+### When a module does not exist
+
+If you misspell a module name or try to import a third-party library that is not installed yet, Python raises `ModuleNotFoundError`.
 
 ```python
-import maths      # ModuleNotFoundError
+import maths   # ModuleNotFoundError: No module named 'maths'
 ```
 
-Have them see that error once. It is the same shape as `NameError`, and the fix is
-either the right name or installing the thing, which is section 4.
+When you see that error, check the spelling first. If the name is right and it is not part of Python's built-in library, you need to install it.
 
 ## 2. A tour of the standard library
 
-Open [`modules_demo.py`](/code/10-modules-and-beyond/modules_demo.py). Python ships with a huge library and they only need to know
-a few parts of it exist.
+Open [`modules_demo.py`](/code/10-modules-and-beyond/modules_demo.py) to run and experiment with these examples. Python ships with a large collection of built-in modules called the **standard library**. You do not need to memorize it, only to know a few useful modules and how to look up the rest.
 
 ### `random`
 
 ```python
 import random
 
-random.randint(1, 6)              # a whole number from 1 to 6, both included
-random.choice(["a", "b", "c"])    # a random item from a list
-random.shuffle(items)             # shuffles a list in place (changed directly, without a copy)
-random.sample(items, 3)           # three different items
+random.randint(1, 6)              # whole number from 1 to 6, both included
+random.uniform(1.5, 4.0)          # decimal (float) between 1.5 and 4.0
+random.choice(["a", "b", "c"])    # one random item from a sequence
+random.sample(items, 3)           # three distinct items without repeats
+random.shuffle(items)             # shuffles a list in place
 ```
 
-Note `shuffle` changes the list and returns `None`, exactly like `sort` and `append`
-from unit 06. The command-sounding name rule applies.
+Notice that `random.shuffle(items)` modifies the list in place and returns `None`, just like `list.sort()` and `list.append()` from Unit 06.
+
+The numbers `random` produces are **pseudorandom**, meaning they come from a mathematical formula that starts from an initial value called a **seed**. Normally Python chooses a fresh seed each time your program runs, so you get different numbers every time. If you call `random.seed(5)` yourself, Python starts from that exact seed and produces the exact same sequence on every run. That is very handy when debugging or testing code that relies on randomness.
 
 ### `math`
 
@@ -136,9 +104,7 @@ math.ceil(3.2)        # 4
 math.factorial(5)     # 120
 ```
 
-Note `math.floor` and `math.ceil` alongside `int()`. `int(3.7)` truncates toward zero,
-so `int(-3.7)` is `-3`, while `math.floor(-3.7)` is `-4`. That difference surprises
-people and is worth showing.
+Notice the subtle difference between `math.floor()` and `int()` on negative numbers. `int(-3.7)` truncates toward zero and gives `-3`, whereas `math.floor(-3.7)` rounds down toward negative infinity and gives `-4`.
 
 ### `datetime`
 
@@ -150,11 +116,7 @@ print(now.year, now.month, now.day)
 print(now.strftime("%Y-%m-%d %H:%M"))
 ```
 
-`strftime` formats a date as text. The percent codes are fiddly and there is no point
-memorising them. Tell them to search for "python strftime" when they need one.
-
-Date arithmetic is really awkward, and the honest advice is to look it up when you need
-it rather than learning it now.
+`strftime()` formats a date and time as a string using `%` format codes. Nobody memorizes all of those codes, so look up "python strftime" whenever you need a specific format. You can also parse a date string into a `datetime` object with `datetime.datetime.strptime()`, and subtracting two dates gives a `timedelta` object whose `.days` attribute tells you how many days separate them.
 
 ### `statistics`
 
@@ -168,44 +130,34 @@ statistics.median(numbers)      # 4
 statistics.mode(numbers)        # 4
 ```
 
-Which is a nice thing to show, since they wrote all of these by hand in unit 04.
+You already know how to compute averages and counts by hand with loops, and `statistics` saves you from rewriting them when you just need the answer.
 
-### `pathlib` and working with files
+### `pathlib`
 
 ```python
 from pathlib import Path
 
 Path("data.txt").exists()
-Path(".").iterdir()             # what is in this folder
+Path(".").iterdir()             # items in the current folder
 ```
 
-Not needed for anything in this course, but worth knowing it exists so that directory
-work does not feel impossible.
+You do not need `pathlib` for the exercises in this course, but it is good to know it exists whenever you want to check whether a file exists, inspect a directory, or build file paths cleanly across operating systems.
 
-### The point of the tour
+### Using the documentation
 
-There are hundreds of modules. Nobody knows them all. The skill is knowing that the
-standard library probably has something for your problem, and being able to find it.
-
-Tell them the two habits that matter more than any list.
-
-1. Search for "python how to do X" and expect a standard library answer.
-2. Read the official docs at docs.python.org. They are better than most tutorials,
-   and they have a search box.
+The standard library contains hundreds of modules, and no programmer knows all of them. Two habits matter far more than memorizing module lists: search for how to solve a problem in Python expecting a standard library answer first, and get comfortable checking the official documentation at `docs.python.org`, which is accurate, searchable, and usually clearer than random blog posts.
 
 ## 3. Splitting your own code across files
 
-Open [`my_tools.py`](/code/10-modules-and-beyond/my_tools.py) and [`use_my_tools.py`](/code/10-modules-and-beyond/use_my_tools.py).
+Open [`my_tools.py`](/code/10-modules-and-beyond/my_tools.py) and [`use_my_tools.py`](/code/10-modules-and-beyond/use_my_tools.py) to see a two-file program in action.
 
-`my_tools.py` is a file with some functions in it. Nothing special.
+Your own `.py` files are modules too. If `my_tools.py` defines some helper functions, another file in the same folder can import it by filename (without the `.py` extension).
 
 ```python
 # my_tools.py
 def get_number(prompt):
     ...
 ```
-
-`use_my_tools.py` is a different file in the same folder, which uses them.
 
 ```python
 # use_my_tools.py
@@ -214,18 +166,11 @@ import my_tools
 age = my_tools.get_number("Age: ")
 ```
 
-That is all there is to it. Your own files are modules too, as long as they are in the
-same folder.
-
-This matters for a practical reason. Once a program gets past a couple of hundred lines,
-one file is hard to work with. Splitting it into a file of functions and a file that
-uses them is the first step, and it is worth doing on purpose once so they know it is
-allowed.
+Once a program grows past a couple of hundred lines, keeping everything in one file gets tiring to navigate. Putting reusable helper functions in one file and the main program in another is the simplest way to keep a project organised.
 
 ### The main guard
 
-Open [`main_guard.py`](/code/10-modules-and-beyond/main_guard.py). This is a small piece of boilerplate (fixed code you copy
-without changing much) that looks mysterious and has a simple explanation.
+Open [`main_guard.py`](/code/10-modules-and-beyond/main_guard.py). In real Python files, you will frequently see this block near the bottom:
 
 ```python
 def main():
@@ -235,82 +180,48 @@ if __name__ == "__main__":
     main()
 ```
 
-The problem it solves. If another file does `import my_tools`, Python runs the top level
-of `my_tools.py`, and anything not inside a function gets executed. So if `my_tools.py`
-has a print at the bottom for testing, that print fires whenever anyone imports it.
+This `if` check is called the **main guard**, and it solves a specific problem. Whenever one file imports another, Python executes all top-level code in the imported file (everything that is not tucked inside a function definition). If `my_tools.py` has a few test `print()` statements at the bottom, those statements would run every time another program imports `my_tools`.
 
-The guard (a check that stops something bad happening) says "only run this when this
-file is run directly, not when it is imported".
+Python sets a special built-in variable called `__name__` in every file. When you run a file directly, Python sets `__name__` to the string `"__main__"`. When that same file is imported by another file, `__name__` is set to the module's name (such as `"my_tools"`) instead.
 
-The explanation of `__name__`. When you run a file directly, Python sets a variable
-called `__name__` to the string `"__main__"`. When a file is imported, `__name__` is the
-name of the module instead. So the check is "am I the file that was run?"
+So `if __name__ == "__main__":` simply asks whether this file is the one being run directly. Try running `main_guard.py` directly to see its message, then import it from another file and notice that the message stays quiet.
 
-Have them show it. Run `main_guard.py` directly and see the message. Then import it from
-another file and see that the message does not appear.
+## 4. Installing third-party packages
 
-Tell them they do not need this yet, and that they will see it in every real Python file
-they open, so it is worth recognising.
+The standard library is what comes bundled with Python. Everything else written by the wider Python community lives on the Python Package Index (PyPI) and is installed as a **package** using `pip`.
 
-## 4. Installing things other people wrote
+Installing packages is done from a terminal rather than a Run button (most editors have a built-in Terminal panel you can open from the menu).
 
-The standard library is what comes with Python. Everything else is on PyPI and installed
-with `pip`.
-
-This is the only place in the course where they type a command instead of clicking a
-button, because installing a package is not something the Run button can do. Every
-editor has a terminal panel built in for exactly this, usually under View, then
-Terminal. Show them where it is rather than describing it.
-
-```
-pip install requests
-```
-
-Then you can import it like anything else.
-
-```
+```text
 python3 -m pip install requests
 ```
 
-The `python3 -m pip` form is the one to prefer, because it installs into the same Python
-that `python3` runs. Plain `pip` sometimes refers to a different installation and it is
-a common source of "I installed it but Python cannot find it".
+Prefer `python3 -m pip install ...` over a bare `pip install ...`. Running `pip` through `python3 -m` guarantees you install the package into the same Python installation that `python3` uses, avoiding the common frustration of installing a package and still getting `ModuleNotFoundError`.
 
-### Virtual environments, briefly
+### Virtual environments
 
-Explain the problem, not the full solution.
+If you install every package directly into your system Python, all your projects share one pile of packages, which breaks as soon as two projects need different versions of the same library. The standard solution is a **virtual environment**, which is an isolated folder of packages dedicated to a single project.
 
-If you install packages (bundles of code somebody else wrote, that you install) into
-your system Python, you end up with one shared pile of packages for every project, and
-two projects that need different versions of the same library cannot both work. So each
-project gets its own folder of packages.
-
-```
+```text
 python3 -m venv .venv
 source .venv/bin/activate          # Linux and macOS
 .venv\Scripts\activate             # Windows
-pip install requests
+python3 -m pip install requests
 ```
 
-That is really all they need to know for now. They do not need to do it in this course,
-since nothing here uses third party packages. But the moment they follow a tutorial that
-says `pip install`, they will meet it, and knowing the words "virtual environment" (a
-private folder of packages for one project) means they can search for the rest.
+Nothing in this course requires third-party packages or virtual environments, so you do not need to memorize these commands yet. Knowing the concept and the words "virtual environment" means you will recognise them immediately when a tutorial brings them up.
 
-### The honest warning
+### A quick safety note
 
-Do not install things from the internet casually. Packages run with the same permissions
-as your own code, and there is a real problem with malicious ones, especially packages
-with names that look almost like a popular one. Tell them to check that the name is
-right and to prefer packages with plenty of users.
+Be careful about what you install from PyPI. Third-party packages run with the same permissions as your own code, and malicious packages sometimes use names that look almost identical to popular libraries. Double-check the spelling of any package name before installing it, and stick to well-known packages with an active user base.
 
-## 5. A few last language features
+## 5. A few remaining language features
 
-Short, and mostly for recognition rather than use.
+Before moving on to classes, here are a few short features you are likely to encounter in other people's code.
 
-### `None`, properly
+### Checking for `None`
 
-They have met it several times. It is the value that means "nothing".
+You have met `None` several times as Python's value for "no value". When you want to check whether a variable is `None`, use `is` rather than `==`:
 
 ```python
 result = None
@@ -319,28 +230,19 @@ if result is None:
     print("there is nothing there")
 ```
 
-Compare with `is` rather than `==` when checking for `None`, because `is` asks whether
-it is literally the same object. It is the usual way, and everyone follows it.
+`is` checks whether two expressions refer to the exact same object, and `is None` (or `is not None`) is the universal Python convention.
 
-And the short way, using the truthiness from unit 03.
-
-```python
-if not result:
-    print("there is nothing there")
-```
-
-Which is shorter and slightly different, since it is also true for `0`, `""` and empty
-collections. Be deliberate about which you mean.
+Compare that with `if not result:`, which uses truthiness from Unit 03. `if not result:` is also true when `result` is `0`, `""`, or an empty list, so choose `is None` whenever `0` or an empty string is a valid value you do not want to treat as missing.
 
 ### Conditional expressions
 
-A one-line `if`. They may have seen it in a solution file.
+A **conditional expression** is a one-line `if`/`else` that produces a value:
 
 ```python
 mark = "x" if done else " "
 ```
 
-Which is the same as.
+That does the exact same thing as:
 
 ```python
 if done:
@@ -349,12 +251,11 @@ else:
     mark = " "
 ```
 
-Read out loud it is "x if done, otherwise a space". It is worth knowing so it does not
-look like a typo, and the two line version is usually clearer.
+Read it out loud as `"x" if done, otherwise " "`. It is useful to recognise when reading code, though the regular `if`/`else` block is often clearer for anything longer than a few words.
 
-### Functions that take functions
+### Passing functions as arguments
 
-They met this in exercise 7.20 and in `sorted(key=len)`. A very brief reminder.
+In Unit 06 (Exercise 6.16) and Unit 07, you saw that functions can be passed as arguments to other functions without parentheses:
 
 ```python
 words = ["banana", "fig", "apple"]
@@ -362,109 +263,27 @@ print(sorted(words, key=len))
 print(sorted(words, key=str.lower))
 ```
 
-The `key` argument takes a function and calls it on each item to decide the order. That
-is all.
+Here `sorted()` calls the function you gave to `key` on each item in the list and uses the returned values to decide the order.
 
-### The things not taught on purpose
+### Topics outside this course
 
-Be honest with them about this list. Classes are not on it, because units 11 and 12
-teach them next. Everything below stays outside the course.
+Units 11 and 12 cover **classes** and **inheritance**. A few other features you will see in real Python code are intentionally left outside this course, and every one of them is a smaller step than loops or functions were:
 
-- **List comprehensions** (a short way of writing a loop that builds a list).
-  `[x * 2 for x in numbers]`. Shorter than the loop version and everywhere in real
-  code. Twenty minutes to learn once loops are solid.
-- **Decorators** (a label above a function that changes how it behaves), `@something`.
-  They will see them and they are not scary, just unexplained for now.
-- **Generators and `yield`** (a way to produce values one at a time instead of all at
-  once).
-- **Type hints** (optional notes about the types, which other tools can check).
-  `def add(a: int, b: int) -> int:`. Very common in modern code.
-- **Writing your own exceptions,** meaning your own kinds of error. Unit 12 comes
-  close, because an exception type is a class with a parent class, but the course does
-  not show how to make new ones.
-- **Async** (for doing several things at the same time). Only needed for a specific
-  kind of program.
+- **List comprehensions**, a compact syntax for building a list in one expression, such as `[x * 2 for x in numbers]`.
+- **Decorators**, lines starting with `@` placed above a function definition to modify how that function behaves.
+- **Generators and `yield`**, a way for functions to produce values one at a time on demand instead of building a whole list in memory.
+- **Type hints**, optional annotations on parameters and return values such as `def add(a: int, b: int) -> int:` that external tools can check.
+- **Custom exception classes**, defining your own error types by subclassing `Exception` or `ValueError` (which will make complete sense once you finish Unit 12).
+- **Async programming**, a style for juggling many waiting tasks (like network requests) concurrently.
 
-The message. Everything left is a smaller step than the ones they have already taken.
-Unit 04, loops, and unit 07, functions, were the hard parts, and both are behind them.
-Classes in units 11 and 12 build on functions, so they are a step of the same size.
+## 6. Writing a small program from scratch
 
-## 6. Writing a program from nothing
+The last exercise in this unit asks you to open an empty file and build something small of your own using everything from Units 00 to 10. Before you start, keep five practical habits in mind:
 
-This is the last thing to do with them in this unit, and it ends the part of the course
-that comes before classes. Units 11 and 12 add a new way to organise code, so this is the
-right moment to see what they can do with the tools they already have.
+- Start by deciding what data your program needs and what the smallest working version looks like.
+- Run your code frequently in small steps instead of writing fifty lines before testing anything.
+- Read error messages carefully before changing code.
+- Break repeated or logical chunks into functions.
+- Test with a small, simple case first before expanding.
 
-Ask them to write something from an empty file, with no exercise prompt, no starter
-code, and no list of requirements. Anything they want. Something small.
-
-Then let them work, and only answer questions. Do not suggest features, do not fix their
-structure, do not steer.
-
-Signs to look for that the course worked.
-
-- They start with data, or with a list of what the program should do, rather than
-  typing `print` and hoping.
-- They run the program often and in small pieces, rather than writing fifty lines and
-  then running it.
-- When something fails, they read the error before asking.
-- They use functions without being told to.
-- They test with a small case first.
-
-If they get stuck, the useful question is "what is the smallest version of this that
-would do something?" Almost every project is easier once you have a tiny version
-running.
-
----
-
-## Teaching notes for this unit
-
-**This unit is a rest between harder units, and it should feel like one.** The bulk of
-the learning happened in units 03 to 09, and units 11 and 12 bring the next big idea. Do
-not introduce pressure here.
-
-**Do not try to cover the whole standard library.** Pick three modules they will
-actually use and let the rest be a list of names. `random` and `datetime` are the two
-that will come up in their own projects.
-
-**The `pip` and virtual environment material is awareness only.** They will forget the
-commands and that is fine, as long as they recognise the words when they meet them in a
-tutorial.
-
-**The main guard is pure boilerplate.** Show it, explain it once, and tell them to copy
-it. Do not let it become a mysterious line that scares them.
-
-**Be honest about what is not taught.** A student who knows that comprehensions,
-decorators and the rest exist and are learnable is in a very different position from one
-who thinks they have finished and there is nothing left. Classes come next, in units 11
-and 12, so say that too.
-
-**The free project is the assessment for units 00 to 10, and there is no grade.** If they
-can write something small without help, those units worked. If they freeze on an empty
-file, that is useful information, and the fix is more exercises from units 04 to 08
-rather than more new material.
-
-**The course does not end here.** Units 11 and 12 come next. The "where to go next"
-conversation, the official tutorial at docs.python.org/3/tutorial, and the offer to stay
-in touch all belong at the end of unit 12, so save them for then.
-
-**The reaction timer.** Mention `time.perf_counter` once.
-
-**The last exercise.** When you look at it, the things worth commenting on are not the
-code style or the features. They are these.
-
-- Did they get something running early and build on it?
-- Did they read their errors, or did they ask you first?
-- Did they use functions, without being reminded?
-- Can they explain what each part does?
-- Do they know what they would add next?
-
-If the answer to all five is yes, units 00 to 10 worked regardless of what the program
-does.
-
-And if the program is short and unfinished, that is also a completely normal outcome,
-and a much better one than a large program they cannot explain. Something small that
-they understand and could extend is the right place to stop.
-
-Then tell them to keep the program. Unit 11 is a good moment to come back to it, since
-some of its data may fit a class better than a dictionary.
+Keep whatever you build. After Unit 11, it is a great exercise to revisit your program and see whether any of its data fits a class even better than a dictionary.

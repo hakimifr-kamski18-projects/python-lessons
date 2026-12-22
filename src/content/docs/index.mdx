@@ -1,66 +1,56 @@
 ---
 title: Start here
-description: A beginner course in Python, for people who have never written a line of code.
+description: A self-paced beginner course in Python for people who have never written code before.
 template: splash
 hero:
   title: Python from Zero
-  tagline: A beginner course in Python, for people who have never written a line of code.
+  tagline: A self-paced beginner course in Python for people who have never written a line of code.
   actions:
     - text: Start with unit 00
-      link: /00-setup/exercises/
+      link: /00-setup/lesson/
       icon: right-arrow
     - text: Cheat sheets
       link: /cheat-sheets/python-basics/
       variant: minimal
 ---
 
-## How to use this
+## How to use this course
 
-This course assumes you already have Python and an editor set up, with a working **Run**
-button. Nothing here explains how to install anything, and you will never be asked to
-type a command to start your own program. Click Run instead, and let the editor worry
-about which folder your file is in.
+This course assumes you already have Python and a code editor installed with a working Run button. You do not need to memorise terminal commands to get started. Write your code in a `.py` file, click Run, and watch what happens.
 
-Each unit has two pages. Read the **Exercises** page and work through it, then open the
-**Solutions** page and compare. Where a unit needs some background, the Exercises page
-starts with a short **Before you start** section. Read it first. The solutions explain why each answer is right, not just
-what it is, so they are worth reading even when you got it right.
+Each unit is split into three pages built for self-study:
 
-Do the exercises in order. Each unit assumes the one before it, and the later units lean
-on the earlier ones much more than they look like they do.
+1. **Lesson** introduces the concepts with small, runnable examples. Type them out yourself and experiment with them as you read.
+2. **Exercises** gives you warm-up, core, and stretch problems to practise what the lesson covered.
+3. **Solutions** provides working answers along with explanations of why they work and common pitfalls to avoid. Even when your own solution works, it is worth reading this page to compare approaches.
 
-Two habits matter more than anything else in this course:
+Work through the units in order. Every unit builds directly on the ones before it, and the later topics rely on the fundamentals from the first half of the course.
 
-- **Type the code yourself.** Copying and pasting teaches your fingers nothing.
-- **Predict before you run.** Write down what you think will happen. Being wrong is the
-  useful part.
+Two habits will save you a lot of frustration as you learn:
+
+- **Type the code yourself.** Copying and pasting feels faster, but typing builds real familiarity with Python's syntax and helps you notice small details your eyes would otherwise skim past.
+- **Predict before you run.** Before clicking Run, decide what you expect the output to be. Whenever your prediction turns out to be wrong, figuring out why is where the real learning happens.
 
 ## The units
 
 | Unit | Title | What you will be able to do |
 | --- | --- | --- |
-| 00 | Getting Python running | Run a file, use the console, and read an error calmly |
-| 01 | Values and variables | Store values, do maths with them, print them |
-| 02 | Text and input | Ask a question, get an answer, and clean it up |
-| 03 | Making decisions | Make the program choose between paths |
-| 04 | Repetition | Make the computer do the same thing many times |
-| 05 | Exceptions | Survive bad input instead of crashing |
-| 06 | Lists | Hold many values in one variable |
-| 07 | Functions | Name a piece of work and reuse it |
-| 08 | Dictionaries and tuples | Store data you look up by name |
-| 09 | Files and errors | Save data between runs, and handle the errors files bring |
-| 10 | Modules | Use other people's code, and split your own into files |
-| 11 | Classes | Make your own types of object, with their own data and actions |
-| 12 | Inheritance | Build a new class on top of one you already have, and know where to go next |
+| 00 | Setup | Run a Python file, try expressions in the console, and read errors calmly |
+| 01 | Values and variables | Store values, do arithmetic, understand data types, and format output |
+| 02 | Text and input | Ask the user for input, manipulate strings, and clean up text |
+| 03 | Making decisions | Write code that chooses different paths with `if`, `elif`, and `else` |
+| 04 | Repetition | Iterate with `for` and `while` loops, accumulate results, and control loop flow |
+| 05 | Exceptions | Handle bad input and runtime errors cleanly with `try` and `except` |
+| 06 | Lists | Store collections of values, slice them, modify them, and iterate over them |
+| 07 | Functions | Organise code into reusable functions with parameters, return values, and local scope |
+| 08 | Dictionaries and tuples | Look up data by key, group values, and unpack fixed tuples |
+| 09 | Files and errors | Read from and write to files on disk while handling file-related errors |
+| 10 | Modules | Import from Python's standard library and organise your own code into modules |
+| 11 | Classes | Define your own types with attributes and methods |
+| 12 | Inheritance | Build child classes on top of existing ones, override behaviour, and plan next steps |
 
-## If you get stuck
+## When you get stuck
 
-Read the error message from the **bottom up**. The last line says what went wrong.
-Above it is the line of code. Above that is a line that starts with `File`, which says
-the file and the line number, so it says where. If there are several `File` lines, read
-the one nearest the bottom first. For a SyntaxError, the code line and a `^` mark come
-right above the last line.
+Read Python error messages from the bottom up. The last line tells you the error type and what went wrong. Directly above it is the line of code that failed, and above that is a `File` line showing the filename and line number. If there are several `File` lines, start with the one closest to the bottom. For a `SyntaxError`, Python also prints a `^` marker pointing to where it stopped understanding your code.
 
-The [cheat sheets](/cheat-sheets/python-basics/) and the [glossary](/cheat-sheets/glossary/)
-are there to look things up. Check the glossary for any word that stopped you, and the
-[error reference](/cheat-sheets/errors/) for whatever Python just told you.
+Keep the [Python basics cheat sheet](/cheat-sheets/python-basics/), the [glossary](/cheat-sheets/glossary/), and the [error reference](/cheat-sheets/errors/) close at hand whenever you need a quick reminder of syntax, terminology, or an unfamiliar error message.
