@@ -6,7 +6,7 @@
       "name": "python-course",
       "dependencies": {
         "@astrojs/starlight": "^0.42.4",
-        "@fontsource-variable/host-grotesk": "^5.3.1",
+        "@fontsource-variable/bitter": "^5.3.1",
         "@fontsource/iosevka": "^5.3.1",
         "astro": "^7.2.10",
         "sharp": "^0.35.3",
@@ -153,7 +153,7 @@
 
     "@expressive-code/plugin-text-markers": ["@expressive-code/plugin-text-markers@0.44.2", "", { "dependencies": { "@expressive-code/core": "^0.44.2" } }, "sha512-SNI7EgUSiADqbqUzzMbj1ZeC/r2pa5eg3KyFOGAd3a7EsIA4qzjXQLp+ODWQtHVDKFCdGs4J3ovSJUqvKIK96g=="],
 
-    "@fontsource-variable/host-grotesk": ["@fontsource-variable/host-grotesk@5.3.1", "", {}, "sha512-tIMo3xWZ8VIZTXdnD7RGBTb4AuiyGOeoyaMLAbPu1bH1hM4mH9HZTHRv3rvg6HsJ3TTHTpKqdKafV+tmN74GAg=="],
+    "@fontsource-variable/bitter": ["@fontsource-variable/bitter@5.3.1", "", {}, "sha512-vfzg0lU7f3WKKNyFxFKFu9ScZqGUOmHoHr5hlZ4r5VrxDwAir8DHK73xEiFHoJ+ntag3EAW5Z16U81jDMEe6Jw=="],
 
     "@fontsource/iosevka": ["@fontsource/iosevka@5.3.1", "", {}, "sha512-pIHbaABqzTDmBCV/+QfAFZuzLphcJwW1uBlmsMvUJwBbl/L3DDOYsn+b62gRqRSJqsbiipEDSQvGMr2tvRewZQ=="],
 

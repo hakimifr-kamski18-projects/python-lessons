@@ -139,8 +139,8 @@ export default defineConfig({
       description:
         'A beginner course in Python, for people who have never written a line of code.',
       customCss: [
-        '@fontsource-variable/host-grotesk',
-        '@fontsource-variable/host-grotesk/wght-italic.css',
+        '@fontsource-variable/bitter',
+        '@fontsource-variable/bitter/wght-italic.css',
         '@fontsource/iosevka/400.css',
         '@fontsource/iosevka/400-italic.css',
         '@fontsource/iosevka/500.css',

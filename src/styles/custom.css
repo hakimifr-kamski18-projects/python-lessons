@@ -1,8 +1,8 @@
 :root {
-  --sl-font: 'Host Grotesk Variable', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --sl-font: 'Bitter Variable', Georgia, Cambria, 'Times New Roman', serif;
   --sl-font-mono: 'Iosevka', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Adjust scale up slightly because Host Grotesk is compact and Iosevka is narrow */
+  /* Adjust scale up slightly for comfortable reading and Iosevka's narrow width */
   --sl-text-xs: 0.875rem;
   --sl-text-sm: 0.9375rem;
   --sl-text-body: 1.0625rem;
